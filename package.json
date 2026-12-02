@@ -1,0 +1,19 @@
+{
+  "name": "eshop-laptops-prototype",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Educational accessible full-stack laptop store prototype inspired by e-shop.gr",
+  "type": "module",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "db:init": "node backend/db/init.js",
+    "test": "node --test tests/api.test.js",
+    "build": "node backend/db/init.js",
+    "lint": "node --check backend/server.js backend/db/connection.js backend/db/init.js backend/middleware/session.js backend/routes/products.js backend/routes/cart.js public/js/api.js public/js/common.js public/js/home.js public/js/products.js public/js/product.js public/js/cart.js tests/api.test.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^4.21.2"
+  }
+}

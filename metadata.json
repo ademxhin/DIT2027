@@ -1,0 +1,6 @@
+{
+  "name": "e-shop.gr — Laptops",
+  "description": "Κατάστημα laptop με καθαρά φίλτρα αναζήτησης, λεπτομερή τεχνικά χαρακτηριστικά και προσβάσιμο καλάθι αγορών (WCAG 2.2 AA).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

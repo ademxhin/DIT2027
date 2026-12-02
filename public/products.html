@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Κατάλογος Laptop — e-shop.gr</title>
+  <meta name="description" content="Αναζήτηση και φιλτράρισμα laptop ανά κατασκευαστή, μνήμη RAM, αποθήκευση SSD και εύρος τιμής." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Μετάβαση στο κύριο περιεχόμενο</a>
+
+  <header class="site-header">
+    <div class="container header-top">
+      <div class="header-bar-row">
+        <a href="/index.html" class="brand-link" aria-label="e-shop.gr — Αρχική σελίδα Laptop">
+          <span class="brand-badge">e-shop.gr</span>
+          <span class="brand-section">Laptops</span>
+        </a>
+
+        <a href="/cart.html" id="header-cart-link" class="header-cart-link" aria-label="Καλάθι αγορών, 0 προϊόντα">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+          <span>Καλάθι</span>
+          <span id="header-cart-count" aria-hidden="true" class="cart-badge-count tabular-nums">0</span>
+        </a>
+      </div>
+
+      <form role="search" id="header-search-form" action="/products.html" method="get" class="header-search-form">
+        <label for="header-search-input" class="sr-only">Αναζήτηση laptop ανά μοντέλο, επεξεργαστή ή μάρκα</label>
+        <input
+          id="header-search-input"
+          name="q"
+          type="search"
+          placeholder="Αναζήτηση laptop (π.χ. ThinkPad, 16GB RAM, Dell)..."
+          class="header-search-input"
+        />
+        <button type="submit" class="header-search-btn" aria-label="Αναζήτηση">
+          <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          <span class="header-search-label">Αναζήτηση</span>
+        </button>
+      </form>
+    </div>
+
+    <nav aria-label="Κύρια πλοήγηση" class="primary-nav">
+      <div class="container">
+        <ul class="primary-nav-list">
+          <li>
+            <a href="/index.html" class="nav-link">Αρχική</a>
+          </li>
+          <li>
+            <a href="/products.html" class="nav-link" data-nav-cat="all" aria-current="page">Όλα τα Laptop</a>
+          </li>
+          <li class="nav-item-desktop">
+            <a href="/products.html?category=business" class="nav-link" data-nav-cat="business">Επαγγελματικά</a>
+          </li>
+          <li class="nav-item-desktop">
+            <a href="/products.html?category=ultrabook" class="nav-link" data-nav-cat="ultrabook">Ultrabook</a>
+          </li>
+          <li class="nav-item-desktop">
+            <a href="/products.html?category=student" class="nav-link" data-nav-cat="student">Φοιτητικά</a>
+          </li>
+          <li class="nav-item-mobile">
+            <a href="/cart.html" class="nav-link">Καλάθι</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container main-content">
+    <div>
+      <nav aria-label="Διαδρομή σελίδας" class="breadcrumb">
+        <a href="/index.html">Αρχική</a>
+        <span aria-hidden="true">/</span>
+        <span id="breadcrumb-category" aria-current="page" class="breadcrumb-current">Laptop</span>
+      </nav>
+      <h1 id="catalog-heading" class="page-title">Κατάλογος Laptop</h1>
+    </div>
+
+    <!-- Live Status & Error Feedback -->
+    <div id="catalog-feedback" role="status" aria-live="polite" class="status-banner status-banner--success" hidden>
+      <div class="status-banner-msg">
+        <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+        <span id="catalog-feedback-text"></span>
+      </div>
+      <a href="/cart.html" class="btn btn-secondary">Προβολή καλαθιού</a>
+    </div>
+
+    <div id="catalog-error" role="alert" aria-live="assertive" class="status-banner status-banner--error" hidden>
+      <div class="status-banner-msg">
+        <span class="material-symbols-outlined" aria-hidden="true">error</span>
+        <span id="catalog-error-text"></span>
+      </div>
+    </div>
+
+    <!-- Mobile Filter Toggle + Sort -->
+    <div class="mobile-controls-card">
+      <div class="mobile-controls-top">
+        <button
+          type="button"
+          id="toggle-filters-btn"
+          aria-expanded="false"
+          aria-controls="mobile-filters-panel"
+          class="btn btn-charcoal"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+          <span id="toggle-filters-label">Φίλτρα</span>
+        </button>
+
+        <p id="mobile-results-count" class="results-count-text tabular-nums" aria-live="polite">
+          Φόρτωση...
+        </p>
+      </div>
+
+      <div class="mobile-sort-row">
+        <label for="mobile-sort-select" class="sort-label">Ταξινόμηση:</label>
+        <select id="mobile-sort-select" class="select-input">
+          <option value="featured">Προτεινόμενα</option>
+          <option value="price-asc">Τιμή: Αύξουσα</option>
+          <option value="price-desc">Τιμή: Φθίνουσα</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Collapsible Mobile Filters Panel -->
+    <section id="mobile-filters-panel" aria-label="Φίλτρα αναζήτησης laptop για κινητό" class="mobile-filters-panel" hidden>
+      <div class="filters-header">
+        <h2 class="filters-title">Φίλτρα Laptop</h2>
+        <button type="button" id="m-clear-filters-btn" class="btn btn-secondary">Καθαρισμός</button>
+      </div>
+
+      <fieldset class="filter-fieldset">
+        <legend class="filter-legend">Κατηγορία</legend>
+        <div class="checkbox-wrap-row">
+          <label class="checkbox-row"><input type="radio" name="m-category" value="" class="checkbox-input" checked /><span>Όλες</span></label>
+          <label class="checkbox-row"><input type="radio" name="m-category" value="business" class="checkbox-input" /><span>Επαγγελματικά</span></label>
+          <label class="checkbox-row"><input type="radio" name="m-category" value="ultrabook" class="checkbox-input" /><span>Ultrabook</span></label>
+          <label class="checkbox-row"><input type="radio" name="m-category" value="student" class="checkbox-input" /><span>Φοιτητικά</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="filter-fieldset">
+        <legend class="filter-legend">Εύρος Τιμής (€)</legend>
+        <div class="price-inputs-grid">
+          <label class="field-label">
+            <span class="field-label-text">Από (€)</span>
+            <input id="m-price-min" type="number" inputmode="numeric" min="0" placeholder="400" class="text-input tabular-nums" />
+          </label>
+          <label class="field-label">
+            <span class="field-label-text">Έως (€)</span>
+            <input id="m-price-max" type="number" inputmode="numeric" min="0" placeholder="1800" class="text-input tabular-nums" />
+          </label>
+        </div>
+        <p id="m-price-error" role="alert" class="validation-error" hidden>
+          <span class="material-symbols-outlined" aria-hidden="true">error</span>
+          <span id="m-price-error-text"></span>
+        </p>
+      </fieldset>
+
+      <fieldset class="filter-fieldset">
+        <legend class="filter-legend">Κατασκευαστής</legend>
+        <div class="checkbox-grid-2">
+          <label class="checkbox-row"><input type="checkbox" name="m-brand" value="Lenovo" class="checkbox-input" /><span>Lenovo</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="m-brand" value="Dell" class="checkbox-input" /><span>Dell</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="m-brand" value="HP" class="checkbox-input" /><span>HP</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="m-brand" value="ASUS" class="checkbox-input" /><span>ASUS</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="m-brand" value="Apple" class="checkbox-input" /><span>Apple</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="m-brand" value="Acer" class="checkbox-input" /><span>Acer</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="filter-fieldset">
+        <legend class="filter-legend">Μνήμη RAM</legend>
+        <div class="checkbox-wrap-row">
+          <label class="checkbox-row"><input type="checkbox" name="m-ram" value="8" class="checkbox-input" /><span>8 GB</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="m-ram" value="16" class="checkbox-input" /><span>16 GB</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="m-ram" value="32" class="checkbox-input" /><span>32 GB</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="filter-fieldset">
+        <legend class="filter-legend">Αποθήκευση (SSD)</legend>
+        <div class="checkbox-wrap-row">
+          <label class="checkbox-row"><input type="checkbox" name="m-storage" value="256" class="checkbox-input" /><span>256 GB</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="m-storage" value="512" class="checkbox-input" /><span>512 GB</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="m-storage" value="1024" class="checkbox-input" /><span>1 TB</span></label>
+        </div>
+      </fieldset>
+
+      <button type="button" id="m-apply-filters-btn" class="btn btn-primary btn-full">Εφαρμογή φίλτρων</button>
+    </section>
+
+    <!-- Desktop 2-Column Layout -->
+    <div class="catalog-layout">
+      <aside aria-label="Φίλτρα αναζήτησης laptop" class="filters-sidebar">
+        <div class="filters-header">
+          <h2 class="filters-title">Φίλτρα</h2>
+          <button type="button" id="clear-all-filters-btn" class="btn btn-secondary">Καθαρισμός</button>
+        </div>
+
+        <fieldset class="filter-fieldset">
+          <legend class="filter-legend">Κατηγορία</legend>
+          <label class="checkbox-row"><input type="radio" name="category" value="" class="checkbox-input" checked /><span>Όλες οι κατηγορίες</span></label>
+          <label class="checkbox-row"><input type="radio" name="category" value="business" class="checkbox-input" /><span>Επαγγελματικά</span></label>
+          <label class="checkbox-row"><input type="radio" name="category" value="ultrabook" class="checkbox-input" /><span>Ultrabook</span></label>
+          <label class="checkbox-row"><input type="radio" name="category" value="student" class="checkbox-input" /><span>Φοιτητικά</span></label>
+        </fieldset>
+
+        <fieldset class="filter-fieldset">
+          <legend class="filter-legend">Εύρος Τιμής (€)</legend>
+          <div class="price-inputs-grid">
+            <label class="field-label">
+              <span class="field-label-text">Από (€)</span>
+              <input id="price-min" type="number" inputmode="numeric" min="0" placeholder="400" class="text-input tabular-nums" />
+            </label>
+            <label class="field-label">
+              <span class="field-label-text">Έως (€)</span>
+              <input id="price-max" type="number" inputmode="numeric" min="0" placeholder="1800" class="text-input tabular-nums" />
+            </label>
+          </div>
+          <p id="price-error" role="alert" class="validation-error" hidden>
+            <span class="material-symbols-outlined" aria-hidden="true">error</span>
+            <span id="price-error-text"></span>
+          </p>
+          <button type="button" id="apply-price-btn" class="btn btn-muted btn-full">Εφαρμογή τιμής</button>
+        </fieldset>
+
+        <fieldset class="filter-fieldset">
+          <legend class="filter-legend">Κατασκευαστής</legend>
+          <label class="checkbox-row"><input type="checkbox" name="brand" value="Lenovo" class="checkbox-input" /><span>Lenovo</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="brand" value="Dell" class="checkbox-input" /><span>Dell</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="brand" value="HP" class="checkbox-input" /><span>HP</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="brand" value="ASUS" class="checkbox-input" /><span>ASUS</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="brand" value="Apple" class="checkbox-input" /><span>Apple</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="brand" value="Acer" class="checkbox-input" /><span>Acer</span></label>
+        </fieldset>
+
+        <fieldset class="filter-fieldset">
+          <legend class="filter-legend">Μνήμη RAM</legend>
+          <label class="checkbox-row"><input type="checkbox" name="ram" value="8" class="checkbox-input" /><span>8 GB</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="ram" value="16" class="checkbox-input" /><span>16 GB</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="ram" value="32" class="checkbox-input" /><span>32 GB</span></label>
+        </fieldset>
+
+        <fieldset class="filter-fieldset">
+          <legend class="filter-legend">Αποθήκευση (SSD)</legend>
+          <label class="checkbox-row"><input type="checkbox" name="storage" value="256" class="checkbox-input" /><span>256 GB SSD</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="storage" value="512" class="checkbox-input" /><span>512 GB SSD</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="storage" value="1024" class="checkbox-input" /><span>1 TB SSD</span></label>
+        </fieldset>
+      </aside>
+
+      <section aria-label="Αποτελέσματα αναζήτησης" class="results-column">
+        <div class="desktop-toolbar">
+          <p id="results-count" class="results-count-text tabular-nums" aria-live="polite">
+            Φόρτωση laptop...
+          </p>
+
+          <div class="sort-group">
+            <label for="sort-select" class="sort-label">Ταξινόμηση:</label>
+            <select id="sort-select" class="select-input">
+              <option value="featured">Προτεινόμενα</option>
+              <option value="price-asc">Τιμή: Χαμηλότερη προς Υψηλότερη</option>
+              <option value="price-desc">Τιμή: Υψηλότερη προς Χαμηλότερη</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="active-filters-bar" class="active-filters-bar" hidden>
+          <span class="sort-label">Ενεργά φίλτρα:</span>
+          <div id="active-filters-list" class="active-filters-list"></div>
+        </div>
+
+        <div id="catalog-loading" class="loading-box" role="status" aria-live="polite">
+          Αναζήτηση διαθέσιμων laptop...
+        </div>
+
+        <div id="product-grid" class="products-grid" hidden></div>
+
+        <div id="empty-results" class="empty-state-card" hidden>
+          <span class="empty-state-icon" aria-hidden="true">
+            <span class="material-symbols-outlined">search_off</span>
+          </span>
+          <h2 class="empty-state-title">Δεν βρέθηκαν laptop με αυτά τα κριτήρια</h2>
+          <p class="empty-state-desc">
+            Δοκιμάστε να αφαιρέσετε κάποιο φίλτρο RAM, αποθήκευσης ή τιμής για να δείτε περισσότερα διαθέσιμα μοντέλα.
+          </p>
+          <button type="button" id="empty-reset-btn" class="btn btn-primary btn-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">filter_alt_off</span>
+            <span>Αφαίρεση όλων των φίλτρων</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-group">
+        <span class="footer-brand">e-shop.gr</span>
+        <span class="footer-note">Εκπαιδευτικό πρωτότυπο ανασχεδιασμού Laptop — WCAG 2.2 AA</span>
+      </div>
+      <div class="footer-links">
+        <a href="/products.html" class="footer-link">Κατάλογος Laptop</a>
+        <a href="/cart.html" class="footer-link">Καλάθι Αγορών</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/products.js"></script>
+</body>
+</html>

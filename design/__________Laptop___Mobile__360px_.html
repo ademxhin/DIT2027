@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="el"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Κατάλογος Laptop — e-shop.gr (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bf4ae7dd76a468dd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-yellow': '#FFD100',
+        'on-brand-yellow': '#1B1C1C',
+        'brand-charcoal': '#2B2B2B',
+        'on-brand-charcoal': '#FFFFFF',
+        'focus-ring': '#005FCC',
+        'light-primary': '#725C00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFD100',
+        'light-on-primary-container': '#1B1C1C',
+        'light-secondary': '#2B2B2B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E4E2E1',
+        'light-on-secondary-container': '#1B1C1C',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#690005',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#003916',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFEDD5',
+        'light-on-warning-container': '#532200',
+        'light-background': '#F7F7F7',
+        'light-on-background': '#1B1C1C',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F5F5',
+        'light-surface-container': '#EDEDED',
+        'light-surface-container-high': '#E2E2E2',
+        'light-on-surface': '#1B1C1C',
+        'light-on-surface-variant': '#4A4A4A',
+        'light-outline': '#6E6E6E',
+        'light-outline-variant': '#D4D4D4',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-screen flex flex-col bg-light-background text-light-on-surface font-body antialiased">
+
+  <!-- Skip to content link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-gutter-sm focus:left-gutter-sm focus:z-50 focus:inline-flex focus:items-center focus:min-h-[44px] focus:px-gutter-md focus:py-gutter-sm focus:bg-brand-yellow focus:text-on-brand-yellow focus:font-label focus:text-label-lg focus:rounded-sm focus:outline focus:outline-[3px] focus:outline-focus-ring focus:outline-offset-2">
+    <span class="font-label text-label-lg" data-design-text-token="label-lg">Μετάβαση στο κύριο περιεχόμενο</span>
+  </a>
+
+  <!-- Shared Mobile App Shell Header -->
+  <header class="bg-brand-charcoal text-on-brand-charcoal border-b-4 border-brand-yellow">
+    <div class="px-gutter-md py-gutter-sm flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <a href="../home-mobile/HomeMobile.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] py-gutter-xs rounded-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-2" aria-label="e-shop.gr — Αρχική σελίδα Laptop">
+          <span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-sm bg-brand-yellow text-on-brand-yellow font-display font-extrabold text-title-md tracking-tight" data-design-text-token="title-md">
+            e-shop.gr
+          </span>
+          <span class="font-label text-label-md text-on-brand-charcoal/90" data-design-text-token="label-md">Laptops</span>
+        </a>
+
+        <a href="../cart-mobile/CartMobile.html" id="header-cart-link" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-sm py-gutter-xs rounded-sm bg-brand-charcoal text-on-brand-charcoal border border-on-brand-charcoal/40 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-2" aria-label="Καλάθι αγορών, 2 προϊόντα">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Καλάθι</span>
+          <span id="header-cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-xs rounded-full bg-brand-yellow text-on-brand-yellow font-label text-label-md tabular-nums">
+            <span data-design-text-token="label-md">2</span>
+          </span>
+        </a>
+      </div>
+
+      <form role="search" id="mobile-search-form" data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="flex items-stretch w-full">
+        <label for="header-search-mobile" class="sr-only bg-brand-charcoal text-on-brand-charcoal">Αναζήτηση laptop</label>
+        <input id="header-search-mobile" name="q" type="search" placeholder="Αναζήτηση laptop..." class="flex-1 min-w-0 min-h-[44px] px-gutter-sm py-gutter-xs bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline rounded-l-sm font-body text-body-md focus:outline-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-[-3px]">
+        <button type="submit" aria-label="Αναζήτηση" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-gutter-md bg-brand-yellow text-on-brand-yellow rounded-r-sm font-label text-label-lg focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+        </button>
+      </form>
+    </div>
+
+    <nav aria-label="Κύρια πλοήγηση" class="bg-light-surface text-light-on-surface border-b border-light-outline-variant px-gutter-md flex flex-wrap items-center gap-gutter-xs">
+      <a href="../home-mobile/HomeMobile.html" class="inline-flex items-center min-h-[44px] px-gutter-sm font-label text-label-md text-light-on-surface-variant border-b-[3px] border-transparent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring">
+        <span data-design-text-token="label-md">Αρχική</span>
+      </a>
+      <a href="../laptops-mobile/LaptopsMobile.html" aria-current="page" class="inline-flex items-center min-h-[44px] px-gutter-sm font-label text-label-md text-light-on-surface border-b-[3px] border-brand-yellow focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring">
+        <span data-design-text-token="label-md">Όλα τα Laptop</span>
+      </a>
+      <a href="../cart-mobile/CartMobile.html" class="inline-flex items-center min-h-[44px] px-gutter-sm font-label text-label-md text-light-on-surface-variant border-b-[3px] border-transparent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring">
+        <span data-design-text-token="label-md">Καλάθι</span>
+      </a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" tabindex="-1" class="flex-1 w-full px-gutter-md py-gutter-md flex flex-col gap-gutter-md focus:outline-none">
+
+    <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+      Κατάλογος Laptop
+    </h1>
+
+    <!-- Feedback Banner -->
+    <div id="mobile-feedback" role="status" aria-live="polite" class="hidden flex-col gap-gutter-sm p-gutter-md rounded-md bg-light-success-container text-light-on-success-container border border-light-success">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+        <span id="mobile-feedback-text" class="font-label text-label-md" data-design-text-token="label-md"></span>
+      </div>
+      <a href="../cart-mobile/CartMobile.html" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded-sm bg-light-surface text-light-on-surface border border-light-outline font-label text-label-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring">
+        <span data-design-text-token="label-md">Προβολή καλαθιού</span>
+      </a>
+    </div>
+
+    <!-- Accessible Collapsible Filter Toggle + Sort -->
+    <div class="flex flex-col gap-gutter-sm bg-light-surface rounded-md border border-light-outline-variant p-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <button type="button" id="toggle-filters-btn" aria-expanded="false" aria-controls="mobile-filters-panel" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-sm bg-brand-charcoal text-on-brand-charcoal font-label text-label-md focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span id="toggle-filters-label" data-design-text-token="label-md">Φίλτρα</span>
+        </button>
+
+        <p id="mobile-results-count" class="font-label text-label-md text-light-on-surface-variant tabular-nums" aria-live="polite" data-design-text-token="label-md">
+          6 από 6 laptop
+        </p>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <label for="mobile-sort" class="font-label text-label-md text-light-on-surface-variant shrink-0" data-design-text-token="label-md">Ταξινόμηση:</label>
+        <select id="mobile-sort" class="flex-1 min-w-0 min-h-[44px] px-gutter-sm py-gutter-xs bg-light-surface text-light-on-surface border border-light-outline rounded-sm font-body text-body-md focus:outline-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring">
+          <option value="featured">Προτεινόμενα</option>
+          <option value="price-asc">Τιμή: Αύξουσα</option>
+          <option value="price-desc">Τιμή: Φθίνουσα</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Collapsible Filters Panel -->
+    <section id="mobile-filters-panel" aria-label="Φίλτρα αναζήτησης" class="hidden flex-col gap-gutter-md bg-light-surface rounded-md border border-light-outline-variant p-gutter-md">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+        <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Φίλτρα Laptop</h2>
+        <button type="button" id="m-clear-btn" class="inline-flex items-center min-h-[44px] px-gutter-sm font-label text-label-md text-light-on-surface hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring">
+          <span data-design-text-token="label-md">Καθαρισμός</span>
+        </button>
+      </div>
+
+      <fieldset class="flex flex-col gap-gutter-xs">
+        <legend class="font-label text-label-lg text-light-on-surface mb-gutter-xs">Εύρος Τιμής (€)</legend>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Από (€)</span>
+            <input id="m-price-min" type="number" inputmode="numeric" min="0" placeholder="400" class="w-full min-h-[44px] px-gutter-sm bg-light-surface text-light-on-surface border border-light-outline rounded-sm font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Έως (€)</span>
+            <input id="m-price-max" type="number" inputmode="numeric" min="0" placeholder="1800" class="w-full min-h-[44px] px-gutter-sm bg-light-surface text-light-on-surface border border-light-outline rounded-sm font-body text-body-md">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+        <legend class="font-label text-label-lg text-light-on-surface mb-gutter-xs">Κατασκευαστής</legend>
+        <div class="grid grid-cols-2 gap-gutter-xs">
+          <label class="flex items-center gap-gutter-xs min-h-[44px]"><input type="checkbox" name="m-brand" value="Lenovo" class="w-5 h-5 rounded-sm border-light-outline text-brand-charcoal"><span class="font-body text-body-md">Lenovo</span></label>
+          <label class="flex items-center gap-gutter-xs min-h-[44px]"><input type="checkbox" name="m-brand" value="Dell" class="w-5 h-5 rounded-sm border-light-outline text-brand-charcoal"><span class="font-body text-body-md">Dell</span></label>
+          <label class="flex items-center gap-gutter-xs min-h-[44px]"><input type="checkbox" name="m-brand" value="HP" class="w-5 h-5 rounded-sm border-light-outline text-brand-charcoal"><span class="font-body text-body-md">HP</span></label>
+          <label class="flex items-center gap-gutter-xs min-h-[44px]"><input type="checkbox" name="m-brand" value="ASUS" class="w-5 h-5 rounded-sm border-light-outline text-brand-charcoal"><span class="font-body text-body-md">ASUS</span></label>
+          <label class="flex items-center gap-gutter-xs min-h-[44px]"><input type="checkbox" name="m-brand" value="Apple" class="w-5 h-5 rounded-sm border-light-outline text-brand-charcoal"><span class="font-body text-body-md">Apple</span></label>
+          <label class="flex items-center gap-gutter-xs min-h-[44px]"><input type="checkbox" name="m-brand" value="Acer" class="w-5 h-5 rounded-sm border-light-outline text-brand-charcoal"><span class="font-body text-body-md">Acer</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+        <legend class="font-label text-label-lg text-light-on-surface mb-gutter-xs">Μνήμη RAM</legend>
+        <div class="flex flex-wrap gap-gutter-md">
+          <label class="flex items-center gap-gutter-xs min-h-[44px]"><input type="checkbox" name="m-ram" value="8" class="w-5 h-5 rounded-sm border-light-outline text-brand-charcoal"><span class="font-body text-body-md">8 GB</span></label>
+          <label class="flex items-center gap-gutter-xs min-h-[44px]"><input type="checkbox" name="m-ram" value="16" class="w-5 h-5 rounded-sm border-light-outline text-brand-charcoal"><span class="font-body text-body-md">16 GB</span></label>
+          <label class="flex items-center gap-gutter-xs min-h-[44px]"><input type="checkbox" name="m-ram" value="32" class="w-5 h-5 rounded-sm border-light-outline text-brand-charcoal"><span class="font-body text-body-md">32 GB</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+        <legend class="font-label text-label-lg text-light-on-surface mb-gutter-xs">Αποθήκευση (SSD)</legend>
+        <div class="flex flex-wrap gap-gutter-md">
+          <label class="flex items-center gap-gutter-xs min-h-[44px]"><input type="checkbox" name="m-storage" value="256" class="w-5 h-5 rounded-sm border-light-outline text-brand-charcoal"><span class="font-body text-body-md">256 GB</span></label>
+          <label class="flex items-center gap-gutter-xs min-h-[44px]"><input type="checkbox" name="m-storage" value="512" class="w-5 h-5 rounded-sm border-light-outline text-brand-charcoal"><span class="font-body text-body-md">512 GB</span></label>
+          <label class="flex items-center gap-gutter-xs min-h-[44px]"><input type="checkbox" name="m-storage" value="1024" class="w-5 h-5 rounded-sm border-light-outline text-brand-charcoal"><span class="font-body text-body-md">1 TB</span></label>
+        </div>
+      </fieldset>
+
+      <button type="button" id="m-apply-close-btn" class="w-full min-h-[44px] px-gutter-md rounded-sm bg-brand-yellow text-on-brand-yellow font-label text-label-lg focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring">
+        <span data-design-text-token="label-lg">Εφαρμογή φίλτρων</span>
+      </button>
+    </section>
+
+    <!-- Active Filters Chips -->
+    <div id="m-active-chips" class="hidden flex-wrap items-center gap-gutter-xs"></div>
+
+    <!-- Product Cards List -->
+    <div id="m-product-list" class="flex flex-col gap-gutter-md">
+      <!-- Populated by inline script -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="m-empty-state" class="hidden flex-col items-center text-center bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg gap-gutter-sm">
+      <span class="material-symbols-outlined text-[32px] text-light-on-surface" aria-hidden="true">search_off</span>
+      <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Δεν βρέθηκαν laptop</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Αφαιρέστε κάποιο φίλτρο για να δείτε διαθέσιμα μοντέλα.</p>
+      <button type="button" id="m-empty-reset" class="min-h-[44px] px-gutter-lg rounded-sm bg-brand-yellow text-on-brand-yellow font-label text-label-lg">
+        <span data-design-text-token="label-lg">Καθαρισμός φίλτρων</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Shared Mobile Footer -->
+  <footer class="bg-brand-charcoal text-on-brand-charcoal border-t border-light-outline-variant mt-auto px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+    <span class="font-title text-title-md text-brand-yellow" data-design-text-token="title-md">e-shop.gr</span>
+    <span class="font-body text-body-md text-on-brand-charcoal/80" data-design-text-token="body-md">Ανασχεδιασμός εμπειρίας αγοράς Laptop — WCAG 2.2 AA</span>
+  </footer>
+
+  <script data-stitch-original-script="7e53e0ac84a55f32===../../images/laptop_lenovo_thinkpad.jpg|||63a15ef47285cadd===../../images/laptop_dell_xps.jpg|||752c757799f3cedd===../../images/laptop_hp_pavilion.jpg|||fbb3c6fa2eaf579d===../../images/laptop_asus_zenbook.jpg|||e7bf6bb5056f16a0===../../images/laptop_apple_macbook.jpg|||5704dda1c10019a1===../../images/laptop_acer_aspire.jpg">
+    (function () {
+      var products = [
+        { id: "PER.924118", brand: "Lenovo", title: 'Lenovo ThinkPad E16 Gen 2 16" FHD+', cpu: "Intel Core Ultra 5", ram: 16, storage: 512, price: 899, stock: "in", stockLabel: "Άμεσα διαθέσιμο", img: "https://lh3.googleusercontent.com/aida/ALJJyrBbiKgiyw5c0xjpWSBb6fGqR-TICn_lG1tVoZUxyil6c2t9ehiZsj29DJ6YmTRgqHHTkT-79RLhX7-rryD9PPfd5NZonJBA2uYMS97282LLtOhAJEQjgSQIJoPMf2a-QtdtRaiHAKn6XyXuj76ai0mhlOPX8fHZYyjGKreVZNvqOqevUZpw4NcWSQ5jf8uTVJR2FHQK1uood7nO28De227HYZMc4R3wiL6azv9X_oMQHoFv9ujZ3YH3uAeoDNlUT70" },
+        { id: "PER.925041", brand: "Dell", title: 'Dell XPS 13 9340 13.4" FHD+', cpu: "Intel Core Ultra 7", ram: 16, storage: 1024, price: 1299, stock: "in", stockLabel: "Άμεσα διαθέσιμο", img: "https://lh3.googleusercontent.com/aida/ALJJyrCmEQkiQAr3z0uBbdNrvMf_-ddgLgxBsOmYTxkgt3ZX9Q9WL1gigTXLkMi8d5Y6qCERVzNBoxjeQDV-NiuCBVg6hQWmNhfscwcpg3qQ8MLrMstf6zZtddz8j3rqyZ5SllI6AjF7GpFX6Kr_RXUiCHsTUNiy_gC_CSKE3MD6dIQnP6cts7JHDIPDYljXz_Ehrg8esc5hmtgt4BQ_y4rOkcnRmc9Vl4BT6mMSkfKrw43GC_2UEgFbkAAVxg" },
+        { id: "PER.921804", brand: "HP", title: 'HP Pavilion 15-eg3005nv 15.6" FHD', cpu: "Intel Core i5-1335U", ram: 8, storage: 512, price: 649, stock: "low", stockLabel: "Περιορισμένο απόθεμα", img: "https://lh3.googleusercontent.com/aida/ALJJyrC5lfV8dYQUVe7RDU3h_v1EQvgzkMnE3GX6iGz4RtfhegcXn6-G4i0AeBOBeEgd5HHGbFpCiI_qu6I_vR4zgIn1gVYqt1Pxu6Uc7LIPxSuQUHVD54yH0RP-Wu9rmZXfmBqNEHFMY4orSG7ogBkfJN5u_-KINWfF1xxxL1yw2leNpAB2p5wk-diOQ5i8RH8TN8dT2nOnc9ffltdrRqdzZ96hZUt9cuqr7EN2KJWDxH7tkEAE7ctmdeDc9FUCFA" },
+        { id: "PER.926310", brand: "ASUS", title: 'ASUS Zenbook 14 OLED 14" 3K', cpu: "AMD Ryzen 7 8840HS", ram: 32, storage: 1024, price: 1399, stock: "in", stockLabel: "Άμεσα διαθέσιμο", img: "https://lh3.googleusercontent.com/aida/ALJJyrBK-LDg29r5lgdYD6nuh8PegftKkB3DPlvzhUg63LU-MTYBatxZf33YDVQLzsHOD2JjN01NpARGGX_WqeQUxBTJWxkvGniQByl6dyUrpBnPmk4ATGEzpBlXjgrEg2SCBNv0xAIMEpZIav4-dAe9CrjW0f9HK5y4FTmPEdl-L_O6hCnBfax3dZ1aVuSaDx6tQNTBP7UlXoOYc4S7HMjqhO9pcg1-jmgQ2vcQarWw1RDLEAFJiRWjW6pqUBdhjbg" },
+        { id: "PER.927112", brand: "Apple", title: 'Apple MacBook Air 13.6" M3', cpu: "Apple M3 8-Core", ram: 16, storage: 512, price: 1249, stock: "in", stockLabel: "Άμεσα διαθέσιμο", img: "https://lh3.googleusercontent.com/aida/ALJJyrC222GbzEg7b-UgI8jkgyN6Jfy73qz1mJ4XE6yegjKjzPJmplmSeo3HE0vmtc3OKAVg2mUyLsG_lq_OQAI8XmyaqzVh4qwDCfLgm0I20506pRrly01YdnNFEX5Z00ITNwigoFR5FGTswj-LXjdKqN4d9HK3esjH4rOvHZeeVwSYWLwgCRXSbiry4kaVviasEFYl7pPzpHwVBKwIXqRN3apITBBP_xh6tbvdVa-CjaxWUbnuSLD_XEcvzy9TtcsF" },
+        { id: "PER.920455", brand: "Acer", title: 'Acer Aspire 5 A515-58P 15.6" FHD', cpu: "Intel Core i3-1315U", ram: 8, storage: 256, price: 469, stock: "in", stockLabel: "Άμεσα διαθέσιμο", img: "https://lh3.googleusercontent.com/aida/ALJJyrBrfMB2covJh-t1ldzHRrHeFUuRvEPhPGSGKA9BfP4wFP0QoOqHjWCiOLz11dZR_YiKHkkbr-xQ1WavMjmeTQ8v8UkPCrizx1JRwnz_vJe3wPwvb2Vcl45VPUup6SWY5Crwh4xQxVAQt6nkL51nN7uWlMj_1JqjhgaGWbudNvuqHB4x_p2WaZGJuxbVX81dB-tPIqFCjAZLdlDcWGbCTcUfgNt1JiveZrExtnBwNvN3Dh7rP6vsLz-opUPfgQ" }
+      ];
+
+      var cartCount = 2;
+      var toggleBtn = document.getElementById("toggle-filters-btn");
+      var panel = document.getElementById("mobile-filters-panel");
+      var listEl = document.getElementById("m-product-list");
+      var emptyEl = document.getElementById("m-empty-state");
+      var countEl = document.getElementById("mobile-results-count");
+      var sortEl = document.getElementById("mobile-sort");
+      var chipsEl = document.getElementById("m-active-chips");
+      var feedbackEl = document.getElementById("mobile-feedback");
+      var feedbackText = document.getElementById("mobile-feedback-text");
+
+      toggleBtn.addEventListener("click", function () {
+        var expanded = toggleBtn.getAttribute("aria-expanded") === "true";
+        toggleBtn.setAttribute("aria-expanded", String(!expanded));
+        if (expanded) {
+          panel.classList.add("hidden");
+          panel.classList.remove("flex");
+        } else {
+          panel.classList.remove("hidden");
+          panel.classList.add("flex");
+        }
+      });
+
+      function formatPrice(v) {
+        return v.toLocaleString("el-GR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+      }
+
+      function getChecked(name) {
+        var nodes = document.querySelectorAll('input[name="' + name + '"]:checked');
+        var out = [];
+        for (var i = 0; i < nodes.length; i++) out.push(nodes[i].value);
+        return out;
+      }
+
+      function render() {
+        var brands = getChecked("m-brand");
+        var rams = getChecked("m-ram");
+        var storages = getChecked("m-storage");
+        var minP = document.getElementById("m-price-min").value ? parseFloat(document.getElementById("m-price-min").value) : null;
+        var maxP = document.getElementById("m-price-max").value ? parseFloat(document.getElementById("m-price-max").value) : null;
+        var q = document.getElementById("header-search-mobile").value.trim().toLowerCase();
+
+        var activeCount = brands.length + rams.length + storages.length + (minP !== null ? 1 : 0) + (maxP !== null ? 1 : 0);
+        document.getElementById("toggle-filters-label").textContent = activeCount > 0 ? "Φίλτρα (" + activeCount + ")" : "Φίλτρα";
+
+        var filtered = products.filter(function (p) {
+          if (brands.length && brands.indexOf(p.brand) === -1) return false;
+          if (rams.length && rams.indexOf(String(p.ram)) === -1) return false;
+          if (storages.length && storages.indexOf(String(p.storage)) === -1) return false;
+          if (minP !== null && p.price < minP) return false;
+          if (maxP !== null && p.price > maxP) return false;
+          if (q && (p.title.toLowerCase().indexOf(q) === -1 && p.brand.toLowerCase().indexOf(q) === -1)) return false;
+          return true;
+        });
+
+        if (sortEl.value === "price-asc") filtered.sort(function (a, b) { return a.price - b.price; });
+        if (sortEl.value === "price-desc") filtered.sort(function (a, b) { return b.price - a.price; });
+
+        countEl.textContent = filtered.length + " από " + products.length + " laptop";
+
+        chipsEl.innerHTML = "";
+        var allChips = [];
+        brands.forEach(function (b) { allChips.push(b); });
+        rams.forEach(function (r) { allChips.push(r + " GB RAM"); });
+        storages.forEach(function (s) { allChips.push((s === "1024" ? "1 TB" : s + " GB") + " SSD"); });
+        if (allChips.length > 0) {
+          chipsEl.classList.remove("hidden");
+          chipsEl.classList.add("flex");
+          allChips.forEach(function (label) {
+            var span = document.createElement("span");
+            span.className = "inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface border border-light-outline font-label text-label-md";
+            span.textContent = label;
+            chipsEl.appendChild(span);
+          });
+        } else {
+          chipsEl.classList.add("hidden");
+          chipsEl.classList.remove("flex");
+        }
+
+        if (filtered.length === 0) {
+          listEl.classList.add("hidden");
+          emptyEl.classList.remove("hidden");
+          emptyEl.classList.add("flex");
+        } else {
+          listEl.classList.remove("hidden");
+          emptyEl.classList.add("hidden");
+          emptyEl.classList.remove("flex");
+        }
+
+        listEl.innerHTML = "";
+        filtered.forEach(function (p) {
+          var badgeCls = p.stock === "in" ? "bg-light-success-container text-light-on-success-container" : "bg-light-warning-container text-light-on-warning-container";
+          var badgeIcon = p.stock === "in" ? "check_circle" : "schedule";
+          var card = document.createElement("article");
+          card.setAttribute("data-component-id", "card-action");
+          card.setAttribute("data-component-type", "card");
+          card.setAttribute("data-component-variant", "action");
+          card.className = "bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm";
+          card.innerHTML =
+            '<div class="aspect-[4/3] w-full bg-light-surface rounded-sm overflow-hidden flex items-center justify-center p-gutter-sm border border-light-surface-container">' +
+              '<img src="' + p.img + '" alt="' + p.title + '" class="w-full h-full object-contain" />' +
+            '</div>' +
+            '<div class="flex flex-wrap items-center justify-between gap-gutter-xs">' +
+              '<span class="font-label text-label-md text-light-on-surface-variant uppercase" data-design-text-token="label-md">' + p.brand + '</span>' +
+              '<span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm font-label text-label-md ' + badgeCls + '">' +
+                '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">' + badgeIcon + '</span>' +
+                '<span data-design-text-token="label-md">' + p.stockLabel + '</span>' +
+              '</span>' +
+            '</div>' +
+            '<h2 class="font-title text-title-md text-light-on-surface">' +
+              '<a href="../product-mobile/ProductMobile.html" class="hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring rounded-sm">' +
+                '<span data-design-text-token="title-md">' + p.title + '</span>' +
+              '</a>' +
+            '</h2>' +
+            '<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">' + p.cpu + ' · ' + p.ram + ' GB RAM · ' + (p.storage === 1024 ? "1 TB" : p.storage + " GB") + ' SSD</p>' +
+            '<div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm">' +
+              '<div class="flex items-baseline justify-between">' +
+                '<span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">' + formatPrice(p.price) + '</span>' +
+                '<span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">με ΦΠΑ</span>' +
+              '</div>' +
+              '<button type="button" data-title="' + p.title + '" class="m-add-btn w-full inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-sm bg-brand-yellow text-on-brand-yellow font-label text-label-lg focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring">' +
+                '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_shopping_cart</span>' +
+                '<span data-design-text-token="label-lg">Προσθήκη στο καλάθι</span>' +
+              '</button>' +
+            '</div>';
+          listEl.appendChild(card);
+        });
+
+        var btns = listEl.querySelectorAll(".m-add-btn");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].addEventListener("click", function (e) {
+            cartCount += 1;
+            document.getElementById("header-cart-count").querySelector("span").textContent = String(cartCount);
+            document.getElementById("header-cart-link").setAttribute("aria-label", "Καλάθι αγορών, " + cartCount + " προϊόντα");
+            feedbackText.textContent = "Το «" + e.currentTarget.getAttribute("data-title") + "» προστέθηκε στο καλάθι.";
+            feedbackEl.classList.remove("hidden");
+            feedbackEl.classList.add("flex");
+          });
+        }
+      }
+
+      function clearAll() {
+        var cbs = panel.querySelectorAll('input[type="checkbox"]');
+        for (var i = 0; i < cbs.length; i++) cbs[i].checked = false;
+        document.getElementById("m-price-min").value = "";
+        document.getElementById("m-price-max").value = "";
+        document.getElementById("header-search-mobile").value = "";
+        render();
+      }
+
+      document.getElementById("m-apply-close-btn").addEventListener("click", function () {
+        render();
+        toggleBtn.setAttribute("aria-expanded", "false");
+        panel.classList.add("hidden");
+        panel.classList.remove("flex");
+      });
+      document.getElementById("m-clear-btn").addEventListener("click", clearAll);
+      document.getElementById("m-empty-reset").addEventListener("click", clearAll);
+      sortEl.addEventListener("change", render);
+      document.getElementById("mobile-search-form").addEventListener("submit", function (e) { e.preventDefault(); render(); });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Καλάθι Αγορών — e-shop.gr</title>
+  <meta name="description" content="Διαχείριση ποσοτήτων και αφαίρεση προϊόντων στο καλάθι αγορών." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Μετάβαση στο κύριο περιεχόμενο</a>
+
+  <header class="site-header">
+    <div class="container header-top">
+      <div class="header-bar-row">
+        <a href="/index.html" class="brand-link" aria-label="e-shop.gr — Αρχική σελίδα Laptop">
+          <span class="brand-badge">e-shop.gr</span>
+          <span class="brand-section">Laptops</span>
+        </a>
+
+        <a href="/cart.html" id="header-cart-link" aria-current="page" class="header-cart-link" aria-label="Καλάθι αγορών, 0 προϊόντα">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+          <span>Καλάθι</span>
+          <span id="header-cart-count" aria-hidden="true" class="cart-badge-count tabular-nums">0</span>
+        </a>
+      </div>
+
+      <form role="search" id="header-search-form" action="/products.html" method="get" class="header-search-form">
+        <label for="header-search-input" class="sr-only">Αναζήτηση laptop ανά μοντέλο, επεξεργαστή ή μάρκα</label>
+        <input
+          id="header-search-input"
+          name="q"
+          type="search"
+          placeholder="Αναζήτηση laptop (π.χ. ThinkPad, 16GB RAM, Dell)..."
+          class="header-search-input"
+        />
+        <button type="submit" class="header-search-btn" aria-label="Αναζήτηση">
+          <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          <span class="header-search-label">Αναζήτηση</span>
+        </button>
+      </form>
+    </div>
+
+    <nav aria-label="Κύρια πλοήγηση" class="primary-nav">
+      <div class="container">
+        <ul class="primary-nav-list">
+          <li>
+            <a href="/index.html" class="nav-link">Αρχική</a>
+          </li>
+          <li>
+            <a href="/products.html" class="nav-link">Όλα τα Laptop</a>
+          </li>
+          <li class="nav-item-desktop">
+            <a href="/products.html?category=business" class="nav-link">Επαγγελματικά</a>
+          </li>
+          <li class="nav-item-desktop">
+            <a href="/products.html?category=ultrabook" class="nav-link">Ultrabook</a>
+          </li>
+          <li class="nav-item-desktop">
+            <a href="/products.html?category=student" class="nav-link">Φοιτητικά</a>
+          </li>
+          <li class="nav-item-mobile">
+            <a href="/cart.html" class="nav-link" aria-current="page">Καλάθι</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container main-content">
+    <div class="section-header-row">
+      <h1 class="page-title">Καλάθι Αγορών</h1>
+      <a href="/products.html" class="text-action-link">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        <span>Συνέχεια αγορών</span>
+      </a>
+    </div>
+
+    <!-- Live Status & Error Feedback -->
+    <div id="cart-feedback" role="status" aria-live="polite" class="status-banner status-banner--info" hidden>
+      <div class="status-banner-msg">
+        <span class="material-symbols-outlined" aria-hidden="true">info</span>
+        <span id="cart-feedback-text"></span>
+      </div>
+    </div>
+
+    <div id="cart-error" role="alert" aria-live="assertive" class="status-banner status-banner--error" hidden>
+      <div class="status-banner-msg">
+        <span class="material-symbols-outlined" aria-hidden="true">error</span>
+        <span id="cart-error-text"></span>
+      </div>
+    </div>
+
+    <div id="cart-loading" class="loading-box" role="status" aria-live="polite">
+      Φόρτωση καλαθιού αγορών...
+    </div>
+
+    <div id="cart-content" class="cart-layout" hidden>
+      <section aria-label="Προϊόντα στο καλάθι" id="cart-items-list" class="cart-items-list"></section>
+
+      <aside aria-label="Σύνοψη τιμής" class="cart-summary-card">
+        <h2 class="cart-summary-title">Σύνοψη Καλαθιού</h2>
+        <dl class="cart-summary-dl">
+          <div class="cart-summary-row">
+            <dt>Πλήθος προϊόντων</dt>
+            <dd id="summary-count" class="tabular-nums">0</dd>
+          </div>
+          <div class="cart-summary-row">
+            <dt>Υποσύνολο</dt>
+            <dd id="summary-subtotal" class="tabular-nums">0,00 €</dd>
+          </div>
+          <div class="cart-summary-row">
+            <dt>Αποστολή</dt>
+            <dd class="cart-summary-shipping">Δωρεάν</dd>
+          </div>
+          <div class="cart-summary-total-row">
+            <dt>Σύνολο (με ΦΠΑ)</dt>
+            <dd id="summary-total" class="tabular-nums">0,00 €</dd>
+          </div>
+        </dl>
+        <p class="cart-summary-note">
+          Οι τιμές υπολογίζονται στον διακομιστή και ενημερώνονται αυτόματα με κάθε αλλαγή ποσότητας ή αφαίρεση προϊόντος.
+        </p>
+        <a href="/products.html" class="btn btn-primary btn-full">
+          <span class="material-symbols-outlined" aria-hidden="true">laptop_mac</span>
+          <span>Προσθήκη περισσότερων Laptop</span>
+        </a>
+      </aside>
+    </div>
+
+    <section id="empty-cart-state" class="empty-state-card" hidden>
+      <span class="empty-state-icon" aria-hidden="true">
+        <span class="material-symbols-outlined">shopping_cart_off</span>
+      </span>
+      <h2 class="empty-state-title">Το καλάθι σας είναι άδειο</h2>
+      <p class="empty-state-desc">
+        Δεν έχετε προσθέσει ακόμη κάποιο laptop. Εξερευνήστε τον κατάλογο για να βρείτε το μοντέλο που σας ταιριάζει.
+      </p>
+      <a href="/products.html" id="empty-cart-cta" class="btn btn-primary btn-lg">
+        <span class="material-symbols-outlined" aria-hidden="true">laptop_mac</span>
+        <span>Αναζήτηση Laptop</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-group">
+        <span class="footer-brand">e-shop.gr</span>
+        <span class="footer-note">Εκπαιδευτικό πρωτότυπο ανασχεδιασμού Laptop — WCAG 2.2 AA</span>
+      </div>
+      <div class="footer-links">
+        <a href="/products.html" class="footer-link">Κατάλογος Laptop</a>
+        <a href="/cart.html" class="footer-link">Καλάθι Αγορών</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/cart.js"></script>
+</body>
+</html>

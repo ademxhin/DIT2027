@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Λεπτομέρειες Laptop — e-shop.gr</title>
+  <meta name="description" content="Αναλυτικά τεχνικά χαρακτηριστικά, διαθεσιμότητα και προσθήκη στο καλάθι." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Μετάβαση στο κύριο περιεχόμενο</a>
+
+  <header class="site-header">
+    <div class="container header-top">
+      <div class="header-bar-row">
+        <a href="/index.html" class="brand-link" aria-label="e-shop.gr — Αρχική σελίδα Laptop">
+          <span class="brand-badge">e-shop.gr</span>
+          <span class="brand-section">Laptops</span>
+        </a>
+
+        <a href="/cart.html" id="header-cart-link" class="header-cart-link" aria-label="Καλάθι αγορών, 0 προϊόντα">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+          <span>Καλάθι</span>
+          <span id="header-cart-count" aria-hidden="true" class="cart-badge-count tabular-nums">0</span>
+        </a>
+      </div>
+
+      <form role="search" id="header-search-form" action="/products.html" method="get" class="header-search-form">
+        <label for="header-search-input" class="sr-only">Αναζήτηση laptop ανά μοντέλο, επεξεργαστή ή μάρκα</label>
+        <input
+          id="header-search-input"
+          name="q"
+          type="search"
+          placeholder="Αναζήτηση laptop (π.χ. ThinkPad, 16GB RAM, Dell)..."
+          class="header-search-input"
+        />
+        <button type="submit" class="header-search-btn" aria-label="Αναζήτηση">
+          <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          <span class="header-search-label">Αναζήτηση</span>
+        </button>
+      </form>
+    </div>
+
+    <nav aria-label="Κύρια πλοήγηση" class="primary-nav">
+      <div class="container">
+        <ul class="primary-nav-list">
+          <li>
+            <a href="/index.html" class="nav-link">Αρχική</a>
+          </li>
+          <li>
+            <a href="/products.html" class="nav-link" aria-current="page">Όλα τα Laptop</a>
+          </li>
+          <li class="nav-item-desktop">
+            <a href="/products.html?category=business" class="nav-link">Επαγγελματικά</a>
+          </li>
+          <li class="nav-item-desktop">
+            <a href="/products.html?category=ultrabook" class="nav-link">Ultrabook</a>
+          </li>
+          <li class="nav-item-desktop">
+            <a href="/products.html?category=student" class="nav-link">Φοιτητικά</a>
+          </li>
+          <li class="nav-item-mobile">
+            <a href="/cart.html" class="nav-link">Καλάθι</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container main-content">
+    <nav aria-label="Διαδρομή σελίδας" class="breadcrumb">
+      <a href="/index.html">Αρχική</a>
+      <span aria-hidden="true">/</span>
+      <a href="/products.html">Laptop</a>
+      <span aria-hidden="true">/</span>
+      <span id="pdp-breadcrumb-title" aria-current="page" class="breadcrumb-current">Φόρτωση...</span>
+    </nav>
+
+    <a href="/products.html" class="mobile-back-link">
+      <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      <span>Επιστροφή στα Laptop</span>
+    </a>
+
+    <!-- Live Status & Error Feedback -->
+    <div id="pdp-feedback" role="status" aria-live="polite" class="status-banner status-banner--success" hidden>
+      <div class="status-banner-msg">
+        <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+        <span id="pdp-feedback-text"></span>
+      </div>
+      <a href="/cart.html" class="btn btn-secondary">Μετάβαση στο καλάθι</a>
+    </div>
+
+    <div id="pdp-error" role="alert" aria-live="assertive" class="status-banner status-banner--error" hidden>
+      <div class="status-banner-msg">
+        <span class="material-symbols-outlined" aria-hidden="true">error</span>
+        <span id="pdp-error-text"></span>
+      </div>
+      <a href="/products.html" class="btn btn-secondary">Επιστροφή στον κατάλογο</a>
+    </div>
+
+    <div id="pdp-loading" class="loading-box" role="status" aria-live="polite">
+      Φόρτωση χαρακτηριστικών laptop...
+    </div>
+
+    <div id="pdp-content" hidden>
+      <section aria-labelledby="product-title" class="pdp-overview">
+        <div class="pdp-gallery">
+          <div id="pdp-main-image-box" class="pdp-main-image-box"></div>
+          <div id="pdp-thumbs-grid" class="pdp-thumbs-grid" role="group" aria-label="Εικόνες προϊόντος"></div>
+        </div>
+
+        <div class="pdp-info">
+          <div>
+            <div class="pdp-kicker-row">
+              <span id="pdp-brand" class="product-brand"></span>
+              <span id="pdp-sku" class="mono"></span>
+            </div>
+            <h1 id="product-title" class="pdp-title"></h1>
+          </div>
+
+          <div class="pdp-availability">
+            <span id="pdp-stock-badge" class="stock-badge"></span>
+            <span id="pdp-shipping" class="product-vat-note"></span>
+          </div>
+
+          <ul id="pdp-highlights" class="pdp-highlights"></ul>
+
+          <div class="pdp-purchase-box">
+            <div class="pdp-price-row">
+              <span id="pdp-price" class="pdp-price tabular-nums"></span>
+              <span class="product-vat-note">Τελική τιμή με ΦΠΑ 24%</span>
+            </div>
+
+            <div class="pdp-actions-row">
+              <div role="group" aria-labelledby="pdp-qty-label" class="qty-stepper">
+                <span id="pdp-qty-label" class="sr-only">Ποσότητα</span>
+                <button type="button" id="qty-dec" aria-label="Μείωση ποσότητας" class="qty-btn qty-btn--dec" disabled>
+                  <span class="material-symbols-outlined" aria-hidden="true">remove</span>
+                </button>
+                <input
+                  id="pdp-qty-input"
+                  type="number"
+                  inputmode="numeric"
+                  min="1"
+                  max="10"
+                  step="1"
+                  value="1"
+                  aria-label="Ποσότητα"
+                  class="qty-input tabular-nums"
+                />
+                <button type="button" id="qty-inc" aria-label="Αύξηση ποσότητας" class="qty-btn qty-btn--inc">
+                  <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                </button>
+              </div>
+
+              <button type="button" id="pdp-add-btn" class="btn btn-primary btn-lg">
+                <span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span>
+                <span id="pdp-add-label">Προσθήκη στο καλάθι</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="specs-heading" class="specs-card">
+        <h2 id="specs-heading" class="specs-heading">Τεχνικά Χαρακτηριστικά</h2>
+        <div class="specs-table-wrap">
+          <table class="specs-table">
+            <caption id="pdp-specs-caption" class="sr-only">Πλήρεις τεχνικές προδιαγραφές</caption>
+            <tbody id="pdp-specs-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-group">
+        <span class="footer-brand">e-shop.gr</span>
+        <span class="footer-note">Εκπαιδευτικό πρωτότυπο ανασχεδιασμού Laptop — WCAG 2.2 AA</span>
+      </div>
+      <div class="footer-links">
+        <a href="/products.html" class="footer-link">Κατάλογος Laptop</a>
+        <a href="/cart.html" class="footer-link">Καλάθι Αγορών</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/product.js"></script>
+</body>
+</html>
