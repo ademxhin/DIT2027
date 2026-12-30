@@ -1,1 +1,46 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210" role="img" aria-label="LAPTOP"><rect width="300" height="210" rx="12" fill="#F5F5F5"/><rect x="60" y="45" width="180" height="110" rx="8" fill="#2B2B2B" stroke="#1B1C1C" stroke-width="4"/><rect x="70" y="55" width="160" height="90" rx="3" fill="#E6EEF8"/><path d="M40 160 L260 160 L245 178 L55 178 Z" fill="#4A4A4A"/><rect x="16" y="16" width="110" height="22" rx="4" fill="#FFD100"/><text x="24" y="31" font-family="sans-serif" font-size="11" font-weight="700" fill="#1B1C1C">LAPTOP</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350">
+ <defs>
+  <linearGradient id="screen" x2=".82" y2="1">
+   <stop stop-color="#152343"/><stop offset=".38" stop-color="#3543b6"/><stop offset="1" stop-color="#6446ed"/>
+  </linearGradient>
+  <linearGradient id="body" x1="0" x2="1" y1="0" y2=".15">
+   <stop stop-color="#535e6a"/><stop offset=".1" stop-color="#cdd2dc"/><stop offset=".34" stop-color="#f5f7fa"/><stop offset=".73" stop-color="#a9afbf"/><stop offset=".92" stop-color="#e3e6ed"/><stop offset="1" stop-color="#838d9e"/>
+  </linearGradient>
+  <linearGradient id="lip" x2=".1" y2="1">
+   <stop stop-color="#b8c3d6"/><stop offset="1" stop-color="#546174"/>
+  </linearGradient>
+  <linearGradient id="wave1" x2=".85" y2=".55">
+   <stop stop-color="#25ccff"/><stop offset=".6" stop-color="#1564fc"/><stop offset="1" stop-color="#09085c"/>
+  </linearGradient>
+  <linearGradient id="wave2" x2=".2" y2="1">
+   <stop stop-color="#b1f2fc"/><stop offset=".22" stop-color="#5ae1ff"/><stop offset=".6" stop-color="#4363ea"/><stop offset="1" stop-color="#101268"/>
+  </linearGradient>
+  <linearGradient id="wave3" x1=".1" x2=".8" y1=".4" y2=".74">
+   <stop stop-color="#380d98"/><stop offset=".55" stop-color="#992ded"/><stop offset="1" stop-color="#ffabe5"/>
+  </linearGradient>
+  <pattern id="keys" width="24" height="5" patternUnits="userSpaceOnUse">
+   <rect x="1" y=".35" rx="1" width="21.5" height="4.1" fill="#29303e"/>
+  </pattern>
+  <radialGradient id="shadow">
+   <stop stop-color="#0d1124" stop-opacity=".8"/><stop offset="1" stop-color="#0d1124" stop-opacity="0"/>
+  </radialGradient>
+  <clipPath id="display"><rect x="85" y="33" width="390" height="227" rx="5"/></clipPath>
+ </defs>
+ <ellipse cx="281" cy="322" rx="275" ry="23" fill="url(#shadow)"/>
+ <rect x="73" y="21" width="414" height="255" rx="15" fill="#131823" stroke="url(#body)" stroke-width="3"/>
+ <circle cx="280" cy="27" r="2.1" fill="#495669"/>
+ <g clip-path="url(#display)">
+  <rect width="500" height="275" fill="url(#screen)"/>
+  <path d="M50 190 Q130 150 201 64 T370 22 Q307 67 314 170 T458 300H50Z" fill="url(#wave3)"/>
+  <path d="M506 0Q425 81 316 82C146 85 196 249 35 200V277H510Z" fill="url(#wave2)"/>
+  <path d="M520 143C418 44 326 106 249 202S88 217 33 138V330H510Z" fill="url(#wave1)"/>
+  <path d="M513 85C406 103 377 290 204 263S55 102 22 123V295H510Z" fill="url(#wave3)"/>
+  <path d="M489 134C370 119 320 322 114 214Q300 377 500 240Z" fill="url(#wave2)"/>
+ </g>
+ <path d="M74 271H486L536 309Q534 320 519 321H41Q25 320 24 309Z" fill="url(#lip)"/>
+ <path d="M75 270H485L536 309Q532 312 526 312H34Q28 312 24 309Z" fill="url(#body)"/>
+ <rect x="114" y="269" width="332" height="4" rx="1" fill="#151b24"/>
+ <path d="M93 275H467L490 296H70Z" fill="url(#keys)"/>
+ <path d="M230 298H330L337 308H223Z" fill="#c5c9d2" stroke="#999fa9"/>
+ <path d="M225 312H335L330 316H230Z" fill="#667180"/>
+</svg>

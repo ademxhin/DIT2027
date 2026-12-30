@@ -1,7 +1,6 @@
 import { fetchJson, formatPriceCents } from './api.js';
 import {
   buildCategoryUrl,
-  createMaterialIcon,
   createProductImage,
   createStockBadge,
   initCategoryDrawer,
@@ -19,7 +18,7 @@ const feedbackText = document.getElementById('pdp-feedback-text');
 const contentEl = document.getElementById('pdp-content');
 
 const mainImageBox = document.getElementById('pdp-main-image-box');
-const thumbsGrid = document.getElementById('pdp-thumbs-grid');
+const qtyError = document.getElementById('qty-error');
 const brandEl = document.getElementById('pdp-brand');
 const skuEl = document.getElementById('pdp-sku');
 const titleEl = document.getElementById('product-title');
@@ -48,6 +47,7 @@ function clampQty(raw) {
 function updateQtyControls() {
   const val = clampQty(qtyInput.value);
   qtyInput.value = String(val);
+  validateQuantity();
   const maxAllowed = currentProduct ? Math.min(10, Math.max(1, currentProduct.stockQty)) : 10;
   qtyDecBtn.disabled = val <= 1;
   qtyIncBtn.disabled = val >= maxAllowed;
@@ -80,9 +80,11 @@ function renderBreadcrumb(product) {
   breadcrumbNav.appendChild(cur);
 
   if (backLink) {
-    backLink.href = buildCategoryUrl(product.categorySlug);
+    const from = document.referrer ? new URL(document.referrer) : null;
+    const fromCatalog = from?.origin === location.origin && from.pathname === '/products.html';
+    backLink.href = fromCatalog ? from.href : buildCategoryUrl(product.categorySlug);
     const span = backLink.querySelector('span:last-child');
-    if (span) span.textContent = `Επιστροφή σε ${product.categoryName}`;
+    if (span) span.textContent = fromCatalog ? 'Επιστροφή στα αποτελέσματα' : `Επιστροφή σε ${product.categoryName}`;
   }
 }
 
@@ -94,11 +96,11 @@ function renderProduct(product) {
   mainImageBox.replaceChildren(
     createProductImage(product.imageUrl, product.title, product.shortTitle)
   );
-  thumbsGrid.replaceChildren();
+  document.getElementById('glossary').hidden = product.categorySlug !== 'laptops';
 
   brandEl.textContent = product.brand;
   skuEl.textContent = `Κωδικός: ${product.sku}`;
-  titleEl.textContent = product.fullTitle || product.title;
+  titleEl.textContent = product.title;
   if (descEl) descEl.textContent = product.description || '';
 
   const badge = createStockBadge(product);
@@ -111,7 +113,9 @@ function renderProduct(product) {
       : 'Δωρεάν αποστολή • Παράδοση σε 1–3 εργάσιμες ημέρες';
 
   highlightsEl.replaceChildren();
-  const entries = Object.entries(product.specs || {});
+  const priority = ['Μνήμη RAM', 'Αποθήκευση', 'Επεξεργαστής', 'Οθόνη'];
+  const rank = key => priority.includes(key) ? priority.indexOf(key) : priority.length;
+  const entries = Object.entries(product.specs || {}).sort(([a], [b]) => rank(a) - rank(b));
   for (const [k, v] of entries.slice(0, 4)) {
     const li = document.createElement('li');
     li.textContent = `${k}: ${v}`;
@@ -139,6 +143,7 @@ function renderProduct(product) {
     specsTbody.appendChild(tr);
   }
 
+  qtyInput.max = String(Math.min(10, product.stockQty));
   if (product.stockQty <= 0) {
     addBtn.disabled = true;
     qtyInput.disabled = true;
@@ -152,7 +157,11 @@ function renderProduct(product) {
 }
 
 async function addToCart() {
-  if (!currentProduct) return;
+  if (!currentProduct || addBtn.disabled) return;
+  if (!validateQuantity()) {
+    qtyInput.focus();
+    return;
+  }
   feedbackBanner.hidden = true;
   errorBanner.hidden = true;
   addBtn.disabled = true;
@@ -170,9 +179,11 @@ async function addToCart() {
     updateHeaderCartBadge(data.cart?.summary?.totalQty ?? 0);
     feedbackText.textContent = data.message || 'Το προϊόν προστέθηκε στο καλάθι.';
     feedbackBanner.hidden = false;
+    feedbackBanner.focus();
   } catch (err) {
     errorText.textContent = err.message || 'Αδυναμία προσθήκης στο καλάθι.';
     errorBanner.hidden = false;
+    errorBanner.focus();
   } finally {
     addBtn.disabled = currentProduct.stockQty <= 0;
   }
@@ -181,14 +192,29 @@ async function addToCart() {
 qtyDecBtn.addEventListener('click', () => {
   qtyInput.value = String(clampQty(Number(qtyInput.value) - 1));
   updateQtyControls();
+  if (qtyDecBtn.disabled) qtyInput.focus();
 });
 
 qtyIncBtn.addEventListener('click', () => {
   qtyInput.value = String(clampQty(Number(qtyInput.value) + 1));
   updateQtyControls();
+  if (qtyIncBtn.disabled) qtyInput.focus();
 });
 
-qtyInput.addEventListener('change', updateQtyControls);
+function validateQuantity() {
+  const valid = qtyInput.validity.valid;
+  qtyError.hidden = valid;
+  qtyInput.setAttribute('aria-invalid', String(!valid));
+  qtyError.textContent = valid ? '' : `Δώσε ακέραια ποσότητα από 1 έως ${qtyInput.max}.`;
+  return valid;
+}
+
+qtyInput.addEventListener('input', () => {
+  if (validateQuantity()) updateQtyControls();
+});
+qtyInput.addEventListener('keydown', event => {
+  if (event.key === 'Enter') addToCart();
+});
 addBtn.addEventListener('click', addToCart);
 
 async function init() {
@@ -207,6 +233,8 @@ async function init() {
   try {
     const data = await fetchJson(`/api/products/${encodeURIComponent(id)}`);
     renderProduct(data.product);
+    // Keep the confirmation and its cart link next to the originating action.
+    document.getElementById('pdp-purchase').after(feedbackBanner);
     loadingEl.hidden = true;
     contentEl.hidden = false;
   } catch (err) {

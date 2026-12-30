@@ -5,10 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Κατάλογος Προϊόντων — e-shop.gr</title>
   <meta name="description" content="Αναζήτηση και φιλτράρισμα προϊόντων ανά κατηγορία, κατασκευαστή, τεχνικά χαρακτηριστικά και τιμή." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="icon" href="/images/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
@@ -16,81 +13,50 @@
 
   <header class="site-header">
     <div class="container header-top">
-      <div class="header-bar-row">
-        <a href="/index.html" class="brand-link" aria-label="e-shop.gr — Αρχική σελίδα">
-          <span class="brand-badge">e-shop.gr</span>
-        </a>
-
-        <a href="/cart.html" id="header-cart-link" class="header-cart-link" aria-label="Καλάθι αγορών, 0 προϊόντα">
-          <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
-          <span>Καλάθι</span>
-          <span id="header-cart-count" aria-hidden="true" class="cart-badge-count tabular-nums">0</span>
-        </a>
-      </div>
-
+      <a href="/index.html" class="brand-link" aria-label="e-shop.gr — Αρχική σελίδα">
+        <span>e-shop<span>.gr</span></span>
+      </a>
       <form role="search" id="header-search-form" action="/products.html" method="get" class="header-search-form">
         <label for="header-search-input" class="sr-only">Αναζήτηση προϊόντων στο e-shop.gr</label>
-        <input
-          id="header-search-input"
-          name="q"
-          type="search"
-          placeholder="Αναζήτηση στο e-shop.gr (π.χ. laptop 16GB, OLED TV, Bosch)..."
-          class="header-search-input"
-        />
+        <input id="header-search-input" name="q" type="search" maxlength="200"
+          placeholder="Αναζήτηση προϊόντος ή κωδικού" class="header-search-input" />
         <button type="submit" class="header-search-btn" aria-label="Αναζήτηση">
-          <span class="material-symbols-outlined" aria-hidden="true">search</span>
-          <span class="header-search-label">Αναζήτηση</span>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="/images/icons.svg#search"></use></svg>
         </button>
       </form>
+      <a href="/cart.html" id="header-cart-link" class="header-cart-link">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="/images/icons.svg#shopping_cart"></use></svg>
+        <span>Καλάθι</span>
+        <span id="header-cart-count" class="cart-badge-count tabular-nums">0</span>
+        <span id="header-cart-unit" class="sr-only">τεμάχια</span>
+      </a>
     </div>
-
     <nav aria-label="Κύρια πλοήγηση" class="primary-nav">
-      <div class="container">
-        <ul class="primary-nav-list">
-          <li>
-            <button
-              type="button"
-              id="nav-categories-toggle"
-              class="nav-categories-btn"
-              aria-expanded="false"
-              aria-controls="categories-drawer"
-            >
-              <span class="material-symbols-outlined" aria-hidden="true">menu</span>
-              <span>Κατηγορίες</span>
-            </button>
-          </li>
-          <li>
-            <a href="/index.html" class="nav-link">Αρχική</a>
-          </li>
-          <li>
-            <a href="/products.html" class="nav-link" data-nav-cat="all">Όλα τα προϊόντα</a>
-          </li>
-          <li class="nav-item-desktop">
-            <a href="/products.html?category=ypologistes" class="nav-link" data-nav-cat="ypologistes">Υπολογιστές</a>
-          </li>
-          <li class="nav-item-desktop">
-            <a href="/products.html?category=laptops" class="nav-link" data-nav-cat="laptops">Laptops</a>
-          </li>
-          <li class="nav-item-desktop">
-            <a href="/products.html?offer=1" class="nav-link" data-nav-cat="offer">Προσφορές</a>
-          </li>
-          <li class="nav-item-mobile">
-            <a href="/cart.html" class="nav-link">Καλάθι</a>
-          </li>
-        </ul>
-      </div>
+      <ul class="container primary-nav-list">
+        <li>
+          <button type="button" id="nav-categories-toggle" class="nav-categories-btn"
+            aria-expanded="false" aria-controls="categories-drawer">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/images/icons.svg#menu"></use></svg> Κατηγορίες
+          </button>
+        </li>
+        <li class="nav-item-desktop"><a href="/products.html" class="nav-link">Όλα τα προϊόντα</a></li>
+        <li><a id="nav-laptops" href="/products.html?category=laptops" class="nav-link">Laptops</a></li>
+        <li class="nav-item-desktop"><a href="/products.html?category=ypologistes" class="nav-link">Υπολογιστές</a></li>
+        <li class="nav-item-desktop"><a href="/products.html?category=tilepikoinonies" class="nav-link">Τηλεπικοινωνίες</a></li>
+        <li class="nav-item-wide"><a href="/products.html?category=ichos-eikona" class="nav-link">Ήχος &amp; εικόνα</a></li>
+        <li><a href="/products.html?offer=1" class="nav-link nav-offers"><svg class="icon" aria-hidden="true" focusable="false"><use href="/images/icons.svg#discount"></use></svg> Προσφορές</a></li>
+      </ul>
     </nav>
-
     <div id="categories-drawer" class="categories-drawer" hidden>
       <div class="container">
         <div class="categories-drawer-header">
-          <h2 class="categories-drawer-title">Όλες οι κατηγορίες του e-shop.gr</h2>
+          <h2 class="categories-drawer-title">Κατηγορίες προϊόντων</h2>
           <button type="button" id="categories-drawer-close" class="btn btn-secondary">
-            <span class="material-symbols-outlined" aria-hidden="true">close</span>
-            <span>Κλείσιμο</span>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="/images/icons.svg#close"></use></svg> Κλείσιμο
           </button>
         </div>
         <div id="categories-drawer-grid" class="categories-drawer-grid"></div>
+        <a class="text-action-link" href="/products.html">Όλα τα προϊόντα <svg class="icon" aria-hidden="true" focusable="false"><use href="/images/icons.svg#arrow_forward"></use></svg></a>
       </div>
     </div>
   </header>
@@ -106,21 +72,13 @@
       <p id="catalog-subtitle" class="product-summary-text" hidden></p>
     </div>
 
-    <div id="subcategories-bar" class="subcategories-bar" aria-label="Υποκατηγορίες" hidden></div>
-
-    <!-- Live Status & Error Feedback -->
-    <div id="catalog-feedback" role="status" aria-live="polite" class="status-banner status-banner--success" hidden>
-      <div class="status-banner-msg">
-        <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
-        <span id="catalog-feedback-text"></span>
-      </div>
-      <a href="/cart.html" class="btn btn-secondary">Προβολή καλαθιού</a>
-    </div>
+    <div id="subcategories-bar" class="subcategories-bar" role="navigation" aria-label="Υποκατηγορίες" hidden></div>
 
     <div id="catalog-error" role="alert" aria-live="assertive" class="status-banner status-banner--error" hidden>
       <div class="status-banner-msg">
-        <span class="material-symbols-outlined" aria-hidden="true">error</span>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="/images/icons.svg#error"></use></svg>
         <span id="catalog-error-text"></span>
+        <a href="/products.html">Επιστροφή στον κατάλογο</a>
       </div>
     </div>
 
@@ -134,7 +92,7 @@
           aria-controls="filters-sidebar"
           class="btn btn-charcoal"
         >
-          <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="/images/icons.svg#tune"></use></svg>
           <span id="toggle-filters-label">Φίλτρα</span>
         </button>
 
@@ -162,45 +120,48 @@
             <button type="button" id="clear-filters-btn" class="btn btn-secondary">Καθαρισμός</button>
           </div>
 
-          <fieldset class="filter-fieldset">
-            <legend class="filter-legend">Κατηγορία</legend>
-            <label for="filter-category-select" class="sr-only">Επιλογή κατηγορίας</label>
-            <select id="filter-category-select" class="select-input" style="width: 100%;">
-              <option value="">Όλες οι κατηγορίες</option>
-            </select>
+          <p class="help">Τα αποτελέσματα αλλάζουν αυτόματα.</p>
+          <fieldset id="ram-fieldset" class="filter-fieldset" hidden>
+            <legend class="filter-legend">Μνήμη RAM</legend>
+            <p class="help">Η RAM βοηθά όταν τρέχεις πολλές εφαρμογές μαζί.</p>
+            <div id="ram-options" class="checkbox-wrap-row"></div>
+          </fieldset>
+
+          <fieldset id="storage-fieldset" class="filter-fieldset" hidden>
+            <legend class="filter-legend">Αποθηκευτικός χώρος</legend>
+            <p class="help">Χώρος στον δίσκο για τα αρχεία και τις εφαρμογές σου.</p>
+            <div id="storage-options" class="checkbox-wrap-row"></div>
           </fieldset>
 
           <fieldset class="filter-fieldset">
-            <legend class="filter-legend">Εύρος Τιμής (€)</legend>
+            <legend class="filter-legend">Τιμή</legend>
             <div class="price-inputs-grid">
               <label class="field-label">
                 <span class="field-label-text">Από (€)</span>
-                <input id="price-min" type="number" inputmode="numeric" min="0" placeholder="0" class="text-input tabular-nums" />
+                <input id="price-min" type="number" inputmode="decimal" min="0" step="0.01" aria-describedby="price-error" placeholder="0" class="text-input tabular-nums" />
               </label>
               <label class="field-label">
                 <span class="field-label-text">Έως (€)</span>
-                <input id="price-max" type="number" inputmode="numeric" min="0" placeholder="2000" class="text-input tabular-nums" />
+                <input id="price-max" type="number" inputmode="decimal" min="0" step="0.01" aria-describedby="price-error" placeholder="2000" class="text-input tabular-nums" />
               </label>
             </div>
             <p id="price-error" role="alert" class="validation-error" hidden>
-              <span class="material-symbols-outlined" aria-hidden="true">error</span>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="/images/icons.svg#error"></use></svg>
               <span id="price-error-text"></span>
             </p>
+          </fieldset>
+
+          <fieldset class="filter-fieldset">
+            <legend class="filter-legend">Κατηγορία</legend>
+            <label for="filter-category-select" class="sr-only">Επιλογή κατηγορίας</label>
+            <select id="filter-category-select" class="select-input">
+              <option value="">Όλες οι κατηγορίες</option>
+            </select>
           </fieldset>
 
           <fieldset id="brand-fieldset" class="filter-fieldset">
             <legend class="filter-legend">Κατασκευαστής</legend>
             <div id="brand-options" class="checkbox-grid-2"></div>
-          </fieldset>
-
-          <fieldset id="ram-fieldset" class="filter-fieldset" hidden>
-            <legend class="filter-legend">Μνήμη RAM</legend>
-            <div id="ram-options" class="checkbox-wrap-row"></div>
-          </fieldset>
-
-          <fieldset id="storage-fieldset" class="filter-fieldset" hidden>
-            <legend class="filter-legend">Αποθηκευτικός Χώρος</legend>
-            <div id="storage-options" class="checkbox-wrap-row"></div>
           </fieldset>
 
           <fieldset class="filter-fieldset">
@@ -210,11 +171,13 @@
               <span>Μόνο προσφορές</span>
             </label>
           </fieldset>
+          <button type="button" id="show-results-btn" class="btn btn-primary btn-full">Δες τα αποτελέσματα</button>
         </div>
       </aside>
 
       <!-- Results Area -->
-      <section aria-label="Αποτελέσματα προϊόντων" class="catalog-results-col">
+      <section aria-labelledby="results-heading" id="catalog-results" tabindex="-1" class="catalog-results-col">
+        <h2 id="results-heading" class="sr-only">Αποτελέσματα προϊόντων</h2>
         <div class="desktop-results-bar">
           <p id="desktop-results-count" class="results-count-text tabular-nums" aria-live="polite">
             Φόρτωση προϊόντων...
@@ -229,17 +192,17 @@
           </div>
         </div>
 
-        <div id="active-filters-bar" class="active-filters-bar" aria-label="Ενεργά φίλτρα" hidden></div>
+        <div id="active-filters-bar" class="active-filters-bar" role="group" aria-label="Ενεργά φίλτρα" hidden></div>
 
         <div id="catalog-loading" class="loading-box" role="status" aria-live="polite">
           Φόρτωση καταλόγου προϊόντων...
         </div>
 
         <div id="catalog-empty" class="empty-state-box" hidden>
-          <span class="material-symbols-outlined empty-state-icon" aria-hidden="true">search_off</span>
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="/images/icons.svg#search_off"></use></svg>
           <h2 class="empty-state-title">Δεν βρέθηκαν προϊόντα</h2>
           <p class="empty-state-desc">
-            Κανένα προϊόν δεν ταιριάζει με τα επιλεγμένα φίλτρα. Δοκιμάστε να αφαιρέσετε κάποιο φίλτρο ή να αλλάξετε το εύρος τιμής.
+            Έλεγξε την ορθογραφία της αναζήτησης ή αφαίρεσε ένα φίλτρο. Μπορείς επίσης να διευρύνεις το εύρος τιμής.
           </p>
           <button type="button" id="empty-clear-btn" class="btn btn-primary">Καθαρισμός όλων των φίλτρων</button>
         </div>
@@ -253,13 +216,13 @@
     <div class="container footer-inner">
       <div class="footer-brand-group">
         <span class="footer-brand">e-shop.gr</span>
-        <span class="footer-note">Εκπαιδευτικό πρωτότυπο ανασχεδιασμού • Πρότυπο WCAG 2.2 AA</span>
+        <span class="footer-note">Εκπαιδευτική εφαρμογή με δοκιμαστικά προϊόντα</span>
       </div>
       <div class="footer-links">
         <a href="/index.html" class="footer-link">Αρχική</a>
         <a href="/products.html" class="footer-link">Κατάλογος</a>
         <a href="/products.html?category=laptops" class="footer-link">Laptops</a>
-        <a href="/cart.html" class="footer-link">Καλάθι Αγορών</a>
+        <a href="/cart.html" class="footer-link">Καλάθι αγορών</a>
       </div>
     </div>
   </footer>

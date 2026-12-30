@@ -1,32 +1,29 @@
 import { fetchJson, formatPriceCents } from './api.js';
 
-export function isSafeUrl(rawUrl) {
-  if (typeof rawUrl !== 'string' || !rawUrl.trim()) return false;
-  if (rawUrl.startsWith('/')) return true;
-  try {
-    const parsed = new URL(rawUrl);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-  } catch {
-    return false;
-  }
-}
-
-export function createMaterialIcon(name) {
-  const span = document.createElement('span');
-  span.className = 'material-symbols-outlined';
-  span.setAttribute('aria-hidden', 'true');
-  span.textContent = name;
-  return span;
+export function createIcon(name) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  svg.classList.add('icon');
+  const use = document.createElementNS(ns, 'use');
+  use.setAttribute('href', `/images/icons.svg#${name}`);
+  svg.append(use);
+  return svg;
 }
 
 export function createProductImage(src, alt, fallbackLabel) {
-  if (!isSafeUrl(src)) {
+  if (!src?.startsWith('/images/')) {
     return createImageFallback(fallbackLabel || alt);
   }
 
   const img = document.createElement('img');
+  if (src.endsWith('/laptops.svg')) {
+    const variant = fallbackLabel?.split(' ')[0].toLowerCase();
+    if (variant) img.dataset.series = variant;
+  }
   img.src = src;
-  img.alt = alt;
+  img.alt = alt ? `Ενδεικτική εικόνα για ${alt}` : '';
   img.referrerPolicy = 'no-referrer';
   img.addEventListener('error', () => {
     const fallback = createImageFallback(fallbackLabel || alt);
@@ -43,7 +40,7 @@ function createImageFallback(labelText) {
   box.setAttribute('role', 'img');
   box.setAttribute('aria-label', labelText || 'Εικόνα προϊόντος');
 
-  const icon = createMaterialIcon('inventory_2');
+  const icon = createIcon('inventory_2');
   box.appendChild(icon);
 
   if (labelText) {
@@ -68,7 +65,7 @@ export function createStockBadge(product) {
   }
 
   badge.className = `stock-badge ${statusClass}`;
-  badge.appendChild(createMaterialIcon(iconName));
+  badge.appendChild(createIcon(iconName));
 
   const label = document.createElement('span');
   label.textContent = product.stockLabel;
@@ -78,15 +75,15 @@ export function createStockBadge(product) {
 
 export function updateHeaderCartBadge(totalQty) {
   const countEl = document.getElementById('header-cart-count');
-  const linkEl = document.getElementById('header-cart-link');
+  const unitEl = document.getElementById('header-cart-unit');
   const qty = Number(totalQty) || 0;
 
   if (countEl) {
     countEl.textContent = String(qty);
   }
-  if (linkEl) {
-    const word = qty === 1 ? 'προϊόν' : 'προϊόντα';
-    linkEl.setAttribute('aria-label', `Καλάθι αγορών, ${qty} ${word}`);
+  if (unitEl) {
+    const word = qty === 1 ? 'τεμάχιο' : 'τεμάχια';
+    unitEl.textContent = word;
   }
 }
 
@@ -119,7 +116,7 @@ export function renderProductCard(product) {
   thumbLink.href = productUrl;
   thumbLink.className = 'product-thumb-link';
   thumbLink.setAttribute('aria-label', `Προβολή ${product.shortTitle}`);
-  thumbLink.appendChild(createProductImage(product.imageUrl, product.title, product.shortTitle));
+  thumbLink.appendChild(createProductImage(product.imageUrl, '', product.shortTitle));
   topDiv.appendChild(thumbLink);
 
   const metaRow = document.createElement('div');
@@ -140,18 +137,12 @@ export function renderProductCard(product) {
   metaRow.appendChild(createStockBadge(product));
   topDiv.appendChild(metaRow);
 
-  const catLabel = document.createElement('div');
-  catLabel.className = 'product-category-label';
-  catLabel.textContent = product.parentCategoryName
-    ? `${product.parentCategoryName} › ${product.categoryName}`
-    : product.categoryName;
-  topDiv.appendChild(catLabel);
-
   const h3 = document.createElement('h3');
   h3.className = 'product-card-title';
   const titleLink = document.createElement('a');
   titleLink.href = productUrl;
-  titleLink.textContent = product.title;
+  titleLink.textContent = product.shortTitle.split(' (')[0];
+  titleLink.setAttribute('aria-label', product.shortTitle);
   h3.appendChild(titleLink);
   topDiv.appendChild(h3);
 
@@ -159,11 +150,6 @@ export function renderProductCard(product) {
   summary.className = 'product-summary-text';
   summary.textContent = product.summarySpecs;
   topDiv.appendChild(summary);
-
-  const skuLine = document.createElement('p');
-  skuLine.className = 'product-category-label mono';
-  skuLine.textContent = `Κωδικός: ${product.sku}`;
-  topDiv.appendChild(skuLine);
 
   article.appendChild(topDiv);
 
@@ -174,7 +160,7 @@ export function renderProductCard(product) {
   priceRow.className = 'product-price-row';
 
   if (product.originalPriceCents && product.originalPriceCents > product.priceCents) {
-    const oldSpan = document.createElement('span');
+    const oldSpan = document.createElement('del');
     oldSpan.className = 'product-price-old tabular-nums';
     oldSpan.textContent = formatPriceCents(product.originalPriceCents);
     priceRow.appendChild(oldSpan);
@@ -195,10 +181,10 @@ export function renderProductCard(product) {
   const viewBtn = document.createElement('a');
   viewBtn.href = productUrl;
   viewBtn.className = 'btn btn-primary btn-full';
-  viewBtn.appendChild(createMaterialIcon('visibility'));
+  viewBtn.setAttribute('aria-label', `Προβολή χαρακτηριστικών για ${product.shortTitle}`);
   const btnText = document.createElement('span');
   btnText.textContent = 'Προβολή χαρακτηριστικών';
-  viewBtn.appendChild(btnText);
+  viewBtn.append(btnText, createIcon('arrow_forward'));
   footer.appendChild(viewBtn);
 
   article.appendChild(footer);
@@ -216,6 +202,7 @@ export async function initCategoryDrawer() {
   const setExpanded = (open) => {
     toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     drawer.hidden = !open;
+    if (open) closeBtn.focus();
   };
 
   toggleBtn.addEventListener('click', () => {
@@ -248,7 +235,7 @@ export async function initCategoryDrawer() {
       const mainLink = document.createElement('a');
       mainLink.href = buildCategoryUrl(cat.slug);
       mainLink.className = 'categories-drawer-link';
-      mainLink.appendChild(createMaterialIcon(cat.icon || 'category'));
+      mainLink.appendChild(createIcon(cat.icon || 'category'));
       const label = document.createElement('span');
       label.textContent = `${cat.name} (${cat.productCount})`;
       mainLink.appendChild(label);
@@ -272,6 +259,12 @@ export async function initCategoryDrawer() {
 
     return data.categories || [];
   } catch {
+    grid.textContent = 'Δεν ήταν δυνατή η φόρτωση. Ανανέωσε τη σελίδα ή επίλεξε όλα τα προϊόντα.';
     return [];
   }
 }
+
+// Revalidate cart counts when the browser restores a cached page via Back/Forward.
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted && !document.getElementById('cart-content')) syncHeaderCart();
+});

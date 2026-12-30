@@ -1,6 +1,6 @@
 import { fetchJson, formatPriceCents } from './api.js';
 import {
-  createMaterialIcon,
+  createIcon,
   createProductImage,
   initCategoryDrawer,
   updateHeaderCartBadge,
@@ -16,6 +16,9 @@ const cartContent = document.getElementById('cart-content');
 const cartItemsList = document.getElementById('cart-items-list');
 const emptyCartState = document.getElementById('cart-empty');
 
+const undoButton = document.getElementById('undo-remove');
+let removedItem = null;
+let saving = false;
 const summaryCount = document.getElementById('summary-count');
 const summarySubtotal = document.getElementById('summary-subtotal');
 const summaryTotal = document.getElementById('summary-total');
@@ -32,42 +35,61 @@ function showError(msg) {
   errorBanner.hidden = false;
 }
 
-async function updateItemQuantity(item, nextQuantity, disableTargets) {
+// Keep mutations ordered. Never leave keyboard focus on a discarded control.
+async function changeCart(url, method, body, afterSave) {
+  if (saving) return;
+  saving = true;
+  cartItemsList.setAttribute('aria-busy', 'true');
   errorBanner.hidden = true;
-  for (const el of disableTargets) el.disabled = true;
-
   try {
-    const data = await fetchJson(`/api/cart/items/${encodeURIComponent(String(item.id))}`, {
-      method: 'PATCH',
-      body: JSON.stringify({ quantity: nextQuantity }),
-    });
+    const data = await fetchJson(url, { method, body: JSON.stringify(body) });
     renderCart(data.cart);
-    showStatus(data.message || `Η ποσότητα για «${item.shortTitle}» ενημερώθηκε σε ${nextQuantity}.`);
+    afterSave(data.cart);
   } catch (err) {
-    showError(err.message || 'Αδυναμία ενημέρωσης ποσότητας.');
+    showError(err.message || 'Η αλλαγή στο καλάθι απέτυχε. Δοκίμασε ξανά.');
+    errorBanner.focus();
     await loadCart(false);
+  } finally {
+    saving = false;
+    cartItemsList.setAttribute('aria-busy', 'false');
   }
 }
 
-async function removeItem(item, removeBtn) {
-  errorBanner.hidden = true;
-  removeBtn.disabled = true;
-
-  try {
-    const data = await fetchJson(`/api/cart/items/${encodeURIComponent(String(item.id))}`, {
-      method: 'DELETE',
-    });
-    renderCart(data.cart);
-    showStatus(data.message || `Το «${item.shortTitle}» αφαιρέθηκε από το καλάθι.`);
-  } catch (err) {
-    removeBtn.disabled = false;
-    showError(err.message || 'Αδυναμία αφαίρεσης προϊόντος από το καλάθι.');
-  }
+function updateItemQuantity(item, nextQuantity) {
+  const direction = nextQuantity > item.quantity ? 'inc' : 'dec';
+  changeCart(`/api/cart/items/${item.id}`, 'PATCH', { quantity: nextQuantity }, cart => {
+    showStatus(`${item.shortTitle} · Ποσότητα ${nextQuantity}. Σύνολο καλαθιού ${formatPriceCents(cart.summary.totalCents)}.`);
+    const row = document.getElementById(`item-${item.productId}`);
+    const button = row.querySelector(`.qty-btn--${direction}:enabled`) || row.querySelector('button:enabled');
+    button.focus();
+  });
 }
+
+function removeItem(item) {
+  changeCart(`/api/cart/items/${item.id}`, 'DELETE', undefined, cart => {
+    removedItem = item;
+    undoButton.hidden = false;
+    const msg = cart.items.length ? '' : ' Το καλάθι είναι άδειο.';
+    showStatus(`Αφαιρέθηκε το προϊόν «${item.shortTitle}».${msg}`);
+    undoButton.focus();
+  });
+}
+
+undoButton.addEventListener('click', () => {
+  if (!removedItem) return;
+  const { productId, quantity } = removedItem;
+  changeCart('/api/cart/items', 'POST', { productId, quantity }, () => {
+    showStatus(`Επαναφορά προϊόντος «${removedItem.shortTitle}» στο καλάθι.`);
+    removedItem = null;
+    undoButton.hidden = true;
+    document.querySelector(`#item-${productId} .cart-item-title a`).focus();
+  });
+});
 
 function createCartItemCard(item) {
   const article = document.createElement('article');
   article.className = 'cart-item-card';
+  article.id = `item-${item.productId}`;
 
   const infoDiv = document.createElement('div');
   infoDiv.className = 'cart-item-info';
@@ -78,7 +100,7 @@ function createCartItemCard(item) {
   thumbLink.href = productUrl;
   thumbLink.className = 'cart-item-thumb';
   thumbLink.setAttribute('aria-label', `Προβολή ${item.shortTitle}`);
-  thumbLink.appendChild(createProductImage(item.imageUrl, item.title, item.shortTitle));
+  thumbLink.appendChild(createProductImage(item.imageUrl, '', item.shortTitle));
   infoDiv.appendChild(thumbLink);
 
   const detailsDiv = document.createElement('div');
@@ -93,7 +115,7 @@ function createCartItemCard(item) {
   titleHeading.className = 'cart-item-title';
   const titleLink = document.createElement('a');
   titleLink.href = productUrl;
-  titleLink.textContent = item.title;
+  titleLink.textContent = item.shortTitle;
   titleHeading.appendChild(titleLink);
   detailsDiv.appendChild(titleHeading);
 
@@ -123,13 +145,10 @@ function createCartItemCard(item) {
   decBtn.className = 'qty-btn qty-btn--dec';
   decBtn.setAttribute('aria-label', `Μείωση ποσότητας για ${item.shortTitle}`);
   decBtn.disabled = item.quantity <= 1;
-  decBtn.appendChild(createMaterialIcon('remove'));
+  decBtn.appendChild(createIcon('remove'));
 
   const qtyVal = document.createElement('span');
   qtyVal.className = 'qty-input tabular-nums';
-  qtyVal.style.display = 'inline-flex';
-  qtyVal.style.alignItems = 'center';
-  qtyVal.style.justifyContent = 'center';
   qtyVal.textContent = String(item.quantity);
 
   const incBtn = document.createElement('button');
@@ -137,7 +156,7 @@ function createCartItemCard(item) {
   incBtn.className = 'qty-btn qty-btn--inc';
   incBtn.setAttribute('aria-label', `Αύξηση ποσότητας για ${item.shortTitle}`);
   incBtn.disabled = item.quantity >= Math.min(10, item.stockQty);
-  incBtn.appendChild(createMaterialIcon('add'));
+  incBtn.appendChild(createIcon('add'));
 
   stepper.appendChild(decBtn);
   stepper.appendChild(qtyVal);
@@ -146,27 +165,27 @@ function createCartItemCard(item) {
 
   const lineTotalEl = document.createElement('p');
   lineTotalEl.className = 'cart-line-total tabular-nums';
-  lineTotalEl.textContent = formatPriceCents(item.lineTotalCents);
+  lineTotalEl.textContent = `Αξία ${formatPriceCents(item.lineTotalCents)}`;
   controlsDiv.appendChild(lineTotalEl);
 
   const removeBtn = document.createElement('button');
   removeBtn.type = 'button';
   removeBtn.className = 'btn btn-danger-outline';
   removeBtn.setAttribute('aria-label', `Αφαίρεση ${item.shortTitle} από το καλάθι`);
-  removeBtn.appendChild(createMaterialIcon('delete'));
+  removeBtn.appendChild(createIcon('delete'));
   const removeLabel = document.createElement('span');
   removeLabel.textContent = 'Αφαίρεση';
   removeBtn.appendChild(removeLabel);
   controlsDiv.appendChild(removeBtn);
 
   decBtn.addEventListener('click', () => {
-    updateItemQuantity(item, item.quantity - 1, [decBtn, incBtn, removeBtn]);
+    updateItemQuantity(item, item.quantity - 1);
   });
   incBtn.addEventListener('click', () => {
-    updateItemQuantity(item, item.quantity + 1, [decBtn, incBtn, removeBtn]);
+    updateItemQuantity(item, item.quantity + 1);
   });
   removeBtn.addEventListener('click', () => {
-    removeItem(item, removeBtn);
+    removeItem(item);
   });
 
   article.appendChild(controlsDiv);
@@ -215,3 +234,12 @@ async function loadCart(showLoader = true) {
 
 initCategoryDrawer();
 loadCart();
+
+window.addEventListener('pageshow', event => {
+  if (event.persisted) {
+    feedbackBanner.hidden = true;
+    undoButton.hidden = true;
+    removedItem = null;
+    loadCart();
+  }
+});

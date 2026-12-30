@@ -1,7 +1,7 @@
 import { fetchJson } from './api.js';
 import {
   buildCategoryUrl,
-  createMaterialIcon,
+  createIcon,
   initCategoryDrawer,
   renderProductCard,
   syncHeaderCart,
@@ -43,7 +43,11 @@ const mobileSortSelect = document.getElementById('mobile-sort-select');
 const desktopSortSelect = document.getElementById('desktop-sort-select');
 const activeFiltersBar = document.getElementById('active-filters-bar');
 
+const results = document.getElementById('catalog-results');
+const showResults = document.getElementById('show-results-btn');
 let allCategories = [];
+let latestRequest = 0;
+let chipFocusIndex = null;
 let state = {
   q: '',
   category: '',
@@ -135,6 +139,15 @@ function populateCategorySelect(categories) {
 }
 
 function renderDynamicFilterGroup(container, fieldset, options, selectedValues, name, onToggle) {
+  // Refresh checks in place so Tab and Space can be used without losing focus.
+  const key = JSON.stringify(options);
+  if (container.dataset.options === key) {
+    for (const input of container.querySelectorAll('input')) {
+      input.checked = selectedValues.includes(input.value);
+    }
+    return;
+  }
+  container.dataset.options = key;
   container.replaceChildren();
   if (!options || options.length === 0) {
     if (fieldset) fieldset.hidden = true;
@@ -142,8 +155,11 @@ function renderDynamicFilterGroup(container, fieldset, options, selectedValues, 
   }
   if (fieldset) fieldset.hidden = false;
 
+  const seen = new Set();
   for (const opt of options) {
     const value = typeof opt === 'string' ? opt : opt.value;
+    if (seen.has(value)) continue;
+    seen.add(value);
     const labelText = typeof opt === 'string' ? opt : opt.label;
 
     const label = document.createElement('label');
@@ -245,7 +261,7 @@ function renderBreadcrumbsAndHeader(activeCategory) {
   }
 }
 
-function renderActiveFilterChips() {
+function renderActiveFilterChips(activeCategory) {
   activeFiltersBar.replaceChildren();
   const chips = [];
 
@@ -257,7 +273,7 @@ function renderActiveFilterChips() {
   }
   if (state.category) {
     chips.push({
-      label: `Κατηγορία: ${state.category}`,
+      label: `Κατηγορία ${activeCategory?.name || state.category}`,
       onRemove: () => { state.category = ''; state.ram = []; state.storage = []; },
     });
   }
@@ -275,7 +291,7 @@ function renderActiveFilterChips() {
   }
   for (const s of state.storage) {
     chips.push({
-      label: `SSD: ${s === '1024' ? '1 TB' : `${s} GB`}`,
+      label: `Χώρος ${s === '1024' ? '1 TB' : `${s} GB`}`,
       onRemove: () => { state.storage = state.storage.filter((x) => x !== s); },
     });
   }
@@ -297,7 +313,7 @@ function renderActiveFilterChips() {
     return;
   }
 
-  for (const chip of chips) {
+  for (const [index, chip] of chips.entries()) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'filter-chip';
@@ -306,9 +322,10 @@ function renderActiveFilterChips() {
     const text = document.createElement('span');
     text.textContent = chip.label;
     btn.appendChild(text);
-    btn.appendChild(createMaterialIcon('close'));
+    btn.appendChild(createIcon('close'));
 
     btn.addEventListener('click', () => {
+      chipFocusIndex = index;
       chip.onRemove();
       syncStaticInputs();
       writeStateToUrl();
@@ -320,25 +337,33 @@ function renderActiveFilterChips() {
 }
 
 function validatePrices() {
-  priceErrorEl.hidden = true;
-  const minVal = state.minPrice ? Number(state.minPrice) : null;
-  const maxVal = state.maxPrice ? Number(state.maxPrice) : null;
-
-  if ((minVal !== null && minVal < 0) || (maxVal !== null && maxVal < 0)) {
-    priceErrorText.textContent = 'Η τιμή δεν μπορεί να είναι αρνητική.';
-    priceErrorEl.hidden = false;
-    return false;
+  const min = state.minPrice ? Number(state.minPrice) : 0;
+  const max = state.maxPrice ? Number(state.maxPrice) : Infinity;
+  const inputs = [priceMinInput, priceMaxInput];
+  let error = '';
+  if (min < 0 || max < 0) {
+    error = 'Η τιμή δεν μπορεί να είναι αρνητική.';
+  } else if (inputs.some(input => !input.validity.valid || /e/i.test(input.value))
+      || Number.isNaN(min) || Number.isNaN(max)) {
+    error = 'Δώσε τιμή με έως δύο δεκαδικά ψηφία.';
+  } else if (min > max) {
+    error = 'Η ελάχιστη τιμή δεν μπορεί να υπερβαίνει τη μέγιστη.';
   }
-  if (minVal !== null && maxVal !== null && minVal > maxVal) {
-    priceErrorText.textContent = 'Η ελάχιστη τιμή δεν μπορεί να υπερβαίνει τη μέγιστη.';
-    priceErrorEl.hidden = false;
-    return false;
-  }
-  return true;
+  for (const input of inputs) input.setAttribute('aria-invalid', String(Boolean(error)));
+  priceErrorText.textContent = error;
+  priceErrorEl.hidden = !error;
+  return !error;
 }
 
 async function loadProducts() {
-  if (!validatePrices()) return;
+  const request = ++latestRequest;
+  if (!validatePrices()) {
+    loadingEl.hidden = true;
+    productsGrid.hidden = true;
+    emptyEl.hidden = true;
+    mobileCountEl.textContent = desktopCountEl.textContent = 'Έλεγξε την τιμή';
+    return;
+  }
 
   errorBanner.hidden = true;
   loadingEl.hidden = false;
@@ -359,8 +384,18 @@ async function loadProducts() {
   try {
     const data = await fetchJson(`/api/products?${params.toString()}`);
 
+    if (request !== latestRequest) return;
     renderBreadcrumbsAndHeader(data.activeCategory);
-    renderActiveFilterChips();
+    renderActiveFilterChips(data.activeCategory);
+    const laptopsLink = document.getElementById('nav-laptops');
+    if (state.category === 'laptops') laptopsLink.setAttribute('aria-current', 'page');
+    else laptopsLink.removeAttribute('aria-current');
+    document.title = `${headingEl.textContent} — e-shop.gr`;
+    if (chipFocusIndex !== null) {
+      const next = activeFiltersBar.children[chipFocusIndex] || activeFiltersBar.lastElementChild;
+      (next || results).focus();
+      chipFocusIndex = null;
+    }
 
     renderDynamicFilterGroup(
       brandOptionsEl,
@@ -408,6 +443,7 @@ async function loadProducts() {
     );
 
     const countText = `${data.totalCount} ${data.totalCount === 1 ? 'προϊόν' : 'προϊόντα'}`;
+    showResults.textContent = data.totalCount ? `Δες ${countText}` : 'Δες τα αποτελέσματα';
     if (mobileCountEl) mobileCountEl.textContent = countText;
     if (desktopCountEl) desktopCountEl.textContent = countText;
 
@@ -423,6 +459,8 @@ async function loadProducts() {
       productsGrid.hidden = false;
     }
   } catch (err) {
+    if (request !== latestRequest) return;
+    mobileCountEl.textContent = desktopCountEl.textContent = 'Σφάλμα';
     loadingEl.hidden = true;
     errorText.textContent = err.message || 'Αδυναμία φόρτωσης προϊόντων.';
     errorBanner.hidden = false;
@@ -430,6 +468,7 @@ async function loadProducts() {
 }
 
 function clearAllFilters() {
+  clearTimeout(priceTimer);
   state = {
     q: '',
     category: '',
@@ -444,6 +483,7 @@ function clearAllFilters() {
   syncStaticInputs();
   writeStateToUrl();
   loadProducts();
+  if (document.activeElement === emptyClearBtn) results.focus();
 }
 
 // Event bindings
@@ -451,11 +491,35 @@ if (toggleFiltersBtn && filtersSidebar) {
   toggleFiltersBtn.addEventListener('click', () => {
     const isOpen = filtersSidebar.classList.toggle('is-open');
     toggleFiltersBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (isOpen) clearFiltersBtn.focus();
     if (toggleFiltersLabel) {
       toggleFiltersLabel.textContent = isOpen ? 'Κλείσιμο φίλτρων' : 'Φίλτρα';
     }
   });
 }
+
+function closeMobileFilters() {
+  filtersSidebar.classList.remove('is-open');
+  toggleFiltersBtn.setAttribute('aria-expanded', 'false');
+  toggleFiltersLabel.textContent = 'Φίλτρα';
+}
+
+showResults.addEventListener('click', () => {
+  if (!validatePrices()) {
+    priceMinInput.focus();
+    return;
+  }
+  closeMobileFilters();
+  results.focus();
+  results.scrollIntoView({ block: 'start' });
+});
+
+filtersSidebar.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && toggleFiltersBtn.offsetWidth) {
+    closeMobileFilters();
+    toggleFiltersBtn.focus();
+  }
+});
 
 if (categorySelect) {
   categorySelect.addEventListener('change', () => {
@@ -472,6 +536,7 @@ let priceTimer = null;
 const onPriceChange = () => {
   state.minPrice = priceMinInput.value.trim();
   state.maxPrice = priceMaxInput.value.trim();
+  ++latestRequest;
   clearTimeout(priceTimer);
   priceTimer = setTimeout(() => {
     writeStateToUrl();
