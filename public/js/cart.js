@@ -25,12 +25,18 @@ const summaryTotal = document.getElementById('summary-total');
 
 function showStatus(msg) {
   errorBanner.hidden = true;
+  feedbackBanner.classList.remove('sr-only');
   feedbackText.textContent = msg;
-  feedbackBanner.hidden = false;
+}
+
+function clearStatus() {
+  feedbackText.textContent = '';
+  undoButton.hidden = true;
+  feedbackBanner.classList.add('sr-only');
 }
 
 function showError(msg) {
-  feedbackBanner.hidden = true;
+  clearStatus();
   errorText.textContent = msg;
   errorBanner.hidden = false;
 }
@@ -237,8 +243,7 @@ loadCart();
 
 window.addEventListener('pageshow', event => {
   if (event.persisted) {
-    feedbackBanner.hidden = true;
-    undoButton.hidden = true;
+    clearStatus();
     removedItem = null;
     loadCart();
   }

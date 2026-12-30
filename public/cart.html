@@ -71,10 +71,11 @@
     </div>
 
     <!-- Live Status & Error Feedback -->
-    <div id="cart-feedback" tabindex="-1" role="status" aria-live="polite" class="status-banner status-banner--info" hidden>
+    <!-- Keep the empty live region accessible before the first cart update. -->
+    <div id="cart-feedback" class="status-banner status-banner--info sr-only">
       <div class="status-banner-msg">
         <svg class="icon" aria-hidden="true" focusable="false"><use href="/images/icons.svg#info"></use></svg>
-        <span id="cart-feedback-text"></span>
+        <span id="cart-feedback-text" role="status" aria-live="polite" aria-atomic="true"></span>
       </div>
       <button id="undo-remove" type="button" class="btn btn-secondary" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="/images/icons.svg#undo"></use></svg> Αναίρεση</button>
     </div>
