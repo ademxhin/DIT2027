@@ -1,0 +1,382 @@
+{
+  "tool": "@guidepup/virtual-screen-reader",
+  "version": "0.33.0",
+  "scope": "Αυτόματη προσομοίωση ανάγνωσης επιλεγμένων περιοχών DOM. Δεν αντικαθιστά ακρόαση με NVDA ή VoiceOver.",
+  "settings": {
+    "width": 360,
+    "height": 780,
+    "locale": "el-GR"
+  },
+  "samples": [
+    {
+      "state": "home",
+      "selector": ".site-header",
+      "checks": [
+        {
+          "text": "Αναζήτηση προϊόντων",
+          "found": true
+        },
+        {
+          "text": "Καλάθι",
+          "found": true
+        },
+        {
+          "text": "Κατηγορίες",
+          "found": true
+        },
+        {
+          "text": "Laptops",
+          "found": true
+        }
+      ],
+      "readings": [
+        "banner",
+        "link, e-shop.gr — Αρχική σελίδα",
+        "e-shop",
+        ".gr",
+        "end of link, e-shop.gr — Αρχική σελίδα",
+        "search",
+        "Αναζήτηση προϊόντων στο e-shop.gr",
+        "searchbox, Αναζήτηση προϊόντων στο e-shop.gr, placeholder Αναζήτηση προϊόντος ή κωδικού",
+        "button, Αναζήτηση",
+        "end of search",
+        "link, Καλάθι 0 τεμάχια",
+        "Καλάθι",
+        "0",
+        "τεμάχια",
+        "end of link, Καλάθι 0 τεμάχια",
+        "navigation, Κύρια πλοήγηση",
+        "list",
+        "listitem, level 1, position 1, set size 3",
+        "button, Κατηγορίες, 1 control, not expanded",
+        "end of listitem, level 1, position 1, set size 3",
+        "listitem, level 1, position 2, set size 3",
+        "link, Laptops",
+        "end of listitem, level 1, position 2, set size 3",
+        "listitem, level 1, position 3, set size 3",
+        "link, Προσφορές",
+        "end of listitem, level 1, position 3, set size 3",
+        "end of list",
+        "end of navigation, Κύρια πλοήγηση",
+        "end of banner"
+      ]
+    },
+    {
+      "state": "filters",
+      "selector": "#filters-sidebar",
+      "checks": [
+        {
+          "text": "16 GB",
+          "found": true
+        },
+        {
+          "text": "512 GB",
+          "found": true
+        },
+        {
+          "text": "Από (€)",
+          "found": true
+        },
+        {
+          "text": "Έως (€)",
+          "found": true
+        }
+      ],
+      "readings": [
+        "complementary, Φίλτρα αναζήτησης",
+        "heading, Φίλτρα, level 2",
+        "button, Καθαρισμός",
+        "paragraph",
+        "Τα αποτελέσματα αλλάζουν αυτόματα.",
+        "end of paragraph",
+        "group, Μνήμη RAM",
+        "Μνήμη RAM",
+        "paragraph",
+        "Η RAM βοηθά όταν τρέχεις πολλές εφαρμογές μαζί.",
+        "end of paragraph",
+        "checkbox, 8 GB, not checked",
+        "8 GB",
+        "checkbox, 16 GB, not checked",
+        "16 GB",
+        "checkbox, 32 GB, not checked",
+        "32 GB",
+        "end of group, Μνήμη RAM",
+        "group, Αποθηκευτικός χώρος",
+        "Αποθηκευτικός χώρος",
+        "paragraph",
+        "Χώρος στον δίσκο για τα αρχεία και τις εφαρμογές σου.",
+        "end of paragraph",
+        "checkbox, 256 GB SSD, not checked",
+        "256 GB SSD",
+        "checkbox, 512 GB SSD, not checked",
+        "512 GB SSD",
+        "checkbox, 1 TB SSD, not checked",
+        "1 TB SSD",
+        "end of group, Αποθηκευτικός χώρος",
+        "group, Τιμή",
+        "Τιμή",
+        "Από (€)",
+        "spinbutton, Από (€), 500, not invalid, min value 0",
+        "Έως (€)",
+        "spinbutton, Έως (€), 800, not invalid, min value 0",
+        "end of group, Τιμή",
+        "group, Κατηγορία",
+        "Κατηγορία",
+        "Επιλογή κατηγορίας",
+        "combobox, Επιλογή κατηγορίας, laptops, has popup listbox, not expanded",
+        "option, Όλες οι κατηγορίες, not selected, position 1, set size 17",
+        "option, Υπολογιστές (16), ypologistes, not selected, position 2, set size 17",
+        "option, — Laptops & Netbooks (9), laptops, not selected, position 3, set size 17",
+        "option, — Desktops & All-in-One (2), desktops, not selected, position 4, set size 17",
+        "option, — Tablets (2), tablets, not selected, position 5, set size 17",
+        "option, — Περιφερειακά (3), perifereiaka, not selected, position 6, set size 17",
+        "option, Ήχος - Εικόνα (4), ichos-eikona, not selected, position 7, set size 17",
+        "option, Τηλεπικοινωνίες (4), tilepikoinonies, not selected, position 8, set size 17",
+        "option, Λευκές συσκευές (4), leykes-syskeyes, not selected, position 9, set size 17",
+        "option, Ηλεκτρικές συσκευές (4), ilektrikes-syskeyes, not selected, position 10, set size 17",
+        "option, Εργαλεία (4), ergaleia, not selected, position 11, set size 17",
+        "option, Όργανα γυμναστικής (3), organa-gymnastikis, not selected, position 12, set size 17",
+        "option, Outdoor (3), outdoor, not selected, position 13, set size 17",
+        "option, Μουσικά όργανα (3), mousika-organa, not selected, position 14, set size 17",
+        "option, Security (3), security, not selected, position 15, set size 17",
+        "option, Ηλεκτρονικά παιχνίδια (3), ilektronika-paichnidia, not selected, position 16, set size 17",
+        "option, Είδη γραφείου & Βιβλία (3), eidi-grafeiou, not selected, position 17, set size 17",
+        "end of combobox, Επιλογή κατηγορίας, laptops, has popup listbox, not expanded",
+        "end of group, Κατηγορία",
+        "group, Κατασκευαστής",
+        "Κατασκευαστής",
+        "checkbox, ASUS, not checked",
+        "ASUS",
+        "checkbox, Acer, not checked",
+        "Acer",
+        "checkbox, Apple, not checked",
+        "Apple",
+        "checkbox, Dell, not checked",
+        "Dell",
+        "checkbox, HP, not checked",
+        "HP",
+        "checkbox, Lenovo, not checked",
+        "Lenovo",
+        "end of group, Κατασκευαστής",
+        "group, Επιλογές",
+        "Επιλογές",
+        "checkbox, Μόνο προσφορές, not checked",
+        "Μόνο προσφορές",
+        "end of group, Επιλογές",
+        "button, Δες 5 προϊόντα",
+        "end of complementary, Φίλτρα αναζήτησης"
+      ],
+      "crossCheck": [
+        {
+          "label": "16 GB",
+          "dom": true,
+          "chromeAX": "true",
+          "virtual": "checkbox, 16 GB, not checked"
+        },
+        {
+          "label": "512 GB SSD",
+          "dom": true,
+          "chromeAX": "true",
+          "virtual": "checkbox, 512 GB SSD, not checked"
+        }
+      ],
+      "caution": "Το Guidepup δεν αποδίδει με ακρίβεια τη δυναμική κατάσταση των επιλογών. Το DOM και το δέντρο προσβασιμότητας του Chrome τις εμφανίζουν επιλεγμένες. Χρειάζεται έλεγχος με πραγματικό αναγνώστη οθόνης."
+    },
+    {
+      "state": "product",
+      "selector": ".pdp-info",
+      "checks": [
+        {
+          "text": "16 GB",
+          "found": true
+        },
+        {
+          "text": "512 GB",
+          "found": true
+        },
+        {
+          "text": "Ποσότητα προϊόντος",
+          "found": true
+        },
+        {
+          "text": "Προσθήκη στο καλάθι",
+          "found": true
+        }
+      ],
+      "readings": [
+        "Lenovo",
+        "Κωδικός: PER.924205",
+        "heading, Laptop Lenovo V15 G4 AMN 15.6\" FHD AMD Ryzen 5 7520U / 16GB / 512GB SSD, level 1",
+        "paragraph",
+        "Ισχυρός φορητός υπολογιστής με επεξεργαστή AMD Ryzen 5 7520U, μνήμη 16 GB και Windows 11 Home, ιδανικός για φοιτητές Πληροφορικής.",
+        "end of paragraph",
+        "Άμεσα διαθέσιμο",
+        "Δωρεάν αποστολή • Παράδοση σε 1–3 εργάσιμες ημέρες",
+        "list",
+        "listitem, level 1, position 1, set size 4",
+        "Μνήμη RAM: 16 GB LPDDR5-5500",
+        "end of listitem, level 1, position 1, set size 4",
+        "listitem, level 1, position 2, set size 4",
+        "Αποθήκευση: 512 GB M.2 NVMe SSD",
+        "end of listitem, level 1, position 2, set size 4",
+        "listitem, level 1, position 3, set size 4",
+        "Επεξεργαστής: AMD Ryzen 5 7520U (4 πυρήνες, έως 4.30 GHz)",
+        "end of listitem, level 1, position 3, set size 4",
+        "listitem, level 1, position 4, set size 4",
+        "Οθόνη: 15.6\" Full HD (1920 x 1080) IPS 300 nits",
+        "end of listitem, level 1, position 4, set size 4",
+        "end of list",
+        "link, Αναλυτικά χαρακτηριστικά",
+        "759,00 €",
+        "689,00 €",
+        "με ΦΠΑ",
+        "group, Ποσότητα",
+        "Ποσότητα",
+        "button, Μείωση ποσότητας, disabled",
+        "spinbutton, Ποσότητα προϊόντος, 1, not invalid, required, max value 8, min value 1",
+        "button, Αύξηση ποσότητας",
+        "end of group, Ποσότητα",
+        "button, Προσθήκη στο καλάθι"
+      ]
+    },
+    {
+      "state": "added",
+      "selector": "#pdp-feedback",
+      "checks": [
+        {
+          "text": "προστέθηκε στο καλάθι",
+          "found": true
+        },
+        {
+          "text": "Μετάβαση στο καλάθι",
+          "found": true
+        }
+      ],
+      "readings": [
+        "status",
+        "Το προϊόν «Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB)» προστέθηκε στο καλάθι.",
+        "link, Μετάβαση στο καλάθι",
+        "end of status"
+      ]
+    },
+    {
+      "state": "cart",
+      "selector": "#cart-content",
+      "checks": [
+        {
+          "text": "Μείωση ποσότητας",
+          "found": true
+        },
+        {
+          "text": "Αύξηση ποσότητας",
+          "found": true
+        },
+        {
+          "text": "Τιμή μονάδας",
+          "found": true
+        },
+        {
+          "text": "Αφαίρεση",
+          "found": true
+        },
+        {
+          "text": "Σύνολο",
+          "found": true
+        }
+      ],
+      "readings": [
+        "region, Προϊόντα στο καλάθι, not busy",
+        "article",
+        "link, Προβολή Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB)",
+        "Laptops & Netbooks",
+        "heading, Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB), level 2",
+        "link, Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB)",
+        "end of heading, Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB), level 2",
+        "paragraph",
+        "15.6\" FHD • AMD Ryzen 5 7520U • 16 GB RAM • 512 GB SSD • Windows 11",
+        "end of paragraph",
+        "paragraph",
+        "Τιμή μονάδας: 689,00 €",
+        "end of paragraph",
+        "group, Ποσότητα για Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB)",
+        "button, Μείωση ποσότητας για Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB)",
+        "2",
+        "button, Αύξηση ποσότητας για Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB)",
+        "end of group, Ποσότητα για Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB)",
+        "paragraph",
+        "Αξία 1.378,00 €",
+        "end of paragraph",
+        "button, Αφαίρεση Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB) από το καλάθι",
+        "Αφαίρεση",
+        "end of button, Αφαίρεση Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB) από το καλάθι",
+        "end of article",
+        "end of region, Προϊόντα στο καλάθι, not busy",
+        "complementary, Σύνοψη τιμής",
+        "heading, Σύνοψη καλαθιού, level 2",
+        "term",
+        "Τεμάχια",
+        "end of term",
+        "definition",
+        "2",
+        "end of definition",
+        "term",
+        "Υποσύνολο",
+        "end of term",
+        "definition",
+        "1.378,00 €",
+        "end of definition",
+        "term",
+        "Αποστολή",
+        "end of term",
+        "definition",
+        "Δωρεάν",
+        "end of definition",
+        "term",
+        "Σύνολο",
+        "end of term",
+        "definition",
+        "1.378,00 €",
+        "end of definition",
+        "paragraph",
+        "Οι τιμές περιλαμβάνουν ΦΠΑ. Η εφαρμογή δεν δέχεται πληρωμές.",
+        "end of paragraph",
+        "end of complementary, Σύνοψη τιμής"
+      ]
+    },
+    {
+      "state": "empty",
+      "selector": "#main-content",
+      "checks": [
+        {
+          "text": "Αναίρεση",
+          "found": true
+        },
+        {
+          "text": "άδειο",
+          "found": true
+        },
+        {
+          "text": "Συνέχεια αγορών",
+          "found": true
+        }
+      ],
+      "readings": [
+        "main",
+        "heading, Καλάθι αγορών, level 1",
+        "link, Συνέχεια αγορών",
+        "Συνέχεια αγορών",
+        "end of link, Συνέχεια αγορών",
+        "status",
+        "Αφαιρέθηκε το προϊόν «Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB)». Το καλάθι είναι άδειο.",
+        "button, Αναίρεση",
+        "end of status",
+        "heading, Το καλάθι σου είναι άδειο, level 2",
+        "paragraph",
+        "Διάλεξε ένα προϊόν από τον κατάλογο για να το προσθέσεις εδώ.",
+        "end of paragraph",
+        "link, Συνέχεια αγορών",
+        "end of main"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "hua-2027",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/browser.cjs",
+    "measure": "node tests/timings.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1"
+  }
+}

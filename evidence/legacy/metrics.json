@@ -1,0 +1,836 @@
+{
+  "playwright": "1.66.1",
+  "archive": {
+    "url": "https://web.archive.org/web/20261130200204/https://www.e-shop.gr/",
+    "status": 200
+  },
+  "audit": {
+    "tool": "axe-core",
+    "version": "4.14.1",
+    "tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "time": "2026-12-30T17:10:39.442Z",
+    "pages": [
+      {
+        "url": "https://www.e-shop.gr/",
+        "width": 360,
+        "height": 780,
+        "status": 200,
+        "contentWidth": 360,
+        "lang": "",
+        "main": 0,
+        "deviceScaleFactor": 1,
+        "violations": [
+          {
+            "id": "color-contrast",
+            "count": 7,
+            "criteria": [
+              "wcag143"
+            ]
+          },
+          {
+            "id": "html-has-lang",
+            "count": 1,
+            "criteria": [
+              "wcag311"
+            ]
+          },
+          {
+            "id": "image-alt",
+            "count": 4,
+            "criteria": [
+              "wcag111"
+            ]
+          },
+          {
+            "id": "label",
+            "count": 2,
+            "criteria": [
+              "wcag412"
+            ]
+          },
+          {
+            "id": "link-name",
+            "count": 5,
+            "criteria": [
+              "wcag244",
+              "wcag412"
+            ]
+          }
+        ],
+        "incompleteRules": [
+          "color-contrast"
+        ],
+        "passingRules": 15,
+        "controls": [
+          {
+            "id": "mobile_menu_button",
+            "tagName": "DIV",
+            "tabIndex": -1,
+            "role": null,
+            "ariaLabel": null,
+            "href": false
+          },
+          {
+            "id": "mobile_search_q",
+            "tagName": "INPUT",
+            "tabIndex": 0,
+            "role": null,
+            "ariaLabel": null,
+            "labels": 0,
+            "href": false
+          },
+          {
+            "id": "mobile_basket_button",
+            "tagName": "DIV",
+            "tabIndex": -1,
+            "role": null,
+            "ariaLabel": null,
+            "href": false
+          }
+        ],
+        "tabOrderFirst12": [
+          "BODY",
+          "INPUT#mobile_search_q",
+          "A.mobile_box_footer_link",
+          "A.mobile_box_footer_link",
+          "A.mobile_box_footer_link",
+          "A.widelink",
+          "A.widelink",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A"
+        ],
+        "focusOutsideViewportSamples": 0,
+        "rulesWithViolations": 5,
+        "ruleElementPairs": 19
+      },
+      {
+        "url": "https://www.e-shop.gr/laptops",
+        "width": 360,
+        "height": 780,
+        "status": 200,
+        "contentWidth": 360,
+        "lang": "",
+        "main": 0,
+        "deviceScaleFactor": 1,
+        "violations": [
+          {
+            "id": "color-contrast",
+            "count": 36,
+            "criteria": [
+              "wcag143"
+            ]
+          },
+          {
+            "id": "html-has-lang",
+            "count": 1,
+            "criteria": [
+              "wcag311"
+            ]
+          },
+          {
+            "id": "image-alt",
+            "count": 3,
+            "criteria": [
+              "wcag111"
+            ]
+          },
+          {
+            "id": "label",
+            "count": 2,
+            "criteria": [
+              "wcag412"
+            ]
+          },
+          {
+            "id": "link-name",
+            "count": 16,
+            "criteria": [
+              "wcag244",
+              "wcag412"
+            ]
+          }
+        ],
+        "incompleteRules": [],
+        "passingRules": 14,
+        "controls": [
+          {
+            "id": "mobile_menu_button",
+            "tagName": "DIV",
+            "tabIndex": -1,
+            "role": null,
+            "ariaLabel": null,
+            "href": false
+          },
+          {
+            "id": "mobile_search_q",
+            "tagName": "INPUT",
+            "tabIndex": 0,
+            "role": null,
+            "ariaLabel": null,
+            "labels": 0,
+            "href": false
+          },
+          {
+            "id": "mobile_basket_button",
+            "tagName": "DIV",
+            "tabIndex": -1,
+            "role": null,
+            "ariaLabel": null,
+            "href": false
+          },
+          {
+            "id": "mobile_relative_cats_link1",
+            "tagName": "A",
+            "tabIndex": 0,
+            "role": null,
+            "ariaLabel": null,
+            "href": false
+          }
+        ],
+        "tabOrderFirst12": [
+          "INPUT#mobile_search_q",
+          "A.slidelink",
+          "A.slidelink",
+          "A.slidelink",
+          "A.slidelink",
+          "A.slidelink",
+          "A.slidelink",
+          "A.slidelink",
+          "A.slidelink",
+          "A.mobile_relative_cats_link",
+          "A",
+          "A.mobile_product_link"
+        ],
+        "focusOutsideViewportSamples": 2,
+        "rulesWithViolations": 5,
+        "ruleElementPairs": 58
+      },
+      {
+        "url": "https://www.e-shop.gr/",
+        "width": 1440,
+        "height": 900,
+        "status": 200,
+        "contentWidth": 1440,
+        "lang": "",
+        "main": 0,
+        "deviceScaleFactor": 1,
+        "violations": [
+          {
+            "id": "color-contrast",
+            "count": 32,
+            "criteria": [
+              "wcag143"
+            ]
+          },
+          {
+            "id": "frame-title",
+            "count": 2,
+            "criteria": [
+              "wcag412"
+            ]
+          },
+          {
+            "id": "html-has-lang",
+            "count": 1,
+            "criteria": [
+              "wcag311"
+            ]
+          },
+          {
+            "id": "image-alt",
+            "count": 2,
+            "criteria": [
+              "wcag111"
+            ]
+          },
+          {
+            "id": "label",
+            "count": 2,
+            "criteria": [
+              "wcag412"
+            ]
+          },
+          {
+            "id": "link-name",
+            "count": 12,
+            "criteria": [
+              "wcag244",
+              "wcag412"
+            ]
+          },
+          {
+            "id": "target-size",
+            "count": 14,
+            "criteria": [
+              "wcag258"
+            ]
+          }
+        ],
+        "incompleteRules": [
+          "color-contrast"
+        ],
+        "passingRules": 16,
+        "tabOrderFirst12": [
+          "BODY",
+          "A.web-header-logo-link",
+          "INPUT#autocompletebox",
+          "A#web-subheader-link-status",
+          "A#web-subheader-link-points",
+          "A#web-subheader-link-contact",
+          "A",
+          "A.navlink",
+          "A.navlink",
+          "A.navlink",
+          "A.navlink",
+          "A.navlink"
+        ],
+        "focusOutsideViewportSamples": 0,
+        "rulesWithViolations": 7,
+        "ruleElementPairs": 65
+      },
+      {
+        "url": "https://www.e-shop.gr/laptops",
+        "width": 1440,
+        "height": 900,
+        "status": 200,
+        "contentWidth": 1440,
+        "lang": "",
+        "main": 0,
+        "deviceScaleFactor": 1,
+        "violations": [
+          {
+            "id": "color-contrast",
+            "count": 50,
+            "criteria": [
+              "wcag143"
+            ]
+          },
+          {
+            "id": "frame-title",
+            "count": 1,
+            "criteria": [
+              "wcag412"
+            ]
+          },
+          {
+            "id": "html-has-lang",
+            "count": 1,
+            "criteria": [
+              "wcag311"
+            ]
+          },
+          {
+            "id": "image-alt",
+            "count": 12,
+            "criteria": [
+              "wcag111"
+            ]
+          },
+          {
+            "id": "label",
+            "count": 2,
+            "criteria": [
+              "wcag412"
+            ]
+          },
+          {
+            "id": "link-name",
+            "count": 17,
+            "criteria": [
+              "wcag244",
+              "wcag412"
+            ]
+          },
+          {
+            "id": "object-alt",
+            "count": 1,
+            "criteria": [
+              "wcag111"
+            ]
+          },
+          {
+            "id": "target-size",
+            "count": 18,
+            "criteria": [
+              "wcag258"
+            ]
+          }
+        ],
+        "incompleteRules": [
+          "color-contrast"
+        ],
+        "passingRules": 17,
+        "tabOrderFirst12": [
+          "A.web-header-logo-link",
+          "INPUT#autocompletebox",
+          "A#web-subheader-link-status",
+          "A#web-subheader-link-points",
+          "A#web-subheader-link-contact",
+          "A",
+          "A.bread-link",
+          "A.bread-link",
+          "A.navlink",
+          "A.navlink",
+          "A.navlink",
+          "A.navlink"
+        ],
+        "focusOutsideViewportSamples": 0,
+        "rulesWithViolations": 8,
+        "ruleElementPairs": 102
+      },
+      {
+        "url": "https://www.e-shop.gr/",
+        "width": 720,
+        "height": 450,
+        "status": 200,
+        "contentWidth": 720,
+        "lang": "",
+        "main": 0,
+        "deviceScaleFactor": 2,
+        "tabOrderFirst12": [
+          "BODY",
+          "INPUT#mobile_search_q",
+          "A.mobile_box_footer_link",
+          "A.mobile_box_footer_link",
+          "A.mobile_box_footer_link",
+          "A.widelink",
+          "A",
+          "A",
+          "A",
+          "A",
+          "A",
+          "INPUT#mobile_newsletter_text"
+        ],
+        "focusOutsideViewportSamples": 0
+      },
+      {
+        "url": "https://www.e-shop.gr/laptops",
+        "width": 720,
+        "height": 450,
+        "status": 200,
+        "contentWidth": 720,
+        "lang": "",
+        "main": 0,
+        "deviceScaleFactor": 2,
+        "tabOrderFirst12": [
+          "INPUT#mobile_search_q",
+          "A.slidelink",
+          "A.slidelink",
+          "A.slidelink",
+          "A.slidelink",
+          "A.slidelink",
+          "A.slidelink",
+          "A.slidelink",
+          "A.slidelink",
+          "A.mobile_relative_cats_link",
+          "A",
+          "A.mobile_product_link"
+        ],
+        "focusOutsideViewportSamples": 2
+      }
+    ],
+    "chrome": "159.0.8154.113"
+  },
+  "browserZoom": [
+    {
+      "url": "https://www.e-shop.gr/",
+      "zoom": 2,
+      "status": 200,
+      "innerWidth": 709,
+      "innerHeight": 401,
+      "outerWidth": 1440,
+      "outerHeight": 900,
+      "devicePixelRatio": 2,
+      "scrollWidth": 709,
+      "visibleDesktop": false,
+      "visibleMobile": true
+    },
+    {
+      "url": "https://www.e-shop.gr/laptops",
+      "zoom": 2,
+      "status": 200,
+      "innerWidth": 709,
+      "innerHeight": 401,
+      "outerWidth": 1440,
+      "outerHeight": 900,
+      "devicePixelRatio": 2,
+      "scrollWidth": 709,
+      "visibleDesktop": false,
+      "visibleMobile": true
+    },
+    {
+      "url": "https://www.e-shop.gr/",
+      "zoom": 1,
+      "status": 200,
+      "innerWidth": 1418,
+      "innerHeight": 802,
+      "outerWidth": 1440,
+      "outerHeight": 900,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1418,
+      "visibleDesktop": true,
+      "visibleMobile": false
+    },
+    {
+      "url": "https://www.e-shop.gr/laptops",
+      "zoom": 1,
+      "status": 200,
+      "innerWidth": 1418,
+      "innerHeight": 802,
+      "outerWidth": 1440,
+      "outerHeight": 900,
+      "devicePixelRatio": 1,
+      "scrollWidth": 1418,
+      "visibleDesktop": true,
+      "visibleMobile": false
+    }
+  ],
+  "readerSimulation": {
+    "tool": "@guidepup/virtual-screen-reader",
+    "version": "0.33.0",
+    "time": "2026-12-30T17:12:44.767Z",
+    "pages": [
+      {
+        "url": "https://www.e-shop.gr/",
+        "status": 200,
+        "canFocus": {
+          "mobile_menu_button": false,
+          "mobile_search_q": true,
+          "mobile_basket_button": false
+        },
+        "first12DocumentPhrases": [
+          "document",
+          "table",
+          "rowgroup",
+          "row",
+          "cell",
+          "cell",
+          "end of row",
+          "end of rowgroup",
+          "end of table",
+          "form",
+          "textbox",
+          "end of form"
+        ]
+      },
+      {
+        "url": "https://www.e-shop.gr/laptops",
+        "status": 200,
+        "canFocus": {
+          "mobile_menu_button": false,
+          "mobile_search_q": true,
+          "mobile_basket_button": false,
+          "mobile_relative_cats_link1": false
+        },
+        "first12DocumentPhrases": [
+          "document",
+          "table",
+          "rowgroup",
+          "row",
+          "cell",
+          "cell",
+          "end of row",
+          "end of rowgroup",
+          "end of table",
+          "form",
+          "textbox",
+          "end of form"
+        ]
+      }
+    ],
+    "type": "DOM simulation",
+    "viewport": [
+      360,
+      780
+    ]
+  },
+  "flow": {
+    "time": "2026-12-30T17:10:52.209Z",
+    "url": "https://www.e-shop.gr/",
+    "viewport": [
+      360,
+      780
+    ],
+    "browser": "159.0.8154.113",
+    "fitts": [
+      {
+        "id": "mobile_menu_button",
+        "x": 15,
+        "y": 10,
+        "width": 20,
+        "height": 20,
+        "center": [
+          25,
+          20
+        ],
+        "D": 401.15,
+        "W": 21.68,
+        "ID": 4.29
+      },
+      {
+        "id": "mobile_search_q",
+        "x": 41,
+        "y": 46,
+        "width": 192,
+        "height": 24,
+        "center": [
+          137,
+          58
+        ],
+        "D": 334.77,
+        "W": 24.2,
+        "ID": 3.89
+      },
+      {
+        "id": "mobile_basket_button",
+        "x": 325,
+        "y": 10,
+        "width": 20,
+        "height": 20,
+        "center": [
+          335,
+          20
+        ],
+        "D": 401.15,
+        "W": 21.68,
+        "ID": 4.29
+      }
+    ],
+    "timings": [
+      {
+        "action": "Άνοιγμα μενού",
+        "path": "/",
+        "clickToVisibleMsIncludingAutomation": 166.38
+      },
+      {
+        "action": "Υπολογιστές Α",
+        "path": "/",
+        "clickToVisibleMsIncludingAutomation": 99.68
+      },
+      {
+        "action": "Υπολογιστές Β",
+        "path": "/",
+        "clickToVisibleMsIncludingAutomation": 150.14
+      },
+      {
+        "action": "Laptops • Netbooks",
+        "path": "/laptops",
+        "clickToVisibleMsIncludingAutomation": 874.52,
+        "domContentLoadedEventEndMs": 1292,
+        "loadEventEndMs": 1878
+      },
+      {
+        "action": "Άνοιγμα φίλτρων",
+        "path": "/laptops",
+        "clickToVisibleMsIncludingAutomation": 145.74
+      },
+      {
+        "action": "16GB",
+        "path": "/ypologistes-laptops-16gb-list",
+        "clickToVisibleMsIncludingAutomation": 674.18,
+        "domContentLoadedEventEndMs": 594,
+        "loadEventEndMs": 1397
+      },
+      {
+        "action": "Επανεμφάνιση φίλτρων",
+        "path": "/ypologistes-laptops-16gb-list",
+        "clickToVisibleMsIncludingAutomation": 107.37
+      },
+      {
+        "action": "SSD 512GB",
+        "path": "/ypologistes-laptops-16gb-ssd-512gb-list",
+        "clickToVisibleMsIncludingAutomation": 739.86,
+        "domContentLoadedEventEndMs": 665,
+        "loadEventEndMs": 1137
+      },
+      {
+        "action": "Επανεμφάνιση φίλτρων",
+        "path": "/ypologistes-laptops-16gb-ssd-512gb-list",
+        "clickToVisibleMsIncludingAutomation": 108.7
+      },
+      {
+        "action": "600–800 €",
+        "path": "/ypologistes-laptops-16gb-ssd-512gb-600-800-eyro-list",
+        "clickToVisibleMsIncludingAutomation": 1026.24,
+        "domContentLoadedEventEndMs": 954,
+        "loadEventEndMs": 1339
+      },
+      {
+        "action": "Λεπτομέρειες προϊόντος",
+        "path": "/laptop-lenovo-v15-g4-82yu00ymgm-156-fhd-amd-ryzen-5-7520u-16gb-512gb-win11-pro-gr-3y-p-PER.919268",
+        "clickToVisibleMsIncludingAutomation": 771.57,
+        "domContentLoadedEventEndMs": 684,
+        "loadEventEndMs": 1219
+      }
+    ],
+    "fittsOrigin": [
+      180,
+      390
+    ],
+    "filterResults": [
+      {
+        "sku": "PER.919380",
+        "priceEuro": "499.90"
+      },
+      {
+        "sku": "PER.919268",
+        "priceEuro": "689.00"
+      }
+    ],
+    "selectedProduct": "PER.919268"
+  },
+  "reflow320": [
+    {
+      "url": "https://www.e-shop.gr/",
+      "status": 200,
+      "width": 320,
+      "height": 640,
+      "contentWidth": 320,
+      "headerControls": [
+        {
+          "id": "mobile_menu_button",
+          "x": 15,
+          "y": 10,
+          "width": 20,
+          "height": 20
+        },
+        {
+          "id": "mobile_search_q",
+          "x": 35,
+          "y": 46,
+          "width": 164,
+          "height": 24
+        },
+        {
+          "id": "mobile_basket_button",
+          "x": 285,
+          "y": 10,
+          "width": 20,
+          "height": 20
+        }
+      ]
+    },
+    {
+      "url": "https://www.e-shop.gr/laptops",
+      "status": 200,
+      "width": 320,
+      "height": 640,
+      "contentWidth": 320,
+      "headerControls": [
+        {
+          "id": "mobile_menu_button",
+          "x": 15,
+          "y": 10,
+          "width": 20,
+          "height": 20
+        },
+        {
+          "id": "mobile_search_q",
+          "x": 35,
+          "y": 46,
+          "width": 164,
+          "height": 24
+        },
+        {
+          "id": "mobile_basket_button",
+          "x": 285,
+          "y": 10,
+          "width": 20,
+          "height": 20
+        },
+        {
+          "id": "mobile_relative_cats_link1",
+          "x": 232.796875,
+          "y": 271.390625,
+          "width": 80.78125,
+          "height": 27
+        }
+      ]
+    }
+  ],
+  "anonymousCart": {
+    "time": "2026-12-30T17:16:41.286Z",
+    "viewport": [
+      360,
+      780
+    ],
+    "sku": "PER.919268",
+    "timings": [
+      {
+        "path": "/basketlist",
+        "units": [
+          "1",
+          "1"
+        ],
+        "loadEventEndMs": 1569,
+        "action": "Προσθήκη 1 τεμαχίου",
+        "clickToLoadMsIncludingAutomation": 1697
+      },
+      {
+        "path": "/basketlist",
+        "units": [
+          "1",
+          "1"
+        ],
+        "loadEventEndMs": 772,
+        "action": "Καλάθι από την αρχική",
+        "clickToLoadMsIncludingAutomation": 856
+      },
+      {
+        "path": "/basketlist",
+        "units": [
+          "2",
+          "1"
+        ],
+        "loadEventEndMs": 849,
+        "action": "Ποσότητα από 1 σε 2",
+        "clickToLoadMsIncludingAutomation": 933
+      },
+      {
+        "path": "/basketlist",
+        "units": [],
+        "loadEventEndMs": 1705,
+        "action": "Αφαίρεση",
+        "clickToLoadMsIncludingAutomation": 1795
+      }
+    ],
+    "plus": {
+      "x": 339.40625,
+      "y": 322,
+      "width": 10,
+      "height": 10
+    },
+    "remove": {
+      "x": 53,
+      "y": 318,
+      "width": 89.296875,
+      "height": 17
+    },
+    "updated": {
+      "units": "2",
+      "total": "Σύνολο 1378.5 €"
+    },
+    "empty": true,
+    "unitFieldOrder": [
+      "PER.919268",
+      "SRV.001007"
+    ],
+    "initialTotalEuro": "689.50",
+    "serviceFeeEuro": "0.50",
+    "checkout": false
+  },
+  "navigationTotalsMs": {
+    "T1": 5751,
+    "T2": 2788,
+    "T3": 3326
+  }
+}

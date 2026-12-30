@@ -1,0 +1,61 @@
+{
+  "timestamp": "2026-12-30T17:14:18.253Z",
+  "browser": "159.0.8154.113",
+  "viewport": [
+    360,
+    780
+  ],
+  "unit": "ms",
+  "events": [
+    {
+      "name": "catalog",
+      "metric": "loadEventEnd",
+      "time": 235
+    },
+    {
+      "name": "RAM",
+      "metric": "event to responseEnd",
+      "time": 29
+    },
+    {
+      "name": "SSD",
+      "metric": "event to responseEnd",
+      "time": 26
+    },
+    {
+      "name": "minimum",
+      "metric": "event to responseEnd",
+      "time": 295
+    },
+    {
+      "name": "maximum",
+      "metric": "event to responseEnd",
+      "time": 288
+    },
+    {
+      "name": "product",
+      "metric": "loadEventEnd",
+      "time": 179
+    },
+    {
+      "name": "add",
+      "metric": "event to responseEnd",
+      "time": 32
+    },
+    {
+      "name": "cart",
+      "metric": "loadEventEnd",
+      "time": 131
+    },
+    {
+      "name": "increment",
+      "metric": "event to responseEnd",
+      "time": 27
+    },
+    {
+      "name": "remove",
+      "metric": "event to responseEnd",
+      "time": 35
+    }
+  ]
+}
