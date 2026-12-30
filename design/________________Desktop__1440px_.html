@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="el"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Καλάθι Αγορών — e-shop.gr</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bf4ae7dd76a468dd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-yellow': '#FFD100',
+        'on-brand-yellow': '#1B1C1C',
+        'brand-charcoal': '#2B2B2B',
+        'on-brand-charcoal': '#FFFFFF',
+        'focus-ring': '#005FCC',
+        'light-primary': '#725C00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFD100',
+        'light-on-primary-container': '#1B1C1C',
+        'light-secondary': '#2B2B2B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E4E2E1',
+        'light-on-secondary-container': '#1B1C1C',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#690005',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DCFCE7',
+        'light-on-success-container': '#003916',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFEDD5',
+        'light-on-warning-container': '#532200',
+        'light-background': '#F7F7F7',
+        'light-on-background': '#1B1C1C',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F5F5',
+        'light-surface-container': '#EDEDED',
+        'light-surface-container-high': '#E2E2E2',
+        'light-on-surface': '#1B1C1C',
+        'light-on-surface-variant': '#4A4A4A',
+        'light-outline': '#6E6E6E',
+        'light-outline-variant': '#D4D4D4',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-screen flex flex-col bg-light-background text-light-on-surface font-body antialiased">
+
+  <!-- Skip to content link -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-gutter-sm focus:left-gutter-sm focus:z-50 focus:inline-flex focus:items-center focus:min-h-[44px] focus:px-gutter-md focus:py-gutter-sm focus:bg-brand-yellow focus:text-on-brand-yellow focus:font-label focus:text-label-lg focus:rounded-sm focus:outline focus:outline-[3px] focus:outline-focus-ring focus:outline-offset-2">
+    <span class="font-label text-label-lg" data-design-text-token="label-lg">Μετάβαση στο κύριο περιεχόμενο</span>
+  </a>
+
+  <!-- Shared App Shell Header -->
+  <header class="bg-brand-charcoal text-on-brand-charcoal border-b-4 border-brand-yellow">
+    <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="../home-desktop/HomeDesktop.html" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm py-gutter-xs rounded-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-2 shrink-0" aria-label="e-shop.gr — Αρχική σελίδα Laptop">
+        <span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-sm bg-brand-yellow text-on-brand-yellow font-display font-extrabold text-title-lg tracking-tight" data-design-text-token="title-lg">
+          e-shop.gr
+        </span>
+        <span class="font-label text-label-md text-on-brand-charcoal/90 border-l border-on-brand-charcoal/30 pl-gutter-sm" data-design-text-token="label-md">
+          Laptops
+        </span>
+      </a>
+
+      <form role="search" action="../laptops-desktop/LaptopsDesktop.html" method="get" data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="flex-1 max-w-2xl flex items-stretch">
+        <label for="header-search-desktop" class="sr-only bg-brand-charcoal text-on-brand-charcoal">Αναζήτηση laptop ανά μοντέλο, επεξεργαστή ή μάρκα</label>
+        <input id="header-search-desktop" name="q" type="search" placeholder="Αναζήτηση laptop (π.χ. ThinkPad, 16GB RAM, Dell)..." class="flex-1 min-h-[44px] px-gutter-md py-gutter-sm bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline rounded-l-sm font-body text-body-lg focus:outline-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-[-3px]">
+        <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg bg-brand-yellow text-on-brand-yellow rounded-r-sm font-label text-label-lg hover:bg-light-primary-container/90 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          <span data-design-text-token="label-lg">Αναζήτηση</span>
+        </button>
+      </form>
+
+      <a href="../cart-desktop/CartDesktop.html" id="header-cart-link" aria-current="page" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded-sm bg-brand-charcoal text-on-brand-charcoal border-2 border-brand-yellow focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-2 shrink-0" aria-label="Καλάθι αγορών, 2 προϊόντα">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_cart</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Καλάθι</span>
+        <span id="header-cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="inline-flex items-center justify-center min-w-[24px] h-[24px] px-gutter-xs rounded-full bg-brand-yellow text-on-brand-yellow font-label text-label-md tabular-nums">
+          <span data-design-text-token="label-md">2</span>
+        </span>
+      </a>
+    </div>
+
+    <nav aria-label="Κύρια πλοήγηση" class="bg-light-surface text-light-on-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl flex items-center gap-gutter-xs">
+        <a href="../home-desktop/HomeDesktop.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low border-b-[3px] border-transparent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-[-3px]">
+          <span data-design-text-token="label-lg">Αρχική</span>
+        </a>
+        <a href="../laptops-desktop/LaptopsDesktop.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low border-b-[3px] border-transparent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-[-3px]">
+          <span data-design-text-token="label-lg">Όλα τα Laptop</span>
+        </a>
+        <a href="../laptops-desktop/LaptopsDesktop.html?cat=business" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low border-b-[3px] border-transparent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-[-3px]">
+          <span data-design-text-token="label-lg">Επαγγελματικά</span>
+        </a>
+        <a href="../laptops-desktop/LaptopsDesktop.html?cat=ultrabook" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low border-b-[3px] border-transparent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-[-3px]">
+          <span data-design-text-token="label-lg">Ultrabook</span>
+        </a>
+        <a href="../laptops-desktop/LaptopsDesktop.html?cat=student" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low border-b-[3px] border-transparent focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-[-3px]">
+          <span data-design-text-token="label-lg">Φοιτητικά</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" tabindex="-1" class="flex-1 max-w-7xl w-full mx-auto px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg focus:outline-none">
+
+    <div class="flex items-baseline justify-between gap-gutter-md">
+      <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+        Καλάθι Αγορών
+      </h1>
+      <a href="../laptops-desktop/LaptopsDesktop.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-sm font-label text-label-lg text-light-on-surface hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring rounded-sm">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Συνέχεια αγορών</span>
+      </a>
+    </div>
+
+    <!-- Live Status Feedback -->
+    <div id="cart-feedback" role="status" aria-live="polite" class="hidden items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low text-light-on-surface border border-light-outline">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">info</span>
+        <span id="cart-feedback-text" class="font-label text-label-lg" data-design-text-token="label-lg"></span>
+      </div>
+    </div>
+
+    <!-- Cart Layout: Items + Summary -->
+    <div id="cart-content" class="grid grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Cart Items List -->
+      <section aria-label="Προϊόντα στο καλάθι" class="col-span-8 flex flex-col gap-gutter-md" id="cart-items-list">
+        <!-- Populated by inline script -->
+      </section>
+
+      <!-- Price Summary -->
+      <aside aria-label="Σύνοψη τιμής" class="col-span-4 bg-light-surface rounded-md border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-surface pb-gutter-sm border-b border-light-outline-variant" data-design-text-token="headline-md">
+          Σύνοψη Καλαθιού
+        </h2>
+        <dl class="flex flex-col gap-gutter-sm font-body text-body-lg">
+          <div class="flex items-center justify-between">
+            <dt class="text-light-on-surface-variant" data-design-text-token="body-lg">Πλήθος προϊόντων</dt>
+            <dd id="summary-count" class="font-semibold text-light-on-surface tabular-nums" data-design-text-token="body-lg">2</dd>
+          </div>
+          <div class="flex items-center justify-between">
+            <dt class="text-light-on-surface-variant" data-design-text-token="body-lg">Υποσύνολο</dt>
+            <dd id="summary-subtotal" class="font-semibold text-light-on-surface tabular-nums" data-design-text-token="body-lg">2.198,00 €</dd>
+          </div>
+          <div class="flex items-center justify-between">
+            <dt class="text-light-on-surface-variant" data-design-text-token="body-lg">Αποστολή</dt>
+            <dd class="font-semibold text-light-success" data-design-text-token="body-lg">Δωρεάν</dd>
+          </div>
+          <div class="pt-gutter-md border-t border-light-outline-variant flex items-baseline justify-between">
+            <dt class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Σύνολο (με ΦΠΑ)</dt>
+            <dd id="summary-total" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">2.198,00 €</dd>
+          </div>
+        </dl>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Οι τιμές ενημερώνονται αυτόματα με κάθε αλλαγή ποσότητας ή αφαίρεση προϊόντος.
+        </p>
+        <a href="../laptops-desktop/LaptopsDesktop.html" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm bg-brand-yellow text-on-brand-yellow font-label text-label-lg hover:bg-light-primary-container/90 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">laptop_mac</span>
+          <span data-design-text-token="label-lg">Προσθήκη περισσότερων Laptop</span>
+        </a>
+      </aside>
+
+    </div>
+
+    <!-- Empty Cart State -->
+    <section id="empty-cart-state" class="hidden flex-col items-center justify-center text-center bg-light-surface rounded-lg border border-light-outline-variant p-gutter-xl gap-gutter-md">
+      <span class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-light-surface-container text-light-on-surface">
+        <span class="material-symbols-outlined text-[32px]" aria-hidden="true">shopping_cart_off</span>
+      </span>
+      <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+        Το καλάθι σας είναι άδειο
+      </h2>
+      <p class="font-body text-body-lg text-light-on-surface-variant max-w-md" data-design-text-token="body-lg">
+        Δεν έχετε προσθέσει ακόμη κάποιο laptop. Εξερευνήστε τον κατάλογο για να βρείτε το μοντέλο που σας ταιριάζει.
+      </p>
+      <a href="../laptops-desktop/LaptopsDesktop.html" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm bg-brand-yellow text-on-brand-yellow font-label text-label-lg hover:bg-light-primary-container/90 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-2">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">laptop_mac</span>
+        <span data-design-text-token="label-lg">Αναζήτηση Laptop</span>
+      </a>
+    </section>
+
+  </main>
+
+  <!-- Shared App Shell Footer -->
+  <footer class="bg-brand-charcoal text-on-brand-charcoal border-t border-light-outline-variant mt-auto">
+    <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <span class="font-title text-title-md text-brand-yellow" data-design-text-token="title-md">e-shop.gr</span>
+        <span class="font-body text-body-md text-on-brand-charcoal/80" data-design-text-token="body-md">Ανασχεδιασμός εμπειρίας αγοράς Laptop — WCAG 2.2 AA</span>
+      </div>
+      <div class="flex items-center gap-gutter-lg">
+        <a href="../laptops-desktop/LaptopsDesktop.html" class="inline-flex items-center min-h-[44px] font-label text-label-md text-on-brand-charcoal hover:text-brand-yellow focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-2 rounded-sm">
+          <span data-design-text-token="label-md">Κατάλογος Laptop</span>
+        </a>
+        <a href="../cart-desktop/CartDesktop.html" class="inline-flex items-center min-h-[44px] font-label text-label-md text-on-brand-charcoal hover:text-brand-yellow focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-2 rounded-sm">
+          <span data-design-text-token="label-md">Καλάθι Αγορών</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="7e53e0ac84a55f32===../../images/laptop_lenovo_thinkpad.jpg|||63a15ef47285cadd===../../images/laptop_dell_xps.jpg">
+    (function () {
+      var cartItems = [
+        {
+          id: "PER.924118",
+          title: "Lenovo ThinkPad E16 Gen 2",
+          specs: "Intel Core Ultra 5 · 16 GB RAM · 512 GB SSD",
+          price: 899,
+          qty: 1,
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrBbiKgiyw5c0xjpWSBb6fGqR-TICn_lG1tVoZUxyil6c2t9ehiZsj29DJ6YmTRgqHHTkT-79RLhX7-rryD9PPfd5NZonJBA2uYMS97282LLtOhAJEQjgSQIJoPMf2a-QtdtRaiHAKn6XyXuj76ai0mhlOPX8fHZYyjGKreVZNvqOqevUZpw4NcWSQ5jf8uTVJR2FHQK1uood7nO28De227HYZMc4R3wiL6azv9X_oMQHoFv9ujZ3YH3uAeoDNlUT70"
+        },
+        {
+          id: "PER.925041",
+          title: "Dell XPS 13 9340",
+          specs: "Intel Core Ultra 7 · 16 GB RAM · 1 TB SSD",
+          price: 1299,
+          qty: 1,
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrCmEQkiQAr3z0uBbdNrvMf_-ddgLgxBsOmYTxkgt3ZX9Q9WL1gigTXLkMi8d5Y6qCERVzNBoxjeQDV-NiuCBVg6hQWmNhfscwcpg3qQ8MLrMstf6zZtddz8j3rqyZ5SllI6AjF7GpFX6Kr_RXUiCHsTUNiy_gC_CSKE3MD6dIQnP6cts7JHDIPDYljXz_Ehrg8esc5hmtgt4BQ_y4rOkcnRmc9Vl4BT6mMSkfKrw43GC_2UEgFbkAAVxg"
+        }
+      ];
+
+      var listEl = document.getElementById("cart-items-list");
+      var cartContent = document.getElementById("cart-content");
+      var emptyState = document.getElementById("empty-cart-state");
+      var summaryCount = document.getElementById("summary-count");
+      var summarySubtotal = document.getElementById("summary-subtotal");
+      var summaryTotal = document.getElementById("summary-total");
+      var headerCount = document.getElementById("header-cart-count");
+      var headerLink = document.getElementById("header-cart-link");
+      var feedbackEl = document.getElementById("cart-feedback");
+      var feedbackText = document.getElementById("cart-feedback-text");
+
+      function formatPrice(val) {
+        return val.toLocaleString("el-GR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+      }
+
+      function announce(msg) {
+        feedbackText.textContent = msg;
+        feedbackEl.classList.remove("hidden");
+        feedbackEl.classList.add("flex");
+      }
+
+      function renderCart() {
+        var totalQty = 0;
+        var totalAmount = 0;
+        cartItems.forEach(function (item) {
+          totalQty += item.qty;
+          totalAmount += item.price * item.qty;
+        });
+
+        headerCount.querySelector("span").textContent = String(totalQty);
+        headerLink.setAttribute("aria-label", "Καλάθι αγορών, " + totalQty + " προϊόντα");
+        summaryCount.textContent = String(totalQty);
+        summarySubtotal.textContent = formatPrice(totalAmount);
+        summaryTotal.textContent = formatPrice(totalAmount);
+
+        if (cartItems.length === 0) {
+          cartContent.classList.add("hidden");
+          emptyState.classList.remove("hidden");
+          emptyState.classList.add("flex");
+          return;
+        }
+
+        cartContent.classList.remove("hidden");
+        emptyState.classList.add("hidden");
+        emptyState.classList.remove("flex");
+
+        listEl.innerHTML = "";
+        cartItems.forEach(function (item, idx) {
+          var row = document.createElement("article");
+          row.className = "bg-light-surface rounded-md border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-lg";
+
+          row.innerHTML =
+            '<div class="flex items-center gap-gutter-md flex-1 min-w-0">' +
+              '<div class="w-28 h-20 bg-light-surface rounded-sm border border-light-surface-container p-gutter-xs flex items-center justify-center shrink-0">' +
+                '<img src="' + item.img + '" alt="' + item.title + '" class="w-full h-full object-contain" />' +
+              '</div>' +
+              '<div class="flex flex-col gap-gutter-xs min-w-0">' +
+                '<a href="../product-desktop/ProductDesktop.html" class="font-title text-title-md text-light-on-surface hover:underline focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring rounded-sm">' +
+                  '<span data-design-text-token="title-md">' + item.title + '</span>' +
+                '</a>' +
+                '<p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">' + item.specs + '</p>' +
+                '<span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">' + item.id + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-md shrink-0">' +
+              '<div role="group" aria-label="Ποσότητα για ' + item.title + '" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center">' +
+                '<button type="button" data-idx="' + idx + '" class="dec-btn inline-flex items-center justify-center min-h-[44px] min-w-[44px] bg-light-surface text-light-on-surface border border-light-outline rounded-l-sm hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Μείωση ποσότητας για ' + item.title + '"' + (item.qty <= 1 ? ' disabled' : '') + '>' +
+                  '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">remove</span>' +
+                '</button>' +
+                '<input type="number" inputmode="numeric" min="1" max="10" value="' + item.qty + '" data-idx="' + idx + '" aria-label="Ποσότητα για ' + item.title + '" class="qty-input w-14 min-h-[44px] text-center bg-light-surface text-light-on-surface border-y border-x-0 border-light-outline font-label text-label-lg tabular-nums focus:outline-none focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring focus-visible:outline-offset-[-3px]" />' +
+                '<button type="button" data-idx="' + idx + '" class="inc-btn inline-flex items-center justify-center min-h-[44px] min-w-[44px] bg-light-surface text-light-on-surface border border-light-outline rounded-r-sm hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Αύξηση ποσότητας για ' + item.title + '"' + (item.qty >= 10 ? ' disabled' : '') + '>' +
+                  '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>' +
+                '</button>' +
+              '</div>' +
+              '<div class="min-w-36 text-right whitespace-nowrap">' +
+                '<span class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">' + formatPrice(item.price * item.qty) + '</span>' +
+              '</div>' +
+              '<button type="button" data-idx="' + idx + '" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="rm-btn inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-sm bg-light-surface text-light-error border border-light-error hover:bg-light-error-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-focus-ring" aria-label="Αφαίρεση ' + item.title + ' από το καλάθι">' +
+                '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>' +
+                '<span data-design-text-token="label-lg">Αφαίρεση</span>' +
+              '</button>' +
+            '</div>';
+
+          listEl.appendChild(row);
+        });
+
+        var decs = listEl.querySelectorAll(".dec-btn");
+        for (var i = 0; i < decs.length; i++) {
+          decs[i].addEventListener("click", function (e) {
+            var idx = parseInt(e.currentTarget.getAttribute("data-idx"), 10);
+            if (cartItems[idx].qty > 1) {
+              cartItems[idx].qty -= 1;
+              announce("Η ποσότητα για «" + cartItems[idx].title + "» ενημερώθηκε σε " + cartItems[idx].qty + ".");
+              renderCart();
+            }
+          });
+        }
+
+        var incs = listEl.querySelectorAll(".inc-btn");
+        for (var j = 0; j < incs.length; j++) {
+          incs[j].addEventListener("click", function (e) {
+            var idx = parseInt(e.currentTarget.getAttribute("data-idx"), 10);
+            if (cartItems[idx].qty < 10) {
+              cartItems[idx].qty += 1;
+              announce("Η ποσότητα για «" + cartItems[idx].title + "» ενημερώθηκε σε " + cartItems[idx].qty + ".");
+              renderCart();
+            }
+          });
+        }
+
+        var rms = listEl.querySelectorAll(".rm-btn");
+        for (var k = 0; k < rms.length; k++) {
+          rms[k].addEventListener("click", function (e) {
+            var idx = parseInt(e.currentTarget.getAttribute("data-idx"), 10);
+            var removed = cartItems.splice(idx, 1)[0];
+            announce("Το «" + removed.title + "» αφαιρέθηκε από το καλάθι.");
+            renderCart();
+          });
+        }
+      }
+
+      renderCart();
+    })();
+  </script>
+
+
+</body></html>

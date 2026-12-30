@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-shop.gr — Προϊόντα Τεχνολογίας, Σπιτιού &amp; Εξοπλισμού</title>
+  <meta name="description" content="Ανασχεδιασμένο, προσβάσιμο ηλεκτρονικό κατάστημα e-shop.gr με 12 κατηγορίες προϊόντων, καθαρά φίλτρα και προδιαγραφές WCAG 2.2 AA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Μετάβαση στο κύριο περιεχόμενο</a>
+
+  <header class="site-header">
+    <div class="container header-top">
+      <div class="header-bar-row">
+        <a href="/index.html" class="brand-link" aria-label="e-shop.gr — Αρχική σελίδα">
+          <span class="brand-badge">e-shop.gr</span>
+        </a>
+
+        <a href="/cart.html" id="header-cart-link" class="header-cart-link" aria-label="Καλάθι αγορών, 0 προϊόντα">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+          <span>Καλάθι</span>
+          <span id="header-cart-count" aria-hidden="true" class="cart-badge-count tabular-nums">0</span>
+        </a>
+      </div>
+
+      <form role="search" id="header-search-form" action="/products.html" method="get" class="header-search-form">
+        <label for="header-search-input" class="sr-only">Αναζήτηση προϊόντων στο e-shop.gr</label>
+        <input
+          id="header-search-input"
+          name="q"
+          type="search"
+          placeholder="Αναζήτηση στο e-shop.gr (π.χ. laptop 16GB, OLED TV, Bosch)..."
+          class="header-search-input"
+        />
+        <button type="submit" class="header-search-btn" aria-label="Αναζήτηση">
+          <span class="material-symbols-outlined" aria-hidden="true">search</span>
+          <span class="header-search-label">Αναζήτηση</span>
+        </button>
+      </form>
+    </div>
+
+    <nav aria-label="Κύρια πλοήγηση" class="primary-nav">
+      <div class="container">
+        <ul class="primary-nav-list">
+          <li>
+            <button
+              type="button"
+              id="nav-categories-toggle"
+              class="nav-categories-btn"
+              aria-expanded="false"
+              aria-controls="categories-drawer"
+            >
+              <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+              <span>Κατηγορίες</span>
+            </button>
+          </li>
+          <li>
+            <a href="/index.html" class="nav-link" aria-current="page">Αρχική</a>
+          </li>
+          <li>
+            <a href="/products.html" class="nav-link">Όλα τα προϊόντα</a>
+          </li>
+          <li class="nav-item-desktop">
+            <a href="/products.html?category=ypologistes" class="nav-link">Υπολογιστές</a>
+          </li>
+          <li class="nav-item-desktop">
+            <a href="/products.html?category=laptops" class="nav-link">Laptops</a>
+          </li>
+          <li class="nav-item-desktop">
+            <a href="/products.html?offer=1" class="nav-link">Προσφορές</a>
+          </li>
+          <li class="nav-item-mobile">
+            <a href="/cart.html" class="nav-link">Καλάθι</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div id="categories-drawer" class="categories-drawer" hidden>
+      <div class="container">
+        <div class="categories-drawer-header">
+          <h2 class="categories-drawer-title">Όλες οι κατηγορίες του e-shop.gr</h2>
+          <button type="button" id="categories-drawer-close" class="btn btn-secondary">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            <span>Κλείσιμο</span>
+          </button>
+        </div>
+        <div id="categories-drawer-grid" class="categories-drawer-grid"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="container main-content main-content--home">
+    <!-- Hero Section -->
+    <section aria-labelledby="hero-heading" class="hero-card">
+      <div class="hero-body">
+        <h1 id="hero-heading" class="hero-title">
+          Καλώς ήρθατε στο ανασχεδιασμένο e-shop.gr
+        </h1>
+        <p class="hero-subtitle">
+          Περιηγηθείτε στις 12 κύριες κατηγορίες προϊόντων με καθαρά, προσβάσιμα φίλτρα, συγκρίσιμα τεχνικά χαρακτηριστικά και άμεση διαχείριση καλαθιού.
+        </p>
+        <div class="hero-actions">
+          <a href="/products.html" class="btn btn-primary btn-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+            <span>Κατάλογος Προϊόντων</span>
+          </a>
+          <a href="/products.html?category=laptops" class="btn btn-secondary btn-lg">
+            <span class="material-symbols-outlined" aria-hidden="true">laptop_mac</span>
+            <span>Φορητοί Υπολογιστές (Laptops)</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img
+          src="/images/categories/laptops.svg"
+          alt="Ενδεικτική απεικόνιση φορητού υπολογιστή e-shop.gr"
+        />
+      </div>
+    </section>
+
+    <!-- All 12 Categories Section -->
+    <section aria-labelledby="categories-heading" class="categories-section">
+      <div class="section-header-row">
+        <h2 id="categories-heading" class="section-heading">Κατηγορίες Προϊόντων</h2>
+        <a href="/products.html" class="text-action-link">
+          <span>Προβολή όλου του καταλόγου</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div id="home-categories-grid" class="categories-grid--all" aria-live="polite"></div>
+    </section>
+
+    <!-- Featured Products & Offers -->
+    <section aria-labelledby="featured-heading" class="featured-section">
+      <div class="section-header-row">
+        <h2 id="featured-heading" class="section-heading">Επιλεγμένα Προϊόντα &amp; Προσφορές</h2>
+        <a href="/products.html?offer=1" class="text-action-link">
+          <span>Όλες οι προσφορές</span>
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div id="home-error-banner" role="alert" class="status-banner status-banner--error" hidden>
+        <div class="status-banner-msg">
+          <span class="material-symbols-outlined" aria-hidden="true">error</span>
+          <span id="home-error-text"></span>
+        </div>
+        <button type="button" id="home-retry-btn" class="btn btn-secondary">Δοκιμή ξανά</button>
+      </div>
+
+      <div id="featured-loading" class="loading-box" role="status" aria-live="polite">
+        Φόρτωση επιλεγμένων προϊόντων...
+      </div>
+
+      <div id="featured-grid" class="products-grid" hidden></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-group">
+        <span class="footer-brand">e-shop.gr</span>
+        <span class="footer-note">Εκπαιδευτικό πρωτότυπο ανασχεδιασμού • Πρότυπο WCAG 2.2 AA</span>
+      </div>
+      <div class="footer-links">
+        <a href="/index.html" class="footer-link">Αρχική</a>
+        <a href="/products.html" class="footer-link">Κατάλογος</a>
+        <a href="/products.html?category=laptops" class="footer-link">Laptops</a>
+        <a href="/cart.html" class="footer-link">Καλάθι Αγορών</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>
