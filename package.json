@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "test": "node tests/browser.cjs",
+    "test:qase": "node tests/qase-catalog.cjs && node tests/qase-views.cjs",
     "measure": "node tests/timings.cjs"
   },
   "devDependencies": {
