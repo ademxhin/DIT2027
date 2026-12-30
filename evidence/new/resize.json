@@ -1,0 +1,212 @@
+{
+  "viewports": [
+    [
+      320,
+      640
+    ],
+    [
+      360,
+      800
+    ],
+    [
+      369,
+      800
+    ],
+    [
+      370,
+      800
+    ],
+    [
+      371,
+      800
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      524,
+      844
+    ],
+    [
+      525,
+      844
+    ],
+    [
+      526,
+      844
+    ],
+    [
+      568,
+      320
+    ],
+    [
+      698,
+      850
+    ],
+    [
+      699,
+      850
+    ],
+    [
+      700,
+      850
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      820,
+      1180
+    ],
+    [
+      898,
+      900
+    ],
+    [
+      899,
+      900
+    ],
+    [
+      900,
+      900
+    ],
+    [
+      901,
+      900
+    ],
+    [
+      1119,
+      720
+    ],
+    [
+      1120,
+      720
+    ],
+    [
+      1121,
+      720
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1366,
+      768
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      2560,
+      1440
+    ]
+  ],
+  "pages": [
+    "home",
+    "results",
+    "product",
+    "cart"
+  ],
+  "checks": [
+    "page width",
+    "visible controls inside page edges",
+    "clipped control text",
+    "key content and quantities",
+    "forced-colors media state",
+    "focus outline"
+  ],
+  "textSpacing": "* { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; }\n  p { margin-bottom: 2em !important; }",
+  "runs": [
+    {
+      "name": "home",
+      "mode": "normal",
+      "count": 29,
+      "maxHorizontalOverflow": 0
+    },
+    {
+      "name": "home",
+      "mode": "textSpacing",
+      "count": 29,
+      "maxHorizontalOverflow": 0
+    },
+    {
+      "name": "home",
+      "mode": "forcedColors",
+      "count": 29,
+      "maxHorizontalOverflow": 0
+    },
+    {
+      "name": "results",
+      "mode": "normal",
+      "count": 29,
+      "maxHorizontalOverflow": 0
+    },
+    {
+      "name": "results",
+      "mode": "textSpacing",
+      "count": 29,
+      "maxHorizontalOverflow": 0
+    },
+    {
+      "name": "results",
+      "mode": "forcedColors",
+      "count": 29,
+      "maxHorizontalOverflow": 0
+    },
+    {
+      "name": "product",
+      "mode": "normal",
+      "count": 29,
+      "maxHorizontalOverflow": 0
+    },
+    {
+      "name": "product",
+      "mode": "textSpacing",
+      "count": 29,
+      "maxHorizontalOverflow": 0
+    },
+    {
+      "name": "product",
+      "mode": "forcedColors",
+      "count": 29,
+      "maxHorizontalOverflow": 0
+    },
+    {
+      "name": "cart",
+      "mode": "normal",
+      "count": 29,
+      "maxHorizontalOverflow": 0
+    },
+    {
+      "name": "cart",
+      "mode": "textSpacing",
+      "count": 29,
+      "maxHorizontalOverflow": 0
+    },
+    {
+      "name": "cart",
+      "mode": "forcedColors",
+      "count": 29,
+      "maxHorizontalOverflow": 0
+    }
+  ],
+  "bugs": [],
+  "browser": "Chrome 159.0.8154.113",
+  "checkpoints": 348
+}

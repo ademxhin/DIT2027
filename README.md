@@ -1,79 +1,90 @@
-# e-shop.gr — Προσβάσιμη Ανακατασκευή (Python / Flask / SQLite)
+# Ανασχεδιασμός του e-shop.gr
 
-Εκπαιδευτικό πρωτότυπο ανασχεδιασμού του ηλεκτρονικού καταστήματος **e-shop.gr** με έμφαση στην ευχρηστία, τη σαφή πλοήγηση στις 12 κύριες κατηγορίες προϊόντων και την προσβασιμότητα **WCAG 2.2 Level AA** (αντίθεση χρωμάτων, πλοήγηση με πληκτρολόγιο, zoom 200%, responsive σχεδιασμός από 360px).
+Χαροκόπειο Πανεπιστήμιο — Αξιολόγηση Συστημάτων και Διεπαφών 2026–27. Η έκδοση **v1.0** καλύπτει τις τρεις εργασίες του Π1. Ο κατάλογος και το καλάθι χρησιμοποιούν εκπαιδευτικά δεδομένα. Η εφαρμογή δεν εκτελεί πραγματικές παραγγελίες.
 
-## Γρήγορη Εκκίνηση (GitHub Codespaces & Τοπικά)
+## Εκκίνηση σε GitHub Codespaces ή τοπικά
 
-Η εφαρμογή εκτελείται με **δύο εντολές**:
+Άνοιξε το αποθετήριο σε [Codespace](https://codespaces.new/ademxhin/DIT2027) ή σε περιβάλλον Python 3.12. Στη ρίζα του έργου εκτέλεσε τις δύο εντολές.
 
 ```bash
 pip install -r requirements.txt
 python app.py
 ```
 
-- `pip install -r requirements.txt`: εγκαθιστά το Flask και το pytest.
-- `python app.py`: αρχικοποιεί αυτόματα τη βάση SQLite (`backend/data/eshop.db`) με τις 12 κατηγορίες και τα δοκιμαστικά προϊόντα (αν δεν υπάρχει ήδη) και εκκινεί τον server στη θύρα `3000` (ή `PORT`).
+Άνοιξε τη θύρα **3000** από την καρτέλα Ports του Codespace ή το [τοπικό κατάστημα](http://127.0.0.1:3000/). Δεν απαιτούνται Node.js, κλειδιά υπηρεσιών ή ξεχωριστός διακομιστής βάσης για την εφαρμογή. Το `.devcontainer/devcontainer.json` ορίζει Python 3.12 και προώθηση θύρας.
 
-Ανοίξτε `http://localhost:3000/` στον browser.
+Η πρώτη εκκίνηση φορτώνει αυτόματα 12 κύριες κατηγορίες, 4 υποκατηγορίες, 54 προϊόντα και 58 εγγραφές τεχνικών χαρακτηριστικών. Η εντολή `python -m backend.db.init_db` δημιουργεί και γεμίζει τη βάση χωριστά. Η επιλογή `--reset` **διαγράφει μαζί και τα υπάρχοντα καλάθια**. Χρησιμοποίησέ την μόνο για σκόπιμη επαναφορά του δοκιμαστικού συνόλου με σταματημένο διακομιστή. Η βάση στο `backend/data/eshop.db` εξαιρείται από το Git.
 
-### Επιπλέον Εντολές
+## Πρώτη δοκιμή
 
-- **Χειροκίνητη φόρτωση δοκιμαστικών δεδομένων (1 εντολή):**
-  ```bash
-  python -m backend.db.init_db
-  ```
-- **Εκτέλεση αυτοματοποιημένων δοκιμών API:**
-  ```bash
-  pytest
-  ```
+1. Πάτησε **Laptops**. Επίλεξε RAM 16 GB, SSD 512 GB και όρια 500 και 800 €. Από 9 φορητούς μένουν 7, έπειτα 6 και τελικά 5. [Άνοιγμα φιλτραρισμένης λίστας τοπικά](http://127.0.0.1:3000/products.html?category=laptops&ram=16&storage=512&minPrice=500&maxPrice=800).
+2. Άνοιξε το Lenovo V15 G4 AMN με κωδικό PER.924205. Έλεγξε τα χαρακτηριστικά και πρόσθεσε ένα τεμάχιο των 689 €.
+3. Άνοιξε το καλάθι, αύξησε σε δύο τεμάχια και έλεγξε ότι το σύνολο είναι 1.378 €. Αφαίρεσέ τα. Η αναίρεση επαναφέρει και τα δύο.
 
-## Δομή Έργου
+## Αναφορές και υλικό αξιολόγησης
 
-```text
-├── app.py                        # Flask application & static/API server
-├── requirements.txt              # Εξαρτήσεις Python (Flask, pytest)
-├── prompts.md                    # Καταγραφή βασικών αιτημάτων προς AI
-├── backend/
-│   ├── db/
-│   │   ├── connection.py         # Σύνδεση SQLite (foreign_keys=ON, WAL)
-│   │   ├── schema.sql            # Σχεσιακό σχήμα 5 πινάκων
-│   │   └── init_db.py            # Αρχικοποίηση & seed 12 κατηγοριών
-│   ├── middleware/
-│   │   └── session.py            # Ανώνυμο HttpOnly cookie & έλεγχος origin
-│   └── routes/
-│       ├── categories.py         # GET /api/categories
-│       ├── products.py           # GET /api/products & GET /api/products/<id>
-│       └── cart.py               # GET/POST/PATCH/DELETE /api/cart
-├── public/                       # Frontend (HTML5, CSS3, Vanilla JS)
-│   ├── index.html                # Αρχική σελίδα (12 κατηγορίες & προσφορές)
-│   ├── products.html             # Κατάλογος & δυναμικά φίλτρα
-│   ├── product.html              # Λεπτομέρειες προϊόντος & τεχνικά χαρακτηριστικά
-│   ├── cart.html                 # Καλάθι αγορών
-│   ├── css/styles.css            # Responsive CSS (360px+, WCAG 2.2 AA)
-│   ├── images/categories/*.svg   # Τοπικά διανυσματικά εικονίδια κατηγοριών
-│   └── js/                       # API wrapper, common drawer & page scripts
-└── tests/
-    └── test_api.py               # Αυτοματοποιημένα integration tests (pytest)
+| Παραδοτέο | Αρχεία |
+|---|---|
+| Π1 για το όριο της εκφώνησης | [PDF 17 σελίδων](docs/P1/P1-17.pdf) και [Word](docs/P1/P1-17.docx). Το κύριο κείμενο καταλαμβάνει 12 σελίδες και τα παραρτήματα 5. |
+| Αναλυτική μελέτη | [PDF 33 σελίδων](docs/P1/P1-Analytical.pdf) και [Word](docs/P1/P1-Analytical.docx) |
+| Βίντεο | [Επίδειξη των τριών εργασιών](docs/P1/demo.mp4) με ελληνικές λεζάντες και [κείμενο WebVTT](docs/P1/demo.el.vtt) |
+| Δοκιμές | [16 περιπτώσεις Qase](docs/qase/cases.csv) με [οδηγίες εισαγωγής](docs/qase/README.md) |
+| Μετρήσεις | [Αρχικό κατάστημα](evidence/legacy/README.md), [νέα εφαρμογή](evidence/new/), [αντίθεση](evidence/new/contrast.md) |
+| Π2 | [Πρωτόκολλο, κενά υποδείγματα και χρόνοι](docs/P2/README.md) και [πρόβα προφορικής](docs/P2/exam.md) |
+| Προέλευση | [Εκφώνηση](docs/sources/assignment.pdf), [αρχική αναφορά ομάδας](docs/sources/team-draft.pdf), [χρήση ΑΙ](prompts.md) |
+
+Τα δύο PDF αναφοράς εξήχθησαν από Microsoft Word. Για σταθερή σελιδοποίηση χρησιμοποίησε το PDF. Η αναλυτική έκδοση περιλαμβάνει επιπλέον τις καταγραφές της ζωντανής διαδρομής, αναλυτικά αθροίσματα KLM και όλα τα βήματα του Qase.
+
+## Επανάληψη ελέγχων
+
+```bash
+python -m pytest -q
 ```
 
-## Σχήμα Βάσης Δεδομένων (SQLite)
+Οι δοκιμές του API εκτελούνται σε προσωρινή SQLite. Για τους προαιρετικούς ελέγχους φυλλομετρητή χρειάζεται ο διακομιστής σε λειτουργία, δεύτερο τερματικό, Node.js και εγκατεστημένος Google Chrome.
 
-Όλες οι τιμές αποθηκεύονται σε **ακέραια λεπτά (`price_cents`)** για αποφυγή σφαλμάτων κινητής υποδιαστολής:
+```bash
+npm ci
+npm test
+node tests/keyboard.cjs
+node tests/resize.cjs
+npm run measure
+```
 
-- `categories` (`id`, `slug`, `name`, `description`, `icon`, `parent_id` -> `categories.id`, `display_order`)
-- `products` (`id`, `sku`, `category_id` -> `categories.id`, `brand`, `short_title`, `title`, `full_title`, `summary_specs`, `description`, `specs_json`, `price_cents`, `original_price_cents`, `stock_qty`, `featured`, `is_offer`, `image_url`, `gallery_json`)
-- `product_attributes` (`id`, `product_id` -> `products.id`, `attr_key`, `attr_label`, `attr_value`, `filter_value`)
-- `carts` (`id`, `session_id`, `created_at`, `updated_at`)
-- `cart_items` (`id`, `cart_id` -> `carts.id`, `product_id` -> `products.id`, `quantity` `1..10`)
+Τα νέα αποτελέσματα αποθηκεύονται στο `test-results/`. Για άλλο τοπικό URL όρισε `BASE_URL`. Για Firefox ή WebKit εγκατέστησε τους αντίστοιχους φυλλομετρητές με `npx playwright install firefox webkit`. Σε Bash, π.χ. `ENGINE=firefox WIDTHS=360,768,1440 npm test`. Το `ENGINE=msedge` χρησιμοποιεί εγκατεστημένο Edge. Η προαιρετική προσομοίωση ανάγνωσης περιγράφεται στην αρχή του [σεναρίου πληκτρολογίου](tests/keyboard.cjs).
 
-## REST API
+| Έλεγχος στο Π1 | Επαληθευμένο αποτέλεσμα |
+|---|---|
+| API και SQLite | 42/42 με pytest |
+| Πλήρεις διαδρομές | [15 Chrome](evidence/new/chrome.json), [3 Edge](evidence/new/msedge.json), [3 Firefox](evidence/new/firefox.json) και [3 WebKit](evidence/new/webkit.json) |
+| Αναδίπλωση και περιστροφή | [348 έλεγχοι](evidence/new/resize.json) σε 4 σελίδες, 28 διαστάσεις μεταξύ 320 και 2560 px, αυξημένες αποστάσεις κειμένου και χρώματα συστήματος |
+| WCAG | 60 σαρώσεις axe-core χωρίς καταγεγραμμένες παραβάσεις. Η διαβάθμιση του φόντου ελέγχθηκε χωριστά. |
+| Χωρίς ποντίκι | [Πλήρης ροή Chrome](evidence/new/keyboard.json) στα 360 και 1440 px. Στο WebKit των Windows το πρώτο Tab πήγε στην αναζήτηση και ο σύνδεσμος παράκαμψης δοκιμάστηκε με προγραμματική εστίαση. |
+| Εικονικός αναγνώστης | [Guidepup](evidence/new/reader.json) σε 6 καταστάσεις. Η απόκλιση στα δύο επιλεγμένα checkbox απαιτεί ακρόαση με NVDA ή VoiceOver. |
 
-Όλες οι διαδρομές επιστρέφουν JSON με κατάλληλους κωδικούς HTTP (`200`, `201`, `400`, `403`, `404`, `409`).
+Οι δοκιμές έγιναν σε φυλλομετρητές Windows και σε προσομοιωμένες διαστάσεις. Δεν ισοδυναμούν με πιστοποίηση WCAG ή επιβεβαίωση σε κάθε συσκευή. Οι χρόνοι στο [timings.json](evidence/new/timings.json) είναι αναμονές συστήματος. Δεν χρησιμοποιούνται ως πραγματικοί χρόνοι χρηστών.
 
-- `GET /api/categories` — Επιστρέφει τις 12 κύριες κατηγορίες του `e-shop.gr` μαζί με τις υποκατηγορίες και το πλήθος προϊόντων.
-- `GET /api/products` — Αναζήτηση & φιλτράρισμα (`q`, `category`, `brand`, `ram`, `storage`, `minPrice`, `maxPrice`, `offer`, `featured`, `sort`). Επιστρέφει `{ products, totalCount, activeCategory, availableFilters }`.
-- `GET /api/products/<id_or_sku>` — Λεπτομέρειες προϊόντος βάσει ID ή SKU (π.χ. `PER.924118`).
-- `GET /api/cart` — Προβολή καλαθιού της τρέχουσας συνεδρίας (`eshop_session`).
-- `POST /api/cart/items` — Προσθήκη προϊόντος στο καλάθι (`{ productId, quantity }`).
-- `PATCH /api/cart/items/<item_id>` — Ενημέρωση ποσότητας (`{ quantity }`).
-- `DELETE /api/cart/items/<item_id>` — Αφαίρεση προϊόντος από το καλάθι.
+## Κώδικας και δεδομένα
+
+Το `app.py` σερβίρει τα αρχεία της εφαρμογής από το `public/`. Η JavaScript καλεί το API μέσω JSON. Η SQLite συνδέει τις `categories` με τα `products` και τα `product_attributes`. Κάθε καλάθι στον πίνακα `carts` έχει γραμμές στον `cart_items`. Τα χρήματα αποθηκεύονται σε ακέραια λεπτά. Ο διακομιστής ελέγχει την είσοδο, την προέλευση μεταβολών, τη συνεδρία και το διαθέσιμο απόθεμα. Τα ερωτήματα χρησιμοποιούν παραμέτρους.
+
+| Διαδρομή | Χρήση |
+|---|---|
+| GET /api/categories | Κατηγορίες και πλήθη |
+| GET /api/products | `q`, `category`, `brand`, `ram`, `storage`, `minPrice`, `maxPrice`, `offer`, `featured`, `sort` |
+| GET /api/products/&lt;id ή sku&gt; | Τεχνικά χαρακτηριστικά προϊόντος |
+| GET /api/cart | Καλάθι της ανώνυμης συνεδρίας |
+| POST /api/cart/items | Προσθήκη με `{"productId":2,"quantity":1}` |
+| PATCH /api/cart/items/&lt;item_id&gt; | Νέα ποσότητα γραμμής, π.χ. `{"quantity":2}` |
+| DELETE /api/cart/items/&lt;item_id&gt; | Αφαίρεση γραμμής καλαθιού |
+
+Το `design/` διατηρεί τα αρχικά προσχέδια. Η έκδοση Node.js του [Μιχαήλ Κλάδη](https://github.com/mix05klad/DIT2027/commit/e26f9f51e4a6ffdeebda42904bfbf363d4f7e4ba) διατηρείται στο ιστορικό. Το αρχείο ZIP εισήγαγε τη νεότερη έκδοση Flask. Το πρωτότυπο χρησιμοποιεί [τοπικές γραμματοσειρές Inter](public/fonts/LICENSE-Inter.txt) και [εικονίδια Lucide](public/images/LICENSE-Lucide.txt).
+
+## Πριν από την υποβολή
+
+- Το αποθετήριο είναι ιδιωτικό και περιέχει στοιχεία φοιτητών. Η διδάσκουσα και η συνεργαζόμενη ομάδα χρειάζονται εξουσιοδοτημένη πρόσβαση για το tag, τα αρχεία και το βίντεο.
+- Η αρχική μελέτη κατονομάζει τρία μέλη ενώ η εκφώνηση αναφέρει δύο. Επιβεβαιώστε τη σύνθεση της ομάδας και την τελική κατανομή εργασιών. Το ιστορικό τεκμηριώνει τους λογαριασμούς του Μιχαήλ και του Αντέμ. Για τη Δήμητρα τεκμηριώνεται η ατομική ευρετική αξιολόγηση.
+- Η χειροκίνητη επαλήθευση από τα μέλη, η ακρόαση με πραγματικό αναγνώστη, η εισαγωγή στο Qase και η δοκιμή στο απομακρυσμένο Codespace παραμένουν χωριστά βήματα. Δεν έγινε υποβολή στο e-class.
+- Η εκφώνηση γράφει 03/01/2026 για το Π1 μολονότι αναφέρεται στο ακαδημαϊκό έτος 2026–27, και 10/01 ή 17/01/2027 για την έκθεση Α. Ελέγξτε τις προθεσμίες στο e-class.
+- Το Π2 και το tag v2.0 προϋποθέτουν την πραγματική ανταλλαγή εκθέσεων, δοκιμές με χρήστες και τις αντίστοιχες διορθώσεις.
+
