@@ -73,13 +73,12 @@ def _build_cart_payload(conn: sqlite3.Connection, cart_id: int) -> dict:
 
 
 def _parse_positive_int(value) -> int | None:
-    if isinstance(value, bool):
-        return None
-    try:
-        parsed = int(value)
-    except (TypeError, ValueError):
-        return None
-    return parsed if parsed >= 1 else None
+    # Do not truncate decimals or coerce JSON true to 1. SQLite IDs are signed 64-bit.
+    if isinstance(value, str) and len(value) <= 19 and value.isascii() and value.isdecimal():
+        value = int(value)
+    if type(value) is int and 1 <= value <= 2**63 - 1:
+        return value
+    return None
 
 
 def create_cart_blueprint(get_db) -> Blueprint:
@@ -93,7 +92,9 @@ def create_cart_blueprint(get_db) -> Blueprint:
     @bp.post("/api/cart/items")
     def add_cart_item():
         conn: sqlite3.Connection = get_db()
-        body = request.get_json(silent=True) or {}
+        body = request.get_json()
+        if not isinstance(body, dict) or body.keys() - {"productId", "quantity"}:
+            return jsonify({"error": "Δώστε αναγνωριστικό προϊόντος και προαιρετικά ποσότητα."}), 400
 
         product_id = _parse_positive_int(body.get("productId"))
         quantity = _parse_positive_int(body.get("quantity", 1))
@@ -103,6 +104,9 @@ def create_cart_blueprint(get_db) -> Blueprint:
         if quantity is None or quantity > MAX_ITEM_QTY:
             return jsonify({"error": f"Η ποσότητα πρέπει να είναι από 1 έως {MAX_ITEM_QTY} τεμάχια."}), 400
 
+        # Lock before reading the existing quantity to avoid lost concurrent additions.
+        # On any early error the request teardown closes the connection and rolls back.
+        conn.execute("BEGIN IMMEDIATE")
         product = conn.execute(
             "SELECT id, short_title, stock_qty FROM products WHERE id = ?",
             (product_id,),
@@ -152,15 +156,21 @@ def create_cart_blueprint(get_db) -> Blueprint:
             }
         ), status_code
 
-    @bp.patch("/api/cart/items/<int:item_id>")
-    def update_cart_item(item_id: int):
+    @bp.patch("/api/cart/items/<item_id>")
+    def update_cart_item(item_id: str):
         conn: sqlite3.Connection = get_db()
-        body = request.get_json(silent=True) or {}
+        item_id = _parse_positive_int(item_id)
+        if item_id is None:
+            return jsonify({"error": "Μη έγκυρο αναγνωριστικό γραμμής καλαθιού."}), 400
+        body = request.get_json()
+        if not isinstance(body, dict) or body.keys() != {"quantity"}:
+            return jsonify({"error": "Δώστε μόνο τη νέα ποσότητα."}), 400
         quantity = _parse_positive_int(body.get("quantity"))
 
         if quantity is None or quantity > MAX_ITEM_QTY:
             return jsonify({"error": f"Η ποσότητα πρέπει να είναι από 1 έως {MAX_ITEM_QTY} τεμάχια."}), 400
 
+        conn.execute("BEGIN IMMEDIATE")
         row = conn.execute(
             """
             SELECT ci.id, p.short_title, p.stock_qty
@@ -192,9 +202,13 @@ def create_cart_blueprint(get_db) -> Blueprint:
             }
         ), 200
 
-    @bp.delete("/api/cart/items/<int:item_id>")
-    def delete_cart_item(item_id: int):
+    @bp.delete("/api/cart/items/<item_id>")
+    def delete_cart_item(item_id: str):
         conn: sqlite3.Connection = get_db()
+        item_id = _parse_positive_int(item_id)
+        if item_id is None:
+            return jsonify({"error": "Μη έγκυρο αναγνωριστικό γραμμής καλαθιού."}), 400
+        conn.execute("BEGIN IMMEDIATE")
         row = conn.execute(
             """
             SELECT ci.id, p.short_title

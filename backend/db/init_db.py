@@ -33,7 +33,7 @@ def _img(slug: str) -> str:
 
 
 PRODUCTS = [
-    # --- Υπολογιστές -> Laptops & Netbooks (10 models, covering Maria's criteria & more) ---
+    # --- Υπολογιστές -> Laptops & Netbooks ---
     {
         "sku": "PER.924118",
         "category": "laptops",
@@ -1362,30 +1362,24 @@ PRODUCTS = [
 def initialize_database(conn: sqlite3.Connection, force_reset: bool = False) -> None:
     schema_sql = SCHEMA_PATH.read_text(encoding="utf-8")
     conn.executescript(schema_sql)
+    with conn:
+        conn.execute("BEGIN IMMEDIATE")
+        if force_reset:
+            # Only the explicit --reset option clears carts and catalog records.
+            for table in ("cart_items", "carts", "product_attributes", "products", "categories"):
+                conn.execute(f"DELETE FROM {table}")
+                conn.execute("DELETE FROM sqlite_sequence WHERE name = ?", (table,))
+        _seed_missing(conn)
 
-    existing_count = conn.execute("SELECT COUNT(*) FROM products").fetchone()[0]
-    if existing_count > 0 and not force_reset:
-        cart_items_count = conn.execute("SELECT COUNT(*) FROM cart_items").fetchone()[0]
-        if existing_count >= len(PRODUCTS) or cart_items_count > 0:
-            return
-        force_reset = True
 
-    if force_reset:
-        conn.executescript(
-            """
-            DELETE FROM cart_items;
-            DELETE FROM carts;
-            DELETE FROM product_attributes;
-            DELETE FROM products;
-            DELETE FROM categories;
-            DELETE FROM sqlite_sequence;
-            """
-        )
-
-    slug_to_id: dict[str, int] = {}
+def _seed_missing(conn: sqlite3.Connection) -> None:
+    slug_to_id = dict(conn.execute("SELECT slug, id FROM categories"))
+    existing_skus = {row[0] for row in conn.execute("SELECT sku FROM products")}
 
     # Insert parent categories first, then child categories
     for slug, name, desc, icon, parent_slug, order in CATEGORIES:
+        if slug in slug_to_id:
+            continue
         parent_id = slug_to_id[parent_slug] if parent_slug else None
         cur = conn.execute(
             """
@@ -1397,6 +1391,8 @@ def initialize_database(conn: sqlite3.Connection, force_reset: bool = False) -> 
         slug_to_id[slug] = int(cur.lastrowid)
 
     for item in PRODUCTS:
+        if item["sku"] in existing_skus:
+            continue
         cat_id = slug_to_id[item["category"]]
         gallery = [item["image_url"]]
         cur = conn.execute(
@@ -1438,8 +1434,6 @@ def initialize_database(conn: sqlite3.Connection, force_reset: bool = False) -> 
                 """,
                 (product_id, attr_key, attr_label, attr_value, filter_value),
             )
-
-    conn.commit()
 
 
 if __name__ == "__main__":

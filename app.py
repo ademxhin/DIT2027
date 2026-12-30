@@ -1,8 +1,8 @@
 import os
 from pathlib import Path
 
-from flask import Flask, g, jsonify, send_from_directory
-from werkzeug.exceptions import BadRequest
+from flask import Flask, g, request, send_from_directory
+from werkzeug.exceptions import HTTPException
 
 from backend.db.connection import create_connection
 from backend.db.init_db import initialize_database
@@ -19,8 +19,9 @@ PUBLIC_DIR = Path(__file__).resolve().parent / "public"
 
 
 def create_app(db_path: str | Path | None = None) -> Flask:
-    app = Flask(__name__, static_folder=str(PUBLIC_DIR), static_url_path="")
-    app.config["JSON_AS_ASCII"] = False
+    app = Flask(__name__, static_folder=None)
+    app.json.ensure_ascii = False
+    app.config["MAX_CONTENT_LENGTH"] = 4096
 
     # Initialize schema and seed sample data on startup (idempotent)
     init_conn = create_connection(db_path)
@@ -34,8 +35,9 @@ def create_app(db_path: str | Path | None = None) -> Flask:
             g.db = create_connection(db_path)
         return g.db
 
-    @app.teardown_appcontext
+    @app.teardown_request
     def close_db(_exc):
+        g.pop("session_id", None)
         db = g.pop("db", None)
         if db is not None:
             db.close()
@@ -50,6 +52,8 @@ def create_app(db_path: str | Path | None = None) -> Flask:
     def security_and_session_headers(response):
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        if request.path.startswith("/api/cart"):
+            response.headers["Cache-Control"] = "private, no-store"
         return apply_session_cookie(response)
 
     categories_bp = create_categories_blueprint(get_db)
@@ -64,24 +68,33 @@ def create_app(db_path: str | Path | None = None) -> Flask:
     app.register_blueprint(products_bp)
     app.register_blueprint(cart_bp)
 
-    @app.errorhandler(BadRequest)
-    def handle_bad_request(_err):
-        return jsonify({"error": "Μη έγκυρη μορφή δεδομένων αιτήματος."}), 400
+    @app.errorhandler(HTTPException)
+    def handle_http_error(err):
+        # Preserve the status and headers, including Allow for HTTP 405.
+        response = err.get_response()
+        messages = {
+            400: "Μη έγκυρη μορφή δεδομένων αιτήματος.",
+            404: "Η ζητούμενη διεύθυνση δεν βρέθηκε.",
+            405: "Η μέθοδος HTTP δεν υποστηρίζεται για αυτήν τη διεύθυνση.",
+            413: "Το αίτημα υπερβαίνει το όριο των 4096 byte.",
+            415: "Απαιτούνται δεδομένα σε μορφή JSON.",
+        }
+        response.set_data(app.json.dumps({"error": messages.get(err.code, err.name)}))
+        response.content_type = "application/json"
+        return response
 
-    @app.route("/api/<path:_unknown>", methods=["GET", "POST", "PUT", "PATCH", "DELETE"])
-    def api_not_found(_unknown):
-        return jsonify({"error": "Το ζητούμενο API endpoint δεν βρέθηκε."}), 404
-
-    @app.route("/")
-    def serve_index():
-        return send_from_directory(PUBLIC_DIR, "index.html")
-
-    @app.route("/<path:filename>")
-    def serve_static(filename: str):
-        target = (PUBLIC_DIR / filename).resolve()
-        if not str(target).startswith(str(PUBLIC_DIR.resolve())) or not target.is_file():
-            return jsonify({"error": "Η σελίδα δεν βρέθηκε."}), 404
+    # A catch-all GET route would turn unsupported API methods into 404s.
+    @app.get("/")
+    @app.get("/<filename>")
+    def serve_static(filename: str = "index.html"):
         return send_from_directory(PUBLIC_DIR, filename)
+
+    @app.get("/css/<path:filename>", defaults={"folder": "css"})
+    @app.get("/js/<path:filename>", defaults={"folder": "js"})
+    @app.get("/images/<path:filename>", defaults={"folder": "images"})
+    @app.get("/fonts/<path:filename>", defaults={"folder": "fonts"})
+    def serve_asset(folder: str, filename: str):
+        return send_from_directory(PUBLIC_DIR / folder, filename)
 
     return app
 

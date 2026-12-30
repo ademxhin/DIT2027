@@ -1,6 +1,27 @@
 import json
+import re
 import sqlite3
+import unicodedata
 from flask import Blueprint, jsonify, request
+
+FILTERS = {"brand", "ram", "storage"}
+SINGLE_PARAMS = {"q", "category", "minPrice", "maxPrice", "offer", "featured", "sort"}
+
+
+def _normalize(text: str) -> str:
+    # SQLite LIKE only folds ASCII by default. Greek users often omit accents.
+    decomposed = unicodedata.normalize("NFD", text.casefold())
+    letters = "".join(c for c in decomposed if not unicodedata.combining(c))
+    return re.sub(r"(?<=\d)\s+(?=[gt]b\b)", "", letters)
+
+
+def _parse_price(raw: str) -> int | None:
+    if not raw:
+        return None
+    if not re.fullmatch(r"[0-9]{1,9}(?:[.,][0-9]{1,2})?", raw):
+        raise ValueError
+    euros, _, cents = raw.replace(",", ".").partition(".")
+    return 100 * int(euros) + int(cents.ljust(2, "0"))
 
 
 def _stock_info(stock_qty: int) -> tuple[str, str]:
@@ -77,37 +98,38 @@ def create_products_blueprint(get_db) -> Blueprint:
     def list_products():
         conn: sqlite3.Connection = get_db()
 
+        if len(request.query_string) > 8192 or set(request.args) - SINGLE_PARAMS - FILTERS:
+            return jsonify({"error": "Μη έγκυρες παράμετροι αναζήτησης."}), 400
+        if any(len(request.args.getlist(k)) > 1 for k in SINGLE_PARAMS):
+            return jsonify({"error": "Η παράμετρος πρέπει να δοθεί μία φορά."}), 400
+
         q = (request.args.get("q") or "").strip()
         category_slug = (request.args.get("category") or "").strip()
+        if len(q) > 200 or len(category_slug) > 64:
+            return jsonify({"error": "Η αναζήτηση δέχεται έως 200 χαρακτήρες."}), 400
         brands = _parse_multi_param("brand")
         rams = _parse_multi_param("ram")
         storages = _parse_multi_param("storage")
+        if (len(brands) > 64 or any(len(b) > 64 for b in brands)
+                or len(rams) + len(storages) > 64
+                or any(not re.fullmatch(r"[1-9][0-9]{0,5}", n) for n in rams + storages)):
+            return jsonify({"error": "Ελέγξτε τις επιλογές μάρκας, μνήμης και αποθήκευσης."}), 400
+        if any(request.args.get(k, "0") not in ("0", "1", "true", "false") for k in ("offer", "featured")):
+            return jsonify({"error": "Μη έγκυρη επιλογή προσφορών ή προτεινόμενων προϊόντων."}), 400
         offer_only = request.args.get("offer") in ("1", "true")
         featured_only = request.args.get("featured") in ("1", "true")
-        sort = (request.args.get("sort") or "featured").strip()
+        sort = request.args.get("sort", "featured")
+        if sort not in ("featured", "price-asc", "price-desc"):
+            return jsonify({"error": "Επιλέξτε έγκυρη ταξινόμηση."}), 400
 
         min_price_raw = (request.args.get("minPrice") or "").strip()
         max_price_raw = (request.args.get("maxPrice") or "").strip()
 
-        min_cents = None
-        max_cents = None
-        if min_price_raw:
-            try:
-                val = float(min_price_raw)
-                if val < 0:
-                    raise ValueError()
-                min_cents = int(round(val * 100))
-            except ValueError:
-                return jsonify({"error": "Η ελάχιστη τιμή πρέπει να είναι μη αρνητικός αριθμός."}), 400
-
-        if max_price_raw:
-            try:
-                val = float(max_price_raw)
-                if val < 0:
-                    raise ValueError()
-                max_cents = int(round(val * 100))
-            except ValueError:
-                return jsonify({"error": "Η μέγιστη τιμή πρέπει να είναι μη αρνητικός αριθμός."}), 400
+        try:
+            min_cents = _parse_price(min_price_raw)
+            max_cents = _parse_price(max_price_raw)
+        except ValueError:
+            return jsonify({"error": "Δώστε μη αρνητικές τιμές με έως 9 ακέραια και 2 δεκαδικά ψηφία."}), 400
 
         if min_cents is not None and max_cents is not None and min_cents > max_cents:
             return jsonify({"error": "Η ελάχιστη τιμή δεν μπορεί να υπερβαίνει τη μέγιστη τιμή."}), 400
@@ -144,11 +166,21 @@ def create_products_blueprint(get_db) -> Blueprint:
             params.extend([category_slug, category_slug])
 
         if q:
-            like_q = f"%{q}%"
-            where_clauses.append(
-                "(p_tbl.title LIKE ? OR p_tbl.brand LIKE ? OR p_tbl.sku LIKE ? OR p_tbl.summary_specs LIKE ? OR c.name LIKE ?)"
-            )
-            params.extend([like_q, like_q, like_q, like_q, like_q])
+            # Require every word, in any order. % and _ remain literal characters.
+            terms = set(_normalize(q).split())
+            if not terms:
+                return jsonify({"error": "Δώστε τουλάχιστον έναν όρο αναζήτησης."}), 400
+
+            def matches_catalog(text):
+                searchable = _normalize(text)
+                return all(term in searchable for term in terms)
+
+            conn.create_function("matches_catalog", 1, matches_catalog)
+            where_clauses.append("""
+                matches_catalog(p_tbl.title || ' ' || p_tbl.brand || ' ' || p_tbl.sku || ' ' ||
+                p_tbl.summary_specs || ' ' || c.name || ' ' || p_tbl.full_title ||
+                CASE WHEN c.slug = 'laptops' THEN ' φορητός υπολογιστής φορητοί υπολογιστές λάπτοπ' ELSE '' END)
+            """)
 
         if brands:
             placeholders = ",".join("?" for _ in brands)
@@ -274,30 +306,20 @@ def create_products_blueprint(get_db) -> Blueprint:
     @bp.get("/api/products/<id_or_sku>")
     def get_product(id_or_sku: str):
         conn: sqlite3.Connection = get_db()
-        if id_or_sku.isdigit():
-            row = conn.execute(
-                """
-                SELECT p_tbl.*, c.slug AS category_slug, c.name AS category_name,
-                       p.slug AS parent_slug, p.name AS parent_name
-                FROM products p_tbl
-                JOIN categories c ON c.id = p_tbl.category_id
-                LEFT JOIN categories p ON p.id = c.parent_id
-                WHERE p_tbl.id = ?
-                """,
-                (int(id_or_sku),),
-            ).fetchone()
-        else:
-            row = conn.execute(
-                """
-                SELECT p_tbl.*, c.slug AS category_slug, c.name AS category_name,
-                       p.slug AS parent_slug, p.name AS parent_name
-                FROM products p_tbl
-                JOIN categories c ON c.id = p_tbl.category_id
-                LEFT JOIN categories p ON p.id = c.parent_id
-                WHERE p_tbl.sku = ?
-                """,
-                (id_or_sku,),
-            ).fetchone()
+        if not re.fullmatch(r"[A-Za-z0-9.-]{1,64}", id_or_sku):
+            return jsonify({"error": "Μη έγκυρος κωδικός προϊόντος."}), 400
+        column = "id" if id_or_sku.isdecimal() else "sku"
+        row = conn.execute(
+            f"""
+            SELECT p_tbl.*, c.slug AS category_slug, c.name AS category_name,
+                   p.slug AS parent_slug, p.name AS parent_name
+            FROM products p_tbl
+            JOIN categories c ON c.id = p_tbl.category_id
+            LEFT JOIN categories p ON p.id = c.parent_id
+            WHERE p_tbl.{column} = ?
+            """,
+            (id_or_sku.upper(),),
+        ).fetchone()
 
         if row is None:
             return jsonify({"error": "Το ζητούμενο προϊόν δεν βρέθηκε."}), 404
