@@ -1,0 +1,621 @@
+{
+  "started": "2027-01-01T18:55:16.059Z",
+  "origin": "http://127.0.0.1:5098",
+  "browser": "Chrome 159.0.8154.113",
+  "headless": true,
+  "playwright": "1.66.1",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "cases": [
+    {
+      "id": "DIT2027-1",
+      "title": "TC01 - Τ1. Εύρεση laptop για σπουδές",
+      "preconditions": "Νέα συνεδρία στην αρχική σελίδα με τα αρχικά δοκιμαστικά δεδομένα.",
+      "steps": [
+        {
+          "position": 1,
+          "action": "Επίλεξε «Δες όλα τα laptops»",
+          "expected": "Ο κατάλογος εμφανίζει 9 φορητούς υπολογιστές",
+          "status": "passed",
+          "observed": {
+            "laptops": 9,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              35
+            ]
+          }
+        },
+        {
+          "position": 2,
+          "action": "Άνοιξε τα φίλτρα αν είναι κλειστά και επίλεξε RAM 16 GB",
+          "expected": "Η επιλογή επισημαίνεται και απομένουν 7 προϊόντα",
+          "status": "passed",
+          "observed": {
+            "ramGB": 16,
+            "count": 7,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7,
+              35
+            ]
+          }
+        },
+        {
+          "position": 3,
+          "action": "Επίλεξε αποθήκευση 512 GB SSD",
+          "expected": "Απομένουν 6 συμβατά προϊόντα",
+          "status": "passed",
+          "observed": {
+            "ssdGB": 512,
+            "count": 6,
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              35
+            ]
+          }
+        },
+        {
+          "position": 4,
+          "action": "Βάλε 500 στο «Από» και 800 στο «Έως»",
+          "expected": "Το πλήθος αλλάζει σε 5 προϊόντα",
+          "status": "passed",
+          "observed": {
+            "count": 5,
+            "ids": [
+              2,
+              3,
+              4,
+              5,
+              35
+            ]
+          }
+        },
+        {
+          "position": 5,
+          "action": "Δες τα αποτελέσματα και σύγκρινε τις τελικές τιμές",
+          "expected": "Όλα έχουν 16 GB RAM και 512 GB SSD με τελική τιμή από 500 έως 800 €",
+          "status": "passed",
+          "observed": [
+            {
+              "id": 2,
+              "name": "Lenovo V15 G4 AMN",
+              "specs": "15.6\" FHD • AMD Ryzen 5 7520U • 16 GB RAM • 512 GB SSD • Windows 11",
+              "cents": 68900
+            },
+            {
+              "id": 3,
+              "name": "HP 250 G10",
+              "specs": "15.6\" FHD • Intel Core i5-1334U • 16 GB RAM • 512 GB SSD",
+              "cents": 61900
+            },
+            {
+              "id": 4,
+              "name": "ASUS Vivobook 15",
+              "specs": "15.6\" FHD • Intel Core i5-1235U • 16 GB RAM • 512 GB SSD",
+              "cents": 58900
+            },
+            {
+              "id": 5,
+              "name": "Dell Inspiron 3530",
+              "specs": "15.6\" FHD 120Hz • Intel Core i5-1335U • 16 GB RAM • 512 GB SSD",
+              "cents": 72900
+            },
+            {
+              "id": 35,
+              "name": "Lenovo IdeaPad Slim 3",
+              "specs": "15.6\" FHD • Intel Core i5-12450H • 16 GB RAM • 512 GB SSD • Win 11",
+              "cents": 64900
+            }
+          ]
+        }
+      ],
+      "status": "passed",
+      "durationMs": 3596
+    },
+    {
+      "id": "DIT2027-2",
+      "title": "TC02 - Τ2. Έλεγχος χαρακτηριστικών και προσθήκη",
+      "preconditions": "Αποτελέσματα TC01 με 16 GB RAM και 512 GB SSD από 500 έως 800 €. Το καλάθι είναι άδειο.",
+      "steps": [
+        {
+          "position": 1,
+          "action": "Άνοιξε το Lenovo V15 G4 AMN με Ryzen 5 στα 689 €",
+          "expected": "Η σελίδα δείχνει PER.924205 με τελική τιμή 689 €",
+          "status": "passed",
+          "observed": {
+            "sku": "Κωδικός: PER.924205",
+            "price": "689,00 €"
+          }
+        },
+        {
+          "position": 2,
+          "action": "Πήγαινε στα αναλυτικά χαρακτηριστικά",
+          "expected": "Η μνήμη είναι 16 GB και ο δίσκος είναι SSD 512 GB",
+          "status": "passed",
+          "observed": {
+            "memory": "Μνήμη RAM\t16 GB LPDDR5-5500",
+            "storage": "Αποθήκευση\t512 GB M.2 NVMe SSD"
+          }
+        },
+        {
+          "position": 3,
+          "action": "Επίλεξε ποσότητα 1 και πάτησε «Προσθήκη στο καλάθι»",
+          "expected": "Εμφανίζεται επιβεβαίωση και ο μετρητής δείχνει 1",
+          "status": "passed",
+          "observed": {
+            "message": "Το προϊόν «Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB)» προστέθηκε στο καλάθι.",
+            "badge": "1"
+          }
+        }
+      ],
+      "status": "passed",
+      "durationMs": 1072
+    },
+    {
+      "id": "DIT2027-3",
+      "title": "TC03 - Τ3. Αύξηση ποσότητας και αφαίρεση",
+      "preconditions": "Το καλάθι περιέχει μόνο ένα τεμάχιο Lenovo PER.924205 των 689 €.",
+      "steps": [
+        {
+          "position": 1,
+          "action": "Άνοιξε το καλάθι",
+          "expected": "Εμφανίζεται μία γραμμή με ποσότητα 1 και σύνολο 689 €",
+          "status": "passed",
+          "observed": {
+            "rows": 1,
+            "name": "Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB)",
+            "quantity": "1",
+            "unitPrice": "Τιμή μονάδας: 689,00 €",
+            "total": "689,00 €"
+          }
+        },
+        {
+          "position": 2,
+          "action": "Αύξησε την ποσότητα μία φορά",
+          "expected": "Η ποσότητα γίνεται 2 με τιμή μονάδας 689 € και σύνολο 1378 €",
+          "status": "passed",
+          "observed": {
+            "rows": 1,
+            "name": "Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB)",
+            "quantity": "2",
+            "unitPrice": "Τιμή μονάδας: 689,00 €",
+            "total": "1.378,00 €",
+            "message": "Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB) · Ποσότητα 2. Σύνολο καλαθιού 1.378,00 €."
+          }
+        },
+        {
+          "position": 3,
+          "action": "Ανανέωσε τη σελίδα",
+          "expected": "Διατηρούνται δύο τεμάχια συνολικής αξίας 1378 €",
+          "status": "passed",
+          "observed": {
+            "rows": 1,
+            "name": "Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB)",
+            "quantity": "2",
+            "unitPrice": "Τιμή μονάδας: 689,00 €",
+            "total": "1.378,00 €"
+          }
+        },
+        {
+          "position": 4,
+          "action": "Πάτησε «Αφαίρεση»",
+          "expected": "Το καλάθι είναι άδειο και ο μετρητής δείχνει 0",
+          "status": "passed",
+          "observed": {
+            "message": "Αφαιρέθηκε το προϊόν «Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB)». Το καλάθι είναι άδειο.",
+            "badge": "0"
+          }
+        },
+        {
+          "position": 5,
+          "action": "Επίλεξε «Συνέχεια αγορών»",
+          "expected": "Ανοίγει ο κατάλογος προϊόντων",
+          "status": "passed",
+          "observed": {
+            "path": "/products.html",
+            "count": 54
+          }
+        }
+      ],
+      "status": "passed",
+      "durationMs": 1351
+    },
+    {
+      "id": "DIT2027-4",
+      "title": "TC04 - Αφαίρεση μόνο του φίλτρου τιμής",
+      "preconditions": "Αποτελέσματα TC01 με 16 GB RAM και 512 GB SSD από 500 έως 800 €.",
+      "steps": [
+        {
+          "position": 1,
+          "action": "Αφαίρεσε το ενεργό φίλτρο τιμής",
+          "expected": "Εμφανίζονται 6 φορητοί και επανέρχεται το Lenovo των 499 ευρώ και 90 λεπτών",
+          "status": "passed",
+          "observed": {
+            "count": 6,
+            "restored": {
+              "id": 1,
+              "name": "Lenovo V15 G4 AMN",
+              "specs": "15.6\" FHD • AMD Ryzen 3 7320U • 16 GB RAM • 512 GB SSD",
+              "cents": 49990
+            }
+          }
+        },
+        {
+          "position": 2,
+          "action": "Ανανέωσε τη σελίδα",
+          "expected": "Η κατηγορία laptops και οι επιλογές RAM και SSD διατηρούνται",
+          "status": "passed",
+          "observed": {
+            "query": "?category=laptops&ram=16&storage=512",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              35
+            ]
+          }
+        }
+      ],
+      "status": "passed",
+      "durationMs": 1623
+    },
+    {
+      "id": "DIT2027-5",
+      "title": "TC05 - Ταξινόμηση χωρίς απώλεια φίλτρων",
+      "preconditions": "Αποτελέσματα TC01 με 16 GB RAM και 512 GB SSD από 500 έως 800 €.",
+      "steps": [
+        {
+          "position": 1,
+          "action": "Διάλεξε αύξουσα τιμή",
+          "expected": "Πρώτο εμφανίζεται το ASUS των 589 € και τελευταίο το Dell των 729 €",
+          "status": "passed",
+          "observed": {
+            "direction": "asc",
+            "order": [
+              {
+                "name": "ASUS Vivobook 15",
+                "cents": 58900
+              },
+              {
+                "name": "HP 250 G10",
+                "cents": 61900
+              },
+              {
+                "name": "Lenovo IdeaPad Slim 3",
+                "cents": 64900
+              },
+              {
+                "name": "Lenovo V15 G4 AMN",
+                "cents": 68900
+              },
+              {
+                "name": "Dell Inspiron 3530",
+                "cents": 72900
+              }
+            ]
+          }
+        },
+        {
+          "position": 2,
+          "action": "Διάλεξε φθίνουσα τιμή",
+          "expected": "Το Dell προηγείται του ASUS και το πλήθος παραμένει 5",
+          "status": "passed",
+          "observed": {
+            "direction": "desc",
+            "order": [
+              {
+                "name": "Dell Inspiron 3530",
+                "cents": 72900
+              },
+              {
+                "name": "Lenovo V15 G4 AMN",
+                "cents": 68900
+              },
+              {
+                "name": "Lenovo IdeaPad Slim 3",
+                "cents": 64900
+              },
+              {
+                "name": "HP 250 G10",
+                "cents": 61900
+              },
+              {
+                "name": "ASUS Vivobook 15",
+                "cents": 58900
+              }
+            ]
+          }
+        }
+      ],
+      "status": "passed",
+      "durationMs": 1483
+    },
+    {
+      "id": "DIT2027-6",
+      "title": "TC06 - Αναζήτηση με ελληνικά ή αγγλικά",
+      "preconditions": "Νέα συνεδρία στην αρχική σελίδα με τα αρχικά δοκιμαστικά δεδομένα.",
+      "steps": [
+        {
+          "position": 1,
+          "action": "Αναζήτησε laptop 16GB",
+          "expected": "Βρίσκονται 7 φορητοί με μνήμη 16 GB",
+          "status": "passed",
+          "observed": {
+            "query": "laptop 16GB",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7,
+              35
+            ]
+          }
+        },
+        {
+          "position": 2,
+          "action": "Αντικατάστησε το κείμενο με 16 GB ΦΟΡΗΤΟΣ και υπέβαλε ξανά",
+          "expected": "Βρίσκονται τα ίδια 7 προϊόντα",
+          "status": "passed",
+          "observed": {
+            "query": "16 GB ΦΟΡΗΤΟΣ",
+            "ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7,
+              35
+            ]
+          }
+        },
+        {
+          "position": 3,
+          "action": "Αναζήτησε per.924205",
+          "expected": "Εμφανίζεται μόνο το Lenovo των 689 €",
+          "status": "passed",
+          "observed": {
+            "id": 2,
+            "name": "Lenovo V15 G4 AMN",
+            "specs": "15.6\" FHD • AMD Ryzen 5 7520U • 16 GB RAM • 512 GB SSD • Windows 11",
+            "cents": 68900
+          }
+        }
+      ],
+      "status": "passed",
+      "durationMs": 3054
+    },
+    {
+      "id": "DIT2027-7",
+      "title": "TC07 - Διόρθωση ανεστραμμένων ορίων τιμής",
+      "preconditions": "Αποτελέσματα TC01 με 16 GB RAM και 512 GB SSD από 500 έως 800 €.",
+      "steps": [
+        {
+          "position": 1,
+          "action": "Άλλαξε το κάτω όριο σε 900 διατηρώντας το άνω σε 800",
+          "expected": "Εμφανίζεται σαφές μήνυμα για τη λανθασμένη σειρά των τιμών",
+          "status": "passed",
+          "observed": {
+            "error": "Η ελάχιστη τιμή δεν μπορεί να υπερβαίνει τη μέγιστη."
+          }
+        },
+        {
+          "position": 2,
+          "action": "Επανέφερε το κάτω όριο σε 500",
+          "expected": "Το σφάλμα αποσύρεται και εμφανίζονται τα 5 αναμενόμενα προϊόντα",
+          "status": "passed",
+          "observed": {
+            "errorVisible": false,
+            "ids": [
+              2,
+              3,
+              4,
+              5,
+              35
+            ]
+          }
+        }
+      ],
+      "status": "passed",
+      "durationMs": 1678
+    },
+    {
+      "id": "DIT2027-8",
+      "title": "TC08 - Επιστροφή από κενή αναζήτηση",
+      "preconditions": "Νέα συνεδρία στην αρχική σελίδα με τα αρχικά δοκιμαστικά δεδομένα.",
+      "steps": [
+        {
+          "position": 1,
+          "action": "Αναζήτησε zzznoitem2027",
+          "expected": "Εμφανίζεται μήνυμα ότι δεν βρέθηκαν προϊόντα μαζί με πρόταση διόρθωσης",
+          "status": "passed",
+          "observed": {
+            "message": "Δεν βρέθηκαν προϊόντα",
+            "advice": "Έλεγξε την ορθογραφία της αναζήτησης ή αφαίρεσε ένα φίλτρο. Μπορείς επίσης να διευρύνεις το εύρος τιμής."
+          }
+        },
+        {
+          "position": 2,
+          "action": "Πάτησε «Καθαρισμός όλων των φίλτρων»",
+          "expected": "Η αναζήτηση αδειάζει και εμφανίζεται ο κατάλογος των 54 προϊόντων",
+          "status": "passed",
+          "observed": {
+            "query": "",
+            "count": 54
+          }
+        }
+      ],
+      "status": "passed",
+      "durationMs": 1670
+    },
+    {
+      "id": "DIT2027-9",
+      "title": "TC09 - Διόρθωση μη έγκυρης ποσότητας",
+      "preconditions": "Ανοικτή σελίδα /product.html?id=2 για το Lenovo PER.924205 με άδειο καλάθι.",
+      "steps": [
+        {
+          "position": 1,
+          "action": "Πληκτρολόγησε 0 στο πεδίο ποσότητας",
+          "expected": "Εμφανίζεται οδηγία για ακέραια ποσότητα από 1 έως 8",
+          "status": "passed",
+          "observed": {
+            "error": "Δώσε ακέραια ποσότητα από 1 έως 8."
+          }
+        },
+        {
+          "position": 2,
+          "action": "Δοκίμασε να προσθέσεις μηδενική ποσότητα",
+          "expected": "Δεν προστίθεται προϊόν και παραμένει ορατό το σφάλμα",
+          "status": "passed",
+          "observed": {
+            "error": "Δώσε ακέραια ποσότητα από 1 έως 8.",
+            "badge": "0",
+            "posts": 0
+          }
+        },
+        {
+          "position": 3,
+          "action": "Διόρθωσε την ποσότητα σε 1 και πρόσθεσε το προϊόν",
+          "expected": "Η προσθήκη ολοκληρώνεται για ένα τεμάχιο",
+          "status": "passed",
+          "observed": {
+            "message": "Το προϊόν «Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB)» προστέθηκε στο καλάθι.",
+            "badge": "1",
+            "cart": {
+              "rows": 1,
+              "name": "Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB)",
+              "quantity": "1",
+              "unitPrice": "Τιμή μονάδας: 689,00 €",
+              "total": "689,00 €"
+            }
+          }
+        }
+      ],
+      "status": "passed",
+      "durationMs": 1898
+    },
+    {
+      "id": "DIT2027-10",
+      "title": "TC10 - Σωρευτικό όριο αποθέματος",
+      "preconditions": "Το καλάθι περιέχει μόνο ένα τεμάχιο Lenovo PER.924205 των 689 €. Άνοιξε τη σελίδα του ίδιου προϊόντος.",
+      "steps": [
+        {
+          "position": 1,
+          "action": "Δώσε ποσότητα 8 και πάτησε «Προσθήκη στο καλάθι»",
+          "expected": "Εμφανίζεται μήνυμα ανεπαρκούς αποθέματος",
+          "status": "passed",
+          "observed": {
+            "status": 409,
+            "error": "Δεν υπάρχει επαρκές απόθεμα (διαθέσιμα: 8)."
+          }
+        },
+        {
+          "position": 2,
+          "action": "Έλεγξε το καλάθι",
+          "expected": "Παραμένει ένα τεμάχιο στα 689 € χωρίς δεύτερη γραμμή",
+          "status": "passed",
+          "observed": {
+            "rows": 1,
+            "name": "Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB)",
+            "quantity": "1",
+            "unitPrice": "Τιμή μονάδας: 689,00 €",
+            "total": "689,00 €"
+          }
+        }
+      ],
+      "status": "passed",
+      "durationMs": 1872
+    },
+    {
+      "id": "DIT2027-11",
+      "title": "TC11 - Απομόνωση καλαθιών και αναίρεση",
+      "preconditions": "Το καλάθι περιέχει μόνο ένα τεμάχιο Lenovo PER.924205 των 689 €. Η πρώτη συνεδρία είναι σε κανονικό παράθυρο.",
+      "steps": [
+        {
+          "position": 1,
+          "action": "Άνοιξε το καλάθι σε νέο ιδιωτικό παράθυρο με ανεξάρτητα cookies",
+          "expected": "Το δεύτερο καλάθι είναι άδειο",
+          "status": "passed",
+          "observed": {
+            "message": "Το καλάθι σου είναι άδειο",
+            "badge": "0"
+          }
+        },
+        {
+          "position": 2,
+          "action": "Πρόσθεσε στο δεύτερο καλάθι ένα ASUS PER.925309",
+          "expected": "Το σύνολο του δεύτερου καλαθιού είναι 589 €",
+          "status": "passed",
+          "observed": {
+            "rows": 1,
+            "name": "ASUS Vivobook 15 (Core i5 / 16GB / 512GB)",
+            "quantity": "1",
+            "unitPrice": "Τιμή μονάδας: 589,00 €",
+            "total": "589,00 €"
+          }
+        },
+        {
+          "position": 3,
+          "action": "Αφαίρεσε το ASUS στο ιδιωτικό παράθυρο",
+          "expected": "Το δεύτερο καλάθι αδειάζει και εμφανίζεται επιλογή αναίρεσης",
+          "status": "passed",
+          "observed": {
+            "message": "Το καλάθι σου είναι άδειο",
+            "badge": "0",
+            "undo": "Αναίρεση"
+          }
+        },
+        {
+          "position": 4,
+          "action": "Επίλεξε «Αναίρεση» χωρίς ανανέωση σελίδας",
+          "expected": "Επανέρχεται ένα ASUS αξίας 589 €",
+          "status": "passed",
+          "observed": {
+            "rows": 1,
+            "name": "ASUS Vivobook 15 (Core i5 / 16GB / 512GB)",
+            "quantity": "1",
+            "unitPrice": "Τιμή μονάδας: 589,00 €",
+            "total": "589,00 €"
+          }
+        },
+        {
+          "position": 5,
+          "action": "Ανανέωσε το καλάθι στο πρώτο παράθυρο",
+          "expected": "Το πρώτο καλάθι έχει μόνο το Lenovo των 689 €",
+          "status": "passed",
+          "observed": {
+            "rows": 1,
+            "name": "Lenovo V15 G4 AMN (Ryzen 5 / 16GB / 512GB)",
+            "quantity": "1",
+            "unitPrice": "Τιμή μονάδας: 689,00 €",
+            "total": "689,00 €"
+          }
+        }
+      ],
+      "status": "passed",
+      "durationMs": 3164
+    }
+  ],
+  "finished": "2027-01-01T18:55:41.426Z"
+}

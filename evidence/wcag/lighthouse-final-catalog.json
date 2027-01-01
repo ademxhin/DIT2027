@@ -1,0 +1,16 @@
+[
+  {
+    "path": "/products.html?category=laptops",
+    "width": 360,
+    "version": "12.8.2",
+    "score": 1,
+    "failures": []
+  },
+  {
+    "path": "/products.html?category=laptops",
+    "width": 1440,
+    "version": "12.8.2",
+    "score": 1,
+    "failures": []
+  }
+]

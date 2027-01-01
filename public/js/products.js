@@ -349,7 +349,13 @@ function validatePrices() {
   } else if (min > max) {
     error = 'Η ελάχιστη τιμή δεν μπορεί να υπερβαίνει τη μέγιστη.';
   }
-  for (const input of inputs) input.setAttribute('aria-invalid', String(Boolean(error)));
+  const invalid = inputs.map((input, i) =>
+    !input.validity.valid || /e/i.test(input.value) || Number.isNaN(i ? max : min)
+  );
+  const rangeConflict = !invalid.some(Boolean) && min > max;
+  inputs.forEach((input, i) => {
+    input.setAttribute('aria-invalid', String(invalid[i] || rangeConflict));
+  });
   priceErrorText.textContent = error;
   priceErrorEl.hidden = !error;
   return !error;
@@ -506,7 +512,7 @@ function closeMobileFilters() {
 
 showResults.addEventListener('click', () => {
   if (!validatePrices()) {
-    priceMinInput.focus();
+    (priceMinInput.getAttribute('aria-invalid') === 'true' ? priceMinInput : priceMaxInput).focus();
     return;
   }
   closeMobileFilters();
@@ -516,6 +522,7 @@ showResults.addEventListener('click', () => {
 
 filtersSidebar.addEventListener('keydown', event => {
   if (event.key === 'Escape' && toggleFiltersBtn.offsetWidth) {
+    event.stopPropagation();
     closeMobileFilters();
     toggleFiltersBtn.focus();
   }

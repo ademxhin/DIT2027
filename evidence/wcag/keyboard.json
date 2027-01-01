@@ -1,0 +1,602 @@
+{
+  "engine": "chrome",
+  "version": "159.0.8154.113",
+  "playwright": "1.66.1",
+  "keys": [
+    "Tab",
+    "Shift+Tab",
+    "Space",
+    "Escape",
+    "Enter",
+    "0–9"
+  ],
+  "locale": "el-GR",
+  "runs": [
+    {
+      "width": 360,
+      "height": 780,
+      "trace": [
+        {
+          "action": "Tab",
+          "value": 1
+        },
+        {
+          "action": "focus",
+          "value": ".skip-link"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "focus",
+          "value": "#main-content"
+        },
+        {
+          "action": "Shift+Tab",
+          "value": 3
+        },
+        {
+          "action": "focus",
+          "value": "#nav-categories-toggle"
+        },
+        {
+          "action": "key",
+          "value": "Space"
+        },
+        {
+          "action": "focus",
+          "value": "#categories-drawer-close"
+        },
+        {
+          "action": "key",
+          "value": "Escape"
+        },
+        {
+          "action": "focus",
+          "value": "#nav-categories-toggle"
+        },
+        {
+          "action": "Tab",
+          "value": 1
+        },
+        {
+          "action": "focus",
+          "value": "#nav-laptops"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "Tab",
+          "value": 11
+        },
+        {
+          "action": "focus",
+          "value": "#toggle-filters-btn"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "focus",
+          "value": "#clear-filters-btn"
+        },
+        {
+          "action": "key",
+          "value": "Escape"
+        },
+        {
+          "action": "focus",
+          "value": "#toggle-filters-btn"
+        },
+        {
+          "action": "key",
+          "value": "Space"
+        },
+        {
+          "action": "focus",
+          "value": "#clear-filters-btn"
+        },
+        {
+          "action": "Tab",
+          "value": 2
+        },
+        {
+          "action": "focus",
+          "value": "input[name=\"ram\"][value=\"16\"]"
+        },
+        {
+          "action": "key",
+          "value": "Space"
+        },
+        {
+          "action": "focus",
+          "value": "input[name=\"ram\"][value=\"16\"]"
+        },
+        {
+          "action": "ram",
+          "value": "16"
+        },
+        {
+          "action": "Tab",
+          "value": 3
+        },
+        {
+          "action": "focus",
+          "value": "input[name=\"storage\"][value=\"512\"]"
+        },
+        {
+          "action": "key",
+          "value": "Space"
+        },
+        {
+          "action": "focus",
+          "value": "input[name=\"storage\"][value=\"512\"]"
+        },
+        {
+          "action": "storage",
+          "value": "512"
+        },
+        {
+          "action": "Tab",
+          "value": 2
+        },
+        {
+          "action": "focus",
+          "value": "#price-min"
+        },
+        {
+          "action": "Tab",
+          "value": 1
+        },
+        {
+          "action": "focus",
+          "value": "#price-max"
+        },
+        {
+          "action": "Tab",
+          "value": 9
+        },
+        {
+          "action": "focus",
+          "value": "#show-results-btn"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "focus",
+          "value": "#catalog-results"
+        },
+        {
+          "action": "products within 500–800 EUR",
+          "value": [
+            2,
+            3,
+            4,
+            5,
+            35
+          ]
+        },
+        {
+          "action": "Tab",
+          "value": 6
+        },
+        {
+          "action": "focus",
+          "value": ".product-card-title a[href=\"/product.html?id=2\"]"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "Tab",
+          "value": 13
+        },
+        {
+          "action": "focus",
+          "value": "a[href=\"#specs-heading\"]"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "focus",
+          "value": "#specs-heading"
+        },
+        {
+          "action": "Tab",
+          "value": 2
+        },
+        {
+          "action": "focus",
+          "value": ".specs-section a[href=\"#pdp-purchase\"]"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "focus",
+          "value": "#pdp-purchase"
+        },
+        {
+          "action": "Tab",
+          "value": 3
+        },
+        {
+          "action": "focus",
+          "value": "#pdp-add-btn"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "focus",
+          "value": "#pdp-feedback"
+        },
+        {
+          "action": "Tab",
+          "value": 1
+        },
+        {
+          "action": "focus",
+          "value": "#pdp-feedback a"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "single item, cents",
+          "value": 68900
+        },
+        {
+          "action": "Tab",
+          "value": 12
+        },
+        {
+          "action": "focus",
+          "value": ".qty-btn--inc"
+        },
+        {
+          "action": "key",
+          "value": "Space"
+        },
+        {
+          "action": "focus",
+          "value": ".qty-btn--inc"
+        },
+        {
+          "action": "two items, cents",
+          "value": 137800
+        },
+        {
+          "action": "Tab",
+          "value": 1
+        },
+        {
+          "action": "focus",
+          "value": ".btn-danger-outline"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "focus",
+          "value": "#undo-remove"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "focus",
+          "value": ".cart-item-title a"
+        },
+        {
+          "action": "undo, cents",
+          "value": 137800
+        },
+        {
+          "action": "Tab",
+          "value": 3
+        },
+        {
+          "action": "focus",
+          "value": ".btn-danger-outline"
+        },
+        {
+          "action": "key",
+          "value": "Space"
+        },
+        {
+          "action": "focus",
+          "value": "#undo-remove"
+        },
+        {
+          "action": "final cart quantity",
+          "value": 0
+        }
+      ],
+      "result": "pass"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "trace": [
+        {
+          "action": "Tab",
+          "value": 1
+        },
+        {
+          "action": "focus",
+          "value": ".skip-link"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "focus",
+          "value": "#main-content"
+        },
+        {
+          "action": "Shift+Tab",
+          "value": 7
+        },
+        {
+          "action": "focus",
+          "value": "#nav-categories-toggle"
+        },
+        {
+          "action": "key",
+          "value": "Space"
+        },
+        {
+          "action": "focus",
+          "value": "#categories-drawer-close"
+        },
+        {
+          "action": "key",
+          "value": "Escape"
+        },
+        {
+          "action": "focus",
+          "value": "#nav-categories-toggle"
+        },
+        {
+          "action": "Tab",
+          "value": 2
+        },
+        {
+          "action": "focus",
+          "value": "#nav-laptops"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "Tab",
+          "value": 22
+        },
+        {
+          "action": "focus",
+          "value": "input[name=\"ram\"][value=\"16\"]"
+        },
+        {
+          "action": "key",
+          "value": "Space"
+        },
+        {
+          "action": "focus",
+          "value": "input[name=\"ram\"][value=\"16\"]"
+        },
+        {
+          "action": "ram",
+          "value": "16"
+        },
+        {
+          "action": "Tab",
+          "value": 3
+        },
+        {
+          "action": "focus",
+          "value": "input[name=\"storage\"][value=\"512\"]"
+        },
+        {
+          "action": "key",
+          "value": "Space"
+        },
+        {
+          "action": "focus",
+          "value": "input[name=\"storage\"][value=\"512\"]"
+        },
+        {
+          "action": "storage",
+          "value": "512"
+        },
+        {
+          "action": "Tab",
+          "value": 2
+        },
+        {
+          "action": "focus",
+          "value": "#price-min"
+        },
+        {
+          "action": "Tab",
+          "value": 1
+        },
+        {
+          "action": "focus",
+          "value": "#price-max"
+        },
+        {
+          "action": "products within 500–800 EUR",
+          "value": [
+            2,
+            3,
+            4,
+            5,
+            35
+          ]
+        },
+        {
+          "action": "Tab",
+          "value": 15
+        },
+        {
+          "action": "focus",
+          "value": ".product-card-title a[href=\"/product.html?id=2\"]"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "Tab",
+          "value": 17
+        },
+        {
+          "action": "focus",
+          "value": "a[href=\"#specs-heading\"]"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "focus",
+          "value": "#specs-heading"
+        },
+        {
+          "action": "Tab",
+          "value": 2
+        },
+        {
+          "action": "focus",
+          "value": ".specs-section a[href=\"#pdp-purchase\"]"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "focus",
+          "value": "#pdp-purchase"
+        },
+        {
+          "action": "Tab",
+          "value": 3
+        },
+        {
+          "action": "focus",
+          "value": "#pdp-add-btn"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "focus",
+          "value": "#pdp-feedback"
+        },
+        {
+          "action": "Tab",
+          "value": 1
+        },
+        {
+          "action": "focus",
+          "value": "#pdp-feedback a"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "single item, cents",
+          "value": 68900
+        },
+        {
+          "action": "Tab",
+          "value": 16
+        },
+        {
+          "action": "focus",
+          "value": ".qty-btn--inc"
+        },
+        {
+          "action": "key",
+          "value": "Space"
+        },
+        {
+          "action": "focus",
+          "value": ".qty-btn--inc"
+        },
+        {
+          "action": "two items, cents",
+          "value": 137800
+        },
+        {
+          "action": "Tab",
+          "value": 1
+        },
+        {
+          "action": "focus",
+          "value": ".btn-danger-outline"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "focus",
+          "value": "#undo-remove"
+        },
+        {
+          "action": "key",
+          "value": "Enter"
+        },
+        {
+          "action": "focus",
+          "value": ".cart-item-title a"
+        },
+        {
+          "action": "undo, cents",
+          "value": 137800
+        },
+        {
+          "action": "Tab",
+          "value": 3
+        },
+        {
+          "action": "focus",
+          "value": ".btn-danger-outline"
+        },
+        {
+          "action": "key",
+          "value": "Space"
+        },
+        {
+          "action": "focus",
+          "value": "#undo-remove"
+        },
+        {
+          "action": "final cart quantity",
+          "value": 0
+        }
+      ],
+      "result": "pass"
+    }
+  ]
+}
