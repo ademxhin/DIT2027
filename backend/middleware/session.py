@@ -24,6 +24,11 @@ def verify_same_origin():
 
     origin = request.headers.get("Origin")
     if origin is not None and origin not in (request.host_url.rstrip("/"), _codespace_origin()):
+        if _codespace_origin():
+            # Inspect only the forwarding boundary, never cookies or request bodies.
+            print("Codespace expected", _codespace_origin(), "received", ascii(origin[:120]),
+                  "host", ascii(request.host_url[:120]), "site", ascii(request.headers.get("Sec-Fetch-Site")),
+                  "scheme", ascii(request.headers.get("X-Forwarded-Proto")), flush=True)
         return jsonify({"error": "Μη εξουσιοδοτημένη προέλευση αιτήματος."}), 403
     return None
 
