@@ -17,20 +17,35 @@ def _codespace_origin() -> str | None:
     return f"https://{name}-{port}.{domain}"
 
 
+def _codespace_https_proxy() -> bool:
+    """Recognize GitHub's loopback hop without trusting arbitrary forwarded hosts."""
+    port = os.environ.get("PORT", "3000")
+    return (
+        bool(os.environ.get("CODESPACE_NAME"))
+        and request.remote_addr in ("127.0.0.1", "::1")
+        and request.host == f"localhost:{port}"
+        and request.headers.get("X-Forwarded-Proto") == "https"
+    )
+
+
 def verify_same_origin():
     """Verify same-origin for state-changing requests (CSRF defense-in-depth)."""
     if request.method in ("GET", "HEAD", "OPTIONS"):
         return None
 
     origin = request.headers.get("Origin")
-    if origin is not None and origin not in (request.host_url.rstrip("/"), _codespace_origin()):
-        if _codespace_origin():
-            # Inspect only the forwarding boundary, never cookies or request bodies.
-            print("Codespace expected", _codespace_origin(), "received", ascii(origin[:120]),
-                  "host", ascii(request.host_url[:120]), "site", ascii(request.headers.get("Sec-Fetch-Site")),
-                  "scheme", ascii(request.headers.get("X-Forwarded-Proto")), flush=True)
-        return jsonify({"error": "Μη εξουσιοδοτημένη προέλευση αιτήματος."}), 403
-    return None
+    if origin is None or origin in (request.host_url.rstrip("/"), _codespace_origin()):
+        return None
+    # Private Codespaces ports can rewrite both Host and Origin to localhost.
+    # Accept that exact rewrite only on our own same-origin fetch requests.
+    if (
+        _codespace_https_proxy()
+        and origin == f"https://{request.host}"
+        and request.headers.get("Sec-Fetch-Site") == "same-origin"
+        and request.headers.get("X-Requested-With") == "fetch"
+    ):
+        return None
+    return jsonify({"error": "Μη εξουσιοδοτημένη προέλευση αιτήματος."}), 403
 
 
 def attach_session_cart(conn: sqlite3.Connection):
@@ -59,7 +74,7 @@ def apply_session_cookie(response):
             SESSION_COOKIE_NAME,
             g.session_id,
             httponly=True,
-            secure=request.is_secure or forwarded == f"https://{request.host}",
+            secure=request.is_secure or _codespace_https_proxy() or forwarded == f"https://{request.host}",
             samesite="Lax",
             path="/",
             max_age=60 * 60 * 24 * 30,

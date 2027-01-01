@@ -257,6 +257,49 @@ def test_origin_cookie_and_cache_headers(client, monkeypatch):
     assert res.status_code == 201
 
 
+def test_codespace_private_https_forwarding(client, monkeypatch):
+    browser, _ = client
+    monkeypatch.setenv("CODESPACE_NAME", "demo")
+    monkeypatch.setenv("PORT", "3000")
+    # GitHub rewrites Origin and Host to localhost but keeps the external protocol.
+    proxy = {
+        "base_url": "http://localhost:3000",
+        "headers": {"X-Forwarded-Proto": "https", "Sec-Fetch-Site": "same-origin"},
+    }
+    initial = browser.get("/api/cart", **proxy)
+    assert "Secure" in initial.headers["Set-Cookie"]
+    proxy["headers"].update({"Origin": "https://localhost:3000", "X-Requested-With": "fetch"})
+    added = browser.post("/api/cart/items", json={"productId": 2}, **proxy)
+    assert added.status_code == 201
+    url = f"/api/cart/items/{added.get_json()['cart']['items'][0]['id']}"
+    assert browser.patch(url, json={"quantity": 2}, **proxy).status_code == 200
+    assert browser.delete(url, **proxy).status_code == 200
+
+
+def test_codespace_rejects_unrelated_or_untrusted_forwarding(client, monkeypatch):
+    browser, _ = client
+    monkeypatch.setenv("CODESPACE_NAME", "demo")
+    monkeypatch.setenv("PORT", "3000")
+    headers = {"X-Forwarded-Proto": "https", "Origin": "https://localhost:3000",
+               "Sec-Fetch-Site": "same-origin", "X-Requested-With": "fetch"}
+    for override in [
+        {"Origin": "https://other-3000.app.github.dev"},
+        {"Origin": "https://localhost:5000"},
+        {"Sec-Fetch-Site": "cross-site"},
+        {"Sec-Fetch-Site": "same-site"},
+        {"X-Forwarded-Proto": "http"},
+        {"X-Requested-With": ""},
+    ]:
+        response = browser.post("/api/cart/items", base_url="http://localhost:3000",
+                                headers={**headers, **override}, json={"productId": 2})
+        assert response.status_code == 403
+        assert "Set-Cookie" not in response.headers
+    monkeypatch.delenv("CODESPACE_NAME")
+    direct = browser.post("/api/cart/items", base_url="http://localhost:3000",
+                          headers=headers, json={"productId": 2})
+    assert direct.status_code == 403
+
+
 def test_public_files_and_private_paths(client):
     browser, _ = client
     for path in ("/", "/index.html", "/products.html", "/product.html", "/cart.html",
