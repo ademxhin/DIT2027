@@ -18,21 +18,28 @@ from backend.routes.products import create_products_blueprint
 PUBLIC_DIR = Path(__file__).resolve().parent / "public"
 
 
-def create_app(db_path: str | Path | None = None) -> Flask:
+def create_app(db_path: str | Path | None = None, *, cart_store=None, signing_key=None) -> Flask:
     app = Flask(__name__, static_folder=None)
     app.json.ensure_ascii = False
     app.config["MAX_CONTENT_LENGTH"] = 4096
 
-    # Initialize schema and seed sample data on startup (idempotent)
-    init_conn = create_connection(db_path)
-    try:
-        initialize_database(init_conn)
-    finally:
-        init_conn.close()
+    if cart_store is None:
+        init_conn = create_connection(db_path)
+        try:
+            initialize_database(init_conn)
+        finally:
+            init_conn.close()
+    elif not signing_key:
+        raise ValueError("Cloud carts require a signing key")
 
     def get_db():
         if "db" not in g:
-            g.db = create_connection(db_path)
+            if cart_store is None:
+                g.db = create_connection(db_path)
+            else:
+                # Each invocation gets its own SQLite transaction space.
+                g.db = create_connection(":memory:")
+                initialize_database(g.db)
         return g.db
 
     @app.teardown_request
@@ -60,9 +67,14 @@ def create_app(db_path: str | Path | None = None) -> Flask:
     products_bp = create_products_blueprint(get_db)
     cart_bp = create_cart_blueprint(get_db)
 
-    @cart_bp.before_request
-    def _ensure_cart():
-        attach_session_cart(get_db())
+    if cart_store is not None:
+        from backend.db.cloud_cart import configure_cloud_carts
+
+        configure_cloud_carts(cart_bp, get_db, cart_store, signing_key)
+    else:
+        @cart_bp.before_request
+        def _ensure_cart():
+            attach_session_cart(get_db())
 
     app.register_blueprint(categories_bp)
     app.register_blueprint(products_bp)
