@@ -6,7 +6,7 @@
 
 1. Δημιούργησε ένα κενό έργο στο Railway και μία κενή υπηρεσία με όνομα `shop`. Διατήρησε ένα μόνο αντίγραφο της υπηρεσίας για τη SQLite.
 2. Σύνδεσε στην υπηρεσία [Volume](https://docs.railway.com/volumes) με διαδρομή `/data`. Το Dockerfile ορίζει `DATABASE_PATH=/data/eshop.db`. Αν λείπει ο δίσκος ή η διαδρομή της βάσης βρίσκεται εκτός του, η εφαρμογή αρνείται να ξεκινήσει στο Railway.
-3. Όρισε [Healthcheck Path](https://docs.railway.com/deployments/healthchecks) σε `/api/categories`. Άφησε κενές τις εντολές build και start. Το [Dockerfile](../Dockerfile) εκκινεί το Gunicorn στη θύρα `PORT` της υπηρεσίας.
+3. Το [railway.json](../railway.json) ορίζει [έλεγχο διαθεσιμότητας](https://docs.railway.com/deployments/healthchecks) στο `/api/categories`. Άφησε κενές τις εντολές build και start. Το [Dockerfile](../Dockerfile) εκκινεί το Gunicorn στη θύρα `PORT` της υπηρεσίας.
 
 ## 2. Μεταφορά μόνο της εφαρμογής
 
@@ -15,7 +15,7 @@
 ```powershell
 $folder = Join-Path $env:TEMP ("dit2027-" + [guid]::NewGuid())
 $zip = "$folder.zip"
-git archive --format=zip "--output=$zip" HEAD Dockerfile .dockerignore app.py backend public deploy/requirements.txt deploy/wsgi.py
+git archive --format=zip "--output=$zip" HEAD Dockerfile .dockerignore railway.json app.py backend public deploy/requirements.txt deploy/wsgi.py
 Expand-Archive -LiteralPath $zip -DestinationPath $folder
 Get-ChildItem -LiteralPath $folder -Recurse -File -Force
 ```
