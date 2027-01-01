@@ -1,0 +1,666 @@
+{
+  "started": "2027-01-01T15:06:54.887Z",
+  "origin": "https://dit2027-hua.vercel.app",
+  "browser": "Chrome 159.0.8154.113",
+  "headless": true,
+  "playwright": "1.66.1",
+  "cases": [
+    {
+      "id": "DIT2027-12",
+      "title": "TC12 - Πλοήγηση μόνο με πληκτρολόγιο",
+      "preconditions": "Νέα συνεδρία στην αρχική σελίδα με τα αρχικά δοκιμαστικά δεδομένα. Μην χρησιμοποιήσεις ποντίκι.",
+      "steps": [
+        {
+          "position": 1,
+          "action": "Πάτησε Tab στην αρχή της σελίδας και μετά Enter",
+          "expected": "Ο σύνδεσμος παράκαμψης γίνεται ορατός και οδηγεί στο κύριο περιεχόμενο",
+          "status": "passed",
+          "observed": "Tab → skip link → Enter → main"
+        },
+        {
+          "position": 2,
+          "action": "Γύρισε με Shift και Tab στις Κατηγορίες και πάτησε Enter",
+          "expected": "Το μενού ανοίγει και η εστίαση μεταφέρεται μέσα σε αυτό",
+          "status": "passed",
+          "observed": "Shift+Tab → Categories → Enter → close button inside drawer"
+        },
+        {
+          "position": 3,
+          "action": "Πάτησε Escape",
+          "expected": "Το μενού κλείνει και η εστίαση επιστρέφει στις Κατηγορίες",
+          "status": "passed",
+          "observed": "Escape closed drawer and restored focus"
+        },
+        {
+          "position": 4,
+          "action": "Ολοκλήρωσε τις Τ1 έως Τ3 μόνο με πλήκτρα",
+          "expected": "Η εστίαση παραμένει ορατή και το τελικό καλάθι είναι άδειο",
+          "status": "passed",
+          "observed": "T1–T3 via keyboard, including reloading cart via Enter on current link, final quantity 0"
+        }
+      ],
+      "counts": [
+        9,
+        7,
+        6,
+        5
+      ],
+      "cart": [
+        {
+          "qty": 1,
+          "totalCents": 68900
+        },
+        {
+          "qty": 2,
+          "totalCents": 137800
+        },
+        {
+          "qty": 2,
+          "totalCents": 137800
+        },
+        {
+          "qty": 0
+        }
+      ],
+      "layout": [
+        {
+          "name": "home",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "laptops",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "filters",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "selected filters",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "results",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "product",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "added",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "cart 1",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "cart 2",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "cart 2",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "empty",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "continue shopping",
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "overflow": 0
+        }
+      ],
+      "focus": [
+        ".skip-link",
+        "#main-content",
+        "#nav-categories-toggle",
+        "#categories-drawer-close",
+        "#nav-categories-toggle",
+        "#hero-laptops",
+        "[name=ram][value=\"16\"]",
+        "[name=ram][value=\"16\"]",
+        "[name=storage][value=\"512\"]",
+        "[name=storage][value=\"512\"]",
+        "#price-min",
+        "#price-max",
+        ".product-card-title a[href=\"/product.html?id=2\"]",
+        "a[href=\"#specs-heading\"]",
+        "#specs-heading",
+        ".specs-section a[href=\"#pdp-purchase\"]",
+        "#pdp-purchase",
+        "#pdp-add-btn",
+        "#pdp-feedback",
+        "#pdp-feedback a",
+        ".qty-btn--inc",
+        ".qty-btn--inc",
+        "#header-cart-link",
+        ".btn-danger-outline",
+        "#undo-remove",
+        "#cart-empty a[href=\"/products.html\"]"
+      ],
+      "pricesCents": [
+        68900,
+        61900,
+        58900,
+        72900,
+        64900
+      ],
+      "status": "passed",
+      "durationMs": 18679
+    },
+    {
+      "id": "DIT2027-13",
+      "title": "TC13 - Μεγέθυνση του φυλλομετρητή στο 200%",
+      "preconditions": "Νέα συνεδρία στην αρχική σελίδα με τα αρχικά δοκιμαστικά δεδομένα. Οθόνη τουλάχιστον 1280 CSS px στο 100%.",
+      "steps": [
+        {
+          "position": 1,
+          "action": "Ρύθμισε τη μεγέθυνση του φυλλομετρητή στο 200%",
+          "expected": "Η κεφαλίδα και η αναζήτηση παραμένουν ευανάγνωστες",
+          "status": "passed",
+          "observed": "Chrome page zoom 100% → 200% in the same tab, header and search visible"
+        },
+        {
+          "position": 2,
+          "action": "Ολοκλήρωσε τις Τ1 έως Τ3 με την ίδια μεγέθυνση",
+          "expected": "Κανένα κείμενο ή χειριστήριο δεν κόβεται ή καλύπτεται",
+          "status": "passed",
+          "observed": "T1–T3 at 200%, no page overflow or obscured fragment centres detected"
+        },
+        {
+          "position": 3,
+          "action": "Επανέφερε τη μεγέθυνση στο 100%",
+          "expected": "Το καλάθι παραμένει άδειο",
+          "status": "passed",
+          "observed": "Restored 100% on same tab, same session cookie and empty cart"
+        }
+      ],
+      "counts": [
+        9,
+        7,
+        6,
+        5
+      ],
+      "cart": [
+        {
+          "qty": 1,
+          "totalCents": 68900
+        },
+        {
+          "qty": 2,
+          "totalCents": 137800
+        },
+        {
+          "qty": 2,
+          "totalCents": 137800
+        },
+        {
+          "qty": 0
+        },
+        {
+          "qty": 0
+        }
+      ],
+      "layout": [
+        {
+          "name": "home",
+          "width": 1418,
+          "height": 802,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "home at 200%",
+          "width": 709,
+          "height": 401,
+          "dpr": 2,
+          "overflow": 0,
+          "checkedFragments": 179
+        },
+        {
+          "name": "laptops",
+          "width": 709,
+          "height": 401,
+          "dpr": 2,
+          "overflow": 0,
+          "checkedFragments": 161
+        },
+        {
+          "name": "filters",
+          "width": 709,
+          "height": 401,
+          "dpr": 2,
+          "overflow": 0,
+          "checkedFragments": 206
+        },
+        {
+          "name": "selected filters",
+          "width": 709,
+          "height": 401,
+          "dpr": 2,
+          "overflow": 0,
+          "checkedFragments": 162
+        },
+        {
+          "name": "results",
+          "width": 709,
+          "height": 401,
+          "dpr": 2,
+          "overflow": 0,
+          "checkedFragments": 117
+        },
+        {
+          "name": "product",
+          "width": 709,
+          "height": 401,
+          "dpr": 2,
+          "overflow": 0,
+          "checkedFragments": 81
+        },
+        {
+          "name": "expanded glossary",
+          "width": 709,
+          "height": 401,
+          "dpr": 2,
+          "overflow": 0,
+          "checkedFragments": 86
+        },
+        {
+          "name": "added",
+          "width": 709,
+          "height": 401,
+          "dpr": 2,
+          "overflow": 0,
+          "checkedFragments": 90
+        },
+        {
+          "name": "cart 1",
+          "width": 709,
+          "height": 401,
+          "dpr": 2,
+          "overflow": 0,
+          "checkedFragments": 50
+        },
+        {
+          "name": "cart 2",
+          "width": 709,
+          "height": 401,
+          "dpr": 2,
+          "overflow": 0,
+          "checkedFragments": 52
+        },
+        {
+          "name": "cart 2",
+          "width": 709,
+          "height": 401,
+          "dpr": 2,
+          "overflow": 0,
+          "checkedFragments": 50
+        },
+        {
+          "name": "empty",
+          "width": 709,
+          "height": 401,
+          "dpr": 2,
+          "overflow": 0,
+          "checkedFragments": 35
+        },
+        {
+          "name": "continue shopping",
+          "width": 709,
+          "height": 401,
+          "dpr": 2,
+          "overflow": 0,
+          "checkedFragments": 730
+        },
+        {
+          "name": "empty",
+          "width": 1418,
+          "height": 802,
+          "dpr": 1,
+          "overflow": 0
+        }
+      ],
+      "pricesCents": [
+        68900,
+        61900,
+        58900,
+        72900,
+        64900
+      ],
+      "status": "passed",
+      "durationMs": 20737
+    },
+    {
+      "id": "DIT2027-14",
+      "title": "TC14 - Κινητό στα 360 CSS px και αναδίπλωση στα 320",
+      "preconditions": "Νέα συνεδρία στην αρχική σελίδα με τα αρχικά δοκιμαστικά δεδομένα. Περιοχή προβολής 360 × 800 CSS px με υποστήριξη αφής.",
+      "steps": [
+        {
+          "position": 1,
+          "action": "Άνοιξε τα laptops και επίλεξε «Φίλτρα»",
+          "expected": "Τα πεδία μνήμης και τιμής χωρούν στο πλάτος",
+          "status": "passed",
+          "observed": "360×800 touch, memory and price controls inside viewport"
+        },
+        {
+          "position": 2,
+          "action": "Εφάρμοσε τα κριτήρια Τ1 και πήγαινε στα αποτελέσματα",
+          "expected": "Φαίνονται πέντε προϊόντα και οι ενεργές επιλογές",
+          "status": "passed",
+          "observed": "5 matching products and active RAM, SSD and price chips"
+        },
+        {
+          "position": 3,
+          "action": "Πρόσθεσε το Lenovo της Τ2 και άνοιξε το καλάθι",
+          "expected": "Τα βασικά χειριστήρια ποσότητας και αφαίρεσης έχουν στόχο τουλάχιστον 24 × 24 CSS px",
+          "status": "passed",
+          "observed": "Quantity and remove targets ≥24×24 CSS px"
+        },
+        {
+          "position": 4,
+          "action": "Μείωσε το πλάτος στα 320 CSS px και εκτέλεσε την Τ3",
+          "expected": "Το καλάθι αδειάζει χωρίς οριζόντια κύλιση της σελίδας",
+          "status": "passed",
+          "observed": "320×800 cart empty, continued shopping without horizontal overflow"
+        }
+      ],
+      "counts": [
+        9,
+        7,
+        6,
+        5
+      ],
+      "cart": [
+        {
+          "qty": 1,
+          "totalCents": 68900
+        },
+        {
+          "qty": 1,
+          "totalCents": 68900
+        },
+        {
+          "qty": 2,
+          "totalCents": 137800
+        },
+        {
+          "qty": 2,
+          "totalCents": 137800
+        },
+        {
+          "qty": 0
+        }
+      ],
+      "layout": [
+        {
+          "name": "home",
+          "width": 360,
+          "height": 800,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "laptops",
+          "width": 360,
+          "height": 800,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "filters",
+          "width": 360,
+          "height": 800,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "selected filters",
+          "width": 360,
+          "height": 800,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "results",
+          "width": 360,
+          "height": 800,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "product",
+          "width": 360,
+          "height": 800,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "added",
+          "width": 360,
+          "height": 800,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "cart 1",
+          "width": 360,
+          "height": 800,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "cart 1",
+          "width": 320,
+          "height": 800,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "cart 2",
+          "width": 320,
+          "height": 800,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "cart 2",
+          "width": 320,
+          "height": 800,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "empty",
+          "width": 320,
+          "height": 800,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "continue shopping",
+          "width": 320,
+          "height": 800,
+          "dpr": 1,
+          "overflow": 0
+        }
+      ],
+      "pricesCents": [
+        68900,
+        61900,
+        58900,
+        72900,
+        64900
+      ],
+      "targets": {
+        ".qty-btn--dec": [
+          46.390625,
+          46
+        ],
+        ".qty-btn--inc": [
+          46.390625,
+          46
+        ],
+        ".btn-danger-outline": [
+          294,
+          44
+        ]
+      },
+      "status": "passed",
+      "durationMs": 16853
+    },
+    {
+      "id": "DIT2027-15",
+      "title": "TC15 - Αλλαγή προσανατολισμού σε tablet και προβολή laptop",
+      "preconditions": "Αποτελέσματα TC01 με 16 GB RAM και 512 GB SSD από 500 έως 800 €. Ξεκίνησε με περιοχή προβολής 768 × 1024 CSS px.",
+      "steps": [
+        {
+          "position": 1,
+          "action": "Άλλαξε προσανατολισμό σε 1024 × 768",
+          "expected": "Τα πέντε αποτελέσματα παραμένουν ορατά και τα φίλτρα προσβάσιμα",
+          "status": "passed",
+          "observed": "768×1024 → 1024×768 preserved all five results and filters"
+        },
+        {
+          "position": 2,
+          "action": "Ρύθμισε προβολή 1366 × 768 και άνοιξε το Lenovo",
+          "expected": "Το μοντέλο και η τιμή συμφωνούν με την Τ2",
+          "status": "passed",
+          "observed": "1366×768 Lenovo V15 G4 AMN Ryzen 5 PER.924205, EUR 689"
+        },
+        {
+          "position": 3,
+          "action": "Πρόσθεσε ένα τεμάχιο και γύρισε σε 768 × 1024",
+          "expected": "Το καλάθι διατηρεί ένα τεμάχιο και σύνολο 689 €",
+          "status": "passed",
+          "observed": "768×1024 preserved quantity 1 and EUR 689"
+        }
+      ],
+      "counts": [
+        9,
+        7,
+        6,
+        5
+      ],
+      "cart": [
+        {
+          "qty": 1,
+          "totalCents": 68900
+        }
+      ],
+      "layout": [
+        {
+          "name": "home",
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "laptops",
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "filters",
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "selected filters",
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "results",
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "landscape",
+          "width": 1024,
+          "height": 768,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "product",
+          "width": 1366,
+          "height": 768,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "added",
+          "width": 1366,
+          "height": 768,
+          "dpr": 1,
+          "overflow": 0
+        },
+        {
+          "name": "cart 1",
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "overflow": 0
+        }
+      ],
+      "pricesCents": [
+        68900,
+        61900,
+        58900,
+        72900,
+        64900
+      ],
+      "status": "passed",
+      "durationMs": 11831
+    }
+  ],
+  "finished": "2027-01-01T15:08:03.839Z"
+}

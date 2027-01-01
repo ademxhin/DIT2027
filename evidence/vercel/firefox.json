@@ -1,0 +1,208 @@
+{
+  "axe": "4.14.1",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "runs": [
+    {
+      "width": 360,
+      "height": 780,
+      "dpr": 1,
+      "states": [
+        {
+          "name": "home",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "categories",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "catalog",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "filters",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "results",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "product",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "added",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "cart",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "double",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "empty",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "none",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "invalid",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        }
+      ],
+      "targets": [
+        {
+          "id": "nav-categories-toggle",
+          "cx": 63.55000305175781,
+          "cy": 147.1999969482422,
+          "w": 99.10000610351562,
+          "h": 44,
+          "D": 269.2813459398538,
+          "W": 48.79892533950192,
+          "ID": 2.7044696105285557
+        },
+        {
+          "id": "header-search-input",
+          "cx": 157,
+          "cy": 86,
+          "w": 286,
+          "h": 44,
+          "D": 304.8688242506931,
+          "W": 44.12575087838979,
+          "ID": 2.983511877211431
+        },
+        {
+          "id": "header-cart-link",
+          "cx": 284.3249969482422,
+          "cy": 31.600006103515625,
+          "w": 123.35000610351562,
+          "h": 44,
+          "D": 373.2750468665844,
+          "W": 45.826178409125305,
+          "ID": 3.1930548543983828
+        }
+      ],
+      "firstTab": "skip-link",
+      "complete": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "states": [
+        {
+          "name": "home",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "categories",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "catalog",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "filters",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "results",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "product",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "added",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "cart",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "double",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "empty",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "none",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        },
+        {
+          "name": "invalid",
+          "overflow": 0,
+          "broken": [],
+          "h1": 1
+        }
+      ],
+      "firstTab": "skip-link",
+      "complete": true
+    }
+  ],
+  "browser": "162.0.1",
+  "bugs": []
+}
