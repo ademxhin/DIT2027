@@ -450,8 +450,19 @@ async function loadProducts() {
 
     const countText = `${data.totalCount} ${data.totalCount === 1 ? 'προϊόν' : 'προϊόντα'}`;
     showResults.textContent = data.totalCount ? `Δες ${countText}` : 'Δες τα αποτελέσματα';
-    if (mobileCountEl) mobileCountEl.textContent = countText;
-    if (desktopCountEl) desktopCountEl.textContent = countText;
+    // Announce a new price bound even when it leaves the result count unchanged.
+    const bounds = [
+      state.minPrice && `από ${state.minPrice} ευρώ`,
+      state.maxPrice && `έως ${state.maxPrice} ευρώ`,
+    ].filter(Boolean);
+    for (const counter of [mobileCountEl, desktopCountEl]) {
+      if (!counter) continue;
+      const detail = document.createElement('span');
+      detail.className = 'sr-only';
+      detail.textContent = bounds.length ? `. Τιμή ${bounds.join(' ')}.` : '';
+      counter.setAttribute('aria-atomic', 'true');
+      counter.replaceChildren(countText, detail);
+    }
 
     loadingEl.hidden = true;
     productsGrid.replaceChildren();
